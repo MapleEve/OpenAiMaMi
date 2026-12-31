@@ -1,0 +1,1143 @@
+{
+  "bundle": "macos-1.2.8-baseline",
+  "schema": "c5cm.internal-reverse.gate_report.v1",
+  "product": "aimami",
+  "version": "1.2.8",
+  "platform": "macos-arm64",
+  "platform_scope_declared": "macOS confirmed (static, scoped); Windows-x64 zero-evidence, ready_for_start (mac closed DONE_STATIC_FULL_BASELINE_MAC; win not claimed/not started)",
+  "evaluated": "2026-12-07",
+  "evaluated_at": "2026-12-07T07:04:47Z",
+  "amended_at": "2026-12-10T03:40:07Z",
+  "amended_round": "mac 末行收敛轮（最终收敛轮终验 A 项唯一未标注命中订正；本轮后 manifest 冻结）：data/relay-summary.json 平行伴随数组 blockers_updated 下标对齐订正——IDB 写回闭合标注自 [4] 移至 [3]（对应 blockers[3] L906 的 reduce 时点原文，值内补〔收口更新（末行收敛轮）〕注记与现行事实复核）、[4] 置回 null，原字段值不改；本文件仅 amendments +1（与 manifest.json 同轮同名的配对条）并同步 amended_at / amended_round / status_note；status、门控旗、dimensions 未改；零 IDA、零 IDB 写回、不改实现门、不改任何 lane 结论",
+  "session": "<审计会话>",
+  "task_id": "<审计会话>",
+  "machine": "<本地机器>",
+  "status": "GATE_ACCEPTED_NONRELAY_95_DUAL_PLATFORM_128",
+  "status_note": "Phase 4 Tier-5: 95 commands; PASS_STATIC_ACCEPTANCE_MAPPING; independent_review_status=awaiting_p4c; runtime_tests_executed=false.",
+  "consumerStartReady": true,
+  "strictImplementationUse": true,
+  "readyToImplement": true,
+  "implementation_use": true,
+  "gate_accepted": true,
+  "full_leaf_100": false,
+  "full_leaf_100_definition_v2": false,
+  "gate_basis": "Same-platform static command-level dim1-5 official verifier PASS plus explicitly accepted dim6 static acceptance mapping; not a full-app or live parity claim.",
+  "dimensions": {
+    "dim1_frontend_ccf": {
+      "status": "PASS",
+      "bundle": "<内部存储>/intermediate/aimami/1.2.8/macos-arm64/nonrelay-95-gate-bundle",
+      "official_verifier_report_sha256": "054a6f0c1a6a49182ae2bb2d881ec5230dc50462df796c7ec0fc8d55a6ed55a2",
+      "target_count": 95,
+      "pseudocode_count": 95,
+      "validation": "95/95 connected business owners; 86 command-specific guards + 9 confirmed-no-preflight; 0 generic Nn() injections; required_step6_complete=true; selected_business_owner_unreachable=0",
+      "boundary": "same-platform command-level static evidence; recorded DTO limitations retained; no full-app or runtime claim"
+    },
+    "dim2_owner_pseudocode": {
+      "status": "PASS",
+      "bundle": "<内部存储>/intermediate/aimami/1.2.8/macos-arm64/nonrelay-95-gate-bundle",
+      "official_verifier_report_sha256": "054a6f0c1a6a49182ae2bb2d881ec5230dc50462df796c7ec0fc8d55a6ed55a2",
+      "target_count": 95,
+      "pseudocode_count": 95,
+      "validation": "95/95 connected business owners; 86 command-specific guards + 9 confirmed-no-preflight; 0 generic Nn() injections; required_step6_complete=true; selected_business_owner_unreachable=0",
+      "boundary": "same-platform command-level static evidence; recorded DTO limitations retained; no full-app or runtime claim"
+    },
+    "dim3_call_tree_to_leaf": {
+      "status": "PASS",
+      "bundle": "<内部存储>/intermediate/aimami/1.2.8/macos-arm64/nonrelay-95-gate-bundle",
+      "official_verifier_report_sha256": "054a6f0c1a6a49182ae2bb2d881ec5230dc50462df796c7ec0fc8d55a6ed55a2",
+      "target_count": 95,
+      "pseudocode_count": 95,
+      "validation": "95/95 connected business owners; 86 command-specific guards + 9 confirmed-no-preflight; 0 generic Nn() injections; required_step6_complete=true; selected_business_owner_unreachable=0",
+      "boundary": "same-platform command-level static evidence; recorded DTO limitations retained; no full-app or runtime claim"
+    },
+    "dim4_dto_error_side_effect": {
+      "status": "PASS",
+      "bundle": "<内部存储>/intermediate/aimami/1.2.8/macos-arm64/nonrelay-95-gate-bundle",
+      "official_verifier_report_sha256": "054a6f0c1a6a49182ae2bb2d881ec5230dc50462df796c7ec0fc8d55a6ed55a2",
+      "target_count": 95,
+      "pseudocode_count": 95,
+      "validation": "95/95 connected business owners; 86 command-specific guards + 9 confirmed-no-preflight; 0 generic Nn() injections; required_step6_complete=true; selected_business_owner_unreachable=0",
+      "boundary": "same-platform command-level static evidence; recorded DTO limitations retained; no full-app or runtime claim"
+    },
+    "dim5_platform_gate": {
+      "status": "PASS",
+      "bundle": "<内部存储>/intermediate/aimami/1.2.8/macos-arm64/nonrelay-95-gate-bundle",
+      "official_verifier_report_sha256": "054a6f0c1a6a49182ae2bb2d881ec5230dc50462df796c7ec0fc8d55a6ed55a2",
+      "target_count": 95,
+      "pseudocode_count": 95,
+      "validation": "95/95 connected business owners; 86 command-specific guards + 9 confirmed-no-preflight; 0 generic Nn() injections; required_step6_complete=true; selected_business_owner_unreachable=0",
+      "boundary": "same-platform command-level static evidence; recorded DTO limitations retained; no full-app or runtime claim"
+    },
+    "dim6_test_acceptance": {
+      "status": "PASS_STATIC_ACCEPTANCE_MAPPING",
+      "document": "logic/NONRELAY-95-ACCEPTANCE-AND-GATE-CLOSURE-1.2.8.md",
+      "matrix": "intermediate/aimami/1.2.8/nonrelay-95-dim6-acceptance.json",
+      "matrix_sha256": "366c06494be75395fb15bb473146cb35861d87161c2426ee381524a577d4b390",
+      "runtime_tests_executed": false,
+      "existing_OpenAiMami": 54,
+      "new_OpenAiMami": 41
+    }
+  },
+  "dimensions_basis_note": "Current Phase 4 values supersede prior Phase 3 dim6 BLANK and consumer-layout verifier failure; historical evidence and amendments retained.",
+  "raw_gate_note": "raw lane / leaf manifest 的 gate 字段为 lane 自评历史值，消费者与 ack 节点一律以本 bundle 为准（CANONICAL_DIRECTORY_AUTHORITY_V1）。事实（R1，盘上核对 raw/aimami/1.2.8/macos-arm64/backend/*/manifest.json）：accounts、system-run-platform 与 13 个 supplementary leaf 共 15 份写 consumerStartReady=true / strictImplementationUse=true（readyToImplement / implementation_use / gate_accepted 均 false）；antigravity / relay / sessions-analytics-models 三份 gate=null。该自评不满足 GATE-SPEC Gate 1 的 acceptanceDraftReady（evidence.md 无验收草案）且 dim6=BLANK，不采用；根 INDEX 行只记 implementation_use / gate_accepted / dim6 / live_reference 四项 false。raw 文件不改（lane 产物）。",
+  "idb_state_note": "IDB 实例仍打开：`manifest.binary.idb.sha256` 已于收口轮重算为当前 SOT `AiMaMi.i64` = 71f0890e263592f360f82ffad08078ed6c7457a8553d2133e8d05b31325eec56（384,576,636 B，mtime 2026-12-07T14:20:11Z，本节点 SMB 视图现场重算；与 IDB 写回欠账节点 final_idb 一致），是 2026-12-07T14:20:11Z 保存点值，不是关闭终态。盘上证据：SOT 目录并存 AiMaMi.id0/.id1/.nam 工作文件（本节点实测 present）。实例再次 idb_save 后字节与 SHA 即变——以关闭终态为准；关闭/切换 IDB 只由用户操作（红线37）。 〔收口更新（冻结轮 2026-12-09）：本节点 SMB 视图现场重算，SOT `AiMaMi.i64` 盘上现值 = 6caa8eea6b18b5c3b40f8fc7c5e74bc48ea966fd3a7c9cf1178c2c4f39e992b9（384,576,636 B，mtime 2026-12-08T09:20:40Z）——实例在 14:20:11Z 保存点之后又保存过一次（触发方与内容差异未核，本节点零 IDA）；见 open_items「IDB」条与 manifest.binary.idb.history；仍以关闭终态为准〕",
+  "blockers": [
+    "live_reference=false; runtime tests and live application parity not executed",
+    "Relay excluded per intermediate/aimami/1.2.8/scope-amendment-128.json",
+    "custom_instructions×5 true_gap_no_backend_handler; do_not_implement",
+    "Historical non-command/background leaves outside the 95-command denominator; not-full-app"
+  ],
+  "resolved_blockers": [
+    {
+      "id": "①",
+      "resolution": "Windows zero-evidence blocker superseded by Phase 1 95/95 CLOSED_STATIC plus Phase 2 186/186 EA writeback/save receipt",
+      "source": "intermediate/aimami/1.2.8/windows-x64/idb-nonrelay-writeback-receipt.json"
+    },
+    {
+      "id": "⑤",
+      "resolution": "Relay 877/1039 historical structural evidence excluded from current denominator, not repaired; protected Relay artifacts unchanged",
+      "source": "intermediate/aimami/1.2.8/scope-amendment-128.json"
+    },
+    {
+      "id": "windows-static-contracts",
+      "resolution": "95-command DTO/error/autostart/path expansion/marker/env static closure; historical background leaves outside denominator, no highest gate promotion"
+    }
+  ],
+  "accepted_unknown": [],
+  "genuine_ceiling": [],
+  "accepted_unknown_note": "accepted_unknown=[] / genuine_ceiling=[] 为 bundle 级清单（未收录任何条目）。计数来源如实分列（R1 订正：原表述「各 lane 与 supplementary 自述 accepted_unknown=0 / genuine_ceiling=0」把 reason 文本转述与结构化计数混写）：① raw manifest 含结构化数值 totals.accepted_unknown=0 / totals.genuine_ceiling=0 的仅 5 份——lane 3（antigravity / relay / sessions-analytics-models）+ supplementary 2（dim4-gap / relay-wrappers）；② lane accounts / system-run-platform 与 supplementary 其余 10 个 leaf（analytics / autostart / codex-config / codex-thread-source / debug-bundle / debug-report-upload / deeplink / mcp / project-view-handoff / skills）的 manifest 无 accepted_unknown / genuine_ceiling 字段，antigravity-ui-chain 只有 recovery_attempts.accepted_unknown 列表、无数值合计——这些 leaf 的「0」只来自 evidence.md 的文字声明（S1 五个 leaf 明写「0 accepted_unknown、0 genuine_ceiling」；S2 五个 leaf 的 evidence.md 未写计数），结构化计数记 null（根 INDEX 行同记 null，REVERSE-STATUS CHECKPOINT 2026-12-07T06:34:41Z 第 8 项⑤），不补算、不虚构；③ lane 分册内的 accepted_unknown_candidate 条目（如 B3 U2–U5、B5 U4–U8）仍为候选级未闭合项，见 open_items 与各分册末章。",
+  "open_items": [
+    "【R2 已闭合】Tauri 库闭包 async 命令包装体：dispatcher 异步站点 70，R1 时点已反编译 14 / 未反编译 56〔历史记录，已闭合〕；**R2 W2 已把 56 个 wrapper 体 + 43 个 BlockingTask::poll handler 体全部反编译**（`supplementary/async-wrappers/`，55 Hex-Rays + 1 反汇编恢复）。blocks_start 3 条 owner 链闭合（见 command_ledger.blocks_start_resolved_r2）。残留事实：(a) `test_relay_provider_stream`@0x1001f0970 的 IDA 函数边界原为 1099 B（截在跳转表），W2 在 IDB 内重定义为 0x1001f0970–0x1001f3960（12,272 B）并保存；Hex-Rays 对两种边界均拒绝（stack frame too big），以反汇编 117,329 B + 246 callee 枚举恢复，**不是 accepted_unknown**；function-universe.jsonl 与 bundle interface-report 中该 EA 的 1099 B 尺寸已过期（raw function-universe 未改写，如实登记）；(b) 14 条 inline await 站点的业务 await 链在 core_poll 状态机内（归各 lane）；(c) `confirm_pending_auto_switch` 同步体仍未单独定位（B1 U1，归 B4 状态机 0x10011bff0；其 wrapper 体 0x10020cdc0 已反编译（async-wrappers interface-report：inline async on tauri runtime，call_site 0x1008c4f99），handler_call 见 async-wrappers interface-report）；(d) bundle `interface-report.json` 中 56 条 `hs=nd` 与 3 条 `st=blocked` 行为 R1 时点快照，**本 R2 已同步更新**（见 amendments R2）",
+    "【已裁定 R1】CoreEnvelope 线上键形：B5 口径 {schemaVersion, success, code, message, warnings[], data} 为准（0x100bf7420 内容级证据：`CoreEnvelope::ok@0x100bf7420` 伪代码把 \"ok\"(2 B) / \"Success\"(7 B) 写入 struct +0 / +24，+184 u32=1、+188 bool=1，warnings Vec 三字 +48/+56/+64；前端真实 invoke 路径读 .success / .message / .data）；relay-wrappers 旧表述 {ok:true,data:T} 已订正（raw evidence.md L14）。未闭合：键序与后端可能存在的前端未读额外字段未在后端定位（B5 U6 降级为「键名已定、键序未定」）",
+    "【已裁定 R1】clean_orphan_rollouts / clean_catalog_ghost_threads：canonical owner = B5 core::sessions::health（clean_orphan_rollouts@0x100b1b1b0：⚠ 不可逆删除，经 delete_sessions 走官方 thread/delete，userAgent 版本白名单 fail-closed，无 journal / fence / 回滚；clean_catalog_ghost_threads@0x100b1fe80：⚠ 本地目录库 UPDATE missing_candidate=1，不删文件）。B4 dispatcher 表 body_callees 的 0x1009e93a7 / 0x100a02437 经核为 relay 函数中段（run_with_environment 入口 0x1009e8fd0 + 983 / fix_diagnostic_issue_audited 入口 0x100a01cf0 + 1863），非入口，不作路由依据；relay 分册 §1.3 / §2.4 / §3.15 已订正，同类伪影 set_account_alias 行（0x10058087b = prepare_codex_relay_body 入口 +155）一并订正",
+    "B5 DTO 字段表 22/111 欠记已按计数+前端消费补记，后端键名多为未解析（影响 core::models 全 App）",
+    "raw dispatcher-table.json name_candidates 并集 128（多出 call_site 0x1008c52cf 的前缀扩展候选 clear_custom_instruction_block）；B4 curated 127 为准，与 custom-instruction-gap.json 一致",
+    "IDB 注释保真（回执自列）：5 条注释在 IDB 内截断于 1024 UTF-8 字节；27 个 B3∩B4 重叠地址 B3 文本仅首 400 字嵌入（7 条原文 >400 字）；完整文本在 lane 来源清单 【收口批已清偿 2026-12-07：8 条截断注释（原 5 + S2 新发现 3）以来源清单原文重写（去换行即逐字节还原）；27 个重叠地址 B3 全文落 repeatable、B4 纯文本落 non-repeatable，均 exact；见 resolved_blockers 收口轮】",
+    "antigravity lane 目录 .c 实数 286 = manifest 284 + 2 份未入 manifest 的 axum OAuth 回调闭包（0x100628c80 / 0x100872bd0）",
+    "B3 interface-report 对 mutate_antigravity_accounts async 体 EA 记录不精确（S3 已纠正为 0x100214b20；B3 文件未订正）",
+    "daemon plist 文件名归属待 B1 调用方核对；ACL 364 条 Permission 的完整标识符与 manifest 确切集合未逐条枚举（B4 U08/U09；`run::inner::{{closure}}` 的 HexRays None 见 dim2.evidence）",
+    "红线26：upload_debug_report 硬编码厂商端点 https://<redacted-vendor-debug-endpoint>/api/client/debug-reports（公网域名）；消费侧实现须可配置",
+    "【待 PM 定】① prekill 6 文件已迁入 intermediate/aimami/1.2.8/macos-arm64/idb-snapshot/prekill-20261207T0419Z/（md5 已核、pointers §5 登记；AiMaMi.i64 472,550,440 B md5 ea5d10a5…6c658f）；是否另复制进 raw/binary/ SOT 待 PM 定。② data/<lane>-summary.json 与本轮新增的 interface-report.json 文件名不在 AGENTS.md RULE 8(b) 字面白名单（骨架注释允许 data/summary.json；1.2.7 mac/win 两包均有 interface-report.json 先例）；AGENTS.md 与 CLAUDE.md 两版 RULE 8(b) 白名单本身不一致（DISTILLED.md）——改规则文件属红线2。③ 已解决：非 delta 完整基线的 diff-readiness 适用性 = not_applicable_non_delta_full_baseline；readiness=true、delta_applicable=false；报告 raw/aimami/1.2.8/macos-arm64/backend/reduce/diff-readiness-report.json（不提升任何实现门）。④ dim1–4 手工口径 PASS 能否作为后续提门依据（见 dimensions_basis_note）",
+    "【R2 已闭合】四角度 truly_undone 170：D1 `cc_switch_anthropic` crate 154 函数已补做（supplementary/cc-switch-anthropic，154/154）；D2 16 个 app 区 thread-entry 体已补做（supplementary/thread-entries，16/16）；D3 56 个 async 包装体已补做（supplementary/async-wrappers）；D4 backend/supplementary/ 双入口指针文件已补。**仍未计入 truly_undone、也未补做的 residual risk**（裁定文件 conclusion.residual_risk_not_counted_as_truly_undone，原样登记，未开工作单）：≥800 B 的类型擦除 `_<T as Future>::poll` 实例 35 个、≥800 B 的 `FnOnce::call_once{{vtable.shim}}` 13 个（13 在 app CGU 区 0x10091c–0x100930 + 1 在 wry 区；B4 先例 0x1009222e0 显示此类 shim 可含 app 闭包逻辑）、≥2000 B 泛型实例 240 个（标 large_generic_instance_unconfirmed）、仅凭尺寸判薄的 app 区 thread-entry ≤204 B 6 个（标 thin_by_size_pattern_unconfirmed）、按地址邻接识别的 anon sub_ 99 个。thread-entry 16 体内 8 条 `block_on` 包装体止于 hand-off 层（内层 F::poll 无独立符号），其业务 await 链归 spawn_env_type_vtable_slot1 所指 lane 闭包",
+    "【R1 未处理，供 R2 核对】其它 lane 分册的 reduce 时点残留（supplementary 闭环前的「未覆盖 128 / 未反编译 / Unknown」表述）：B4 分册 L86 / L143 / L145 / L147 / L163 / L423 / L424（L145 把符号 hash 片段拼成地址 0x10069d3ae21c6f3d498，function-universe 实为入口 0x1003a3b90；L424 与 B1 §1.4 冲突）、B3 分册 L44、B5 分册 L409 / L413 / L425——逐行见 reviews/AGENT.md §5；本 R1 只订正了 relay 分册（任务范围）〔历史记录，已闭合〕（收口轮 R2 指针订正见本清单「收口轮登记 2026-12-07」条；冻结轮 2026-12-09 对其中仍含陈旧表述字样的行〔B3 分册 L44、B5 分册 L409〕补加同款行内标注，原节保留）",
+    "【raw 未订正，不改】raw 内记录差异：dim4-gap evidence.md 的 TempBundleGuard::new「app 数据目录」（伪代码实为 std::env::temp_dir 系统临时目录）、write_atomic_report@0x100c88970（该 EA 为 Publication::acknowledge，write_atomic_report 入口 0x100c88e10）、autostart 字段命名 autostart_enabled: Option<bool>（S2 为 autostart_preference 三态，同一字节）；B3 raw interface-report 的 mutate_antigravity_accounts async 体 EA；持久化键名 Unknown。canonical 取谁见 logic/FULL-CHAIN-1.2.8-supplementary.md §15",
+    "【R2 已同步 data/task-plan.json】`targets[windows].current_blocker`（内层 exe 已解包登记）与 `queue_rationale`（按证据等级分列）两处文字已由本 R2 订正；三级队列按 R2 证据重算：forbiddenUntilReady 121 不变（dim6 留白 + LIVE_REFERENCE_NOT_RUN，三条 forbidden 队列均为「禁实现直至提门」语义，非阻塞登记）；forbiddenUntilStrictImplementationUse 118 → **121**（blocks_start 3 条 owner 链闭合后并入）；consumerStartBlocked 8 → **5**（仅剩 custom_instructions true_gap）。三档 ready 队列仍全空、六旗全 false；readyToImplement / strictImplementationUse / consumerStartReady 的逐叶评估仍留 ack 节点（本 R2 不提门）",
+    "【待 ack 节点】reviews/CROSS-REVIEW.md 未写（OUTPUT-SPEC：两份复核都在时须有）；R2 复审确认结论已由 2026-12-07T11:39Z 节点回填 reviews/CLAUDE.md §4 与 reviews/AGENT.md §4（overall=approve）；data/producer-ledger.json 未追加 R1/R2 round（非 ack 轮）；本 R2 登记节点在两份 reviews 追加 §6「R2 补做登记」 【收口轮更新：data/producer-ledger.json 已追加 R1 / R2 / 收口三轮（rounds 7→10）；internal-reverse INDEX 收口行（携带重算后 manifest.json SHA）本轮已追加；reviews/CROSS-REVIEW.md、逐叶 ready 评估与 grounded 七项仍留 ack 节点】",
+    "【IDB】实例仍打开，以关闭终态为准（见 idb_state_note）。R2 时点 IDB 保存点：W2 终存 2026-12-07T12:18Z（384,576,636 B，mtime Dec 7 20:18 本地），W1 终存 2026-12-07T13:16:21Z（`mcp_idb_save` ok=true，384,576,636 B）——manifest.binary.idb.sha256（3ba53dc6…5248a7 / 384,437,288 B @06:10:19Z）为 R1 时点值，**已过期**，待实例关闭后重算登记。待后续写回批（需 IDA，本 R2 零 IDB 写回）：IDB 注释保真 5+27 条、30 个 std glue comment-only 写回批、dim4-gap handler 侧约 70 EA 注释 【收口轮更新：manifest.binary.idb 已重算为 14:20:11Z 保存点 71f0890e…eec56 / 384,576,636 B；「待后续写回批 5+27 / 30 glue / dim4-gap 约 70 EA」已全部清偿（实枚举 54 EA），见 resolved_blockers 收口轮；实例仍打开，以关闭终态为准】〔收口更新（冻结轮 2026-12-09）：本节点 SMB 视图现场重算 SOT `.i64` 盘上现值 = 6caa8eea6b18b5c3b40f8fc7c5e74bc48ea966fd3a7c9cf1178c2c4f39e992b9（384,576,636 B，mtime 2026-12-08T09:20:40Z），即实例在 14:20:11Z 保存点之后又保存过一次（触发方与内容差异未核，本节点零 IDA）；`manifest.binary.idb.sha256` 保留收口登记保存点值 71f0890e263592f360f82ffad08078ed6c7457a8553d2133e8d05b31325eec56 并经 `binary.idb.history` / `state` 登记该观察；仍以关闭终态为准，并入待办「IDB 实例关闭后复核 .i64 终态 SHA」〕",
+    "【收口轮登记 2026-12-07】其它 lane 分册 reduce 时点残留（reviews/AGENT.md §5 清单）已逐处加 R2 指针订正（原节不重写，行尾/文内补记「R2 已闭合」）：B4 分册 L86（update_text S1 codex-config 已覆盖）/ L143（load_relay_state S3 relay-wrappers）/ L145 + L424（地址订正为入口 0x1003a3b90；owner 在 B1 §1.4 A 级，原「不在任何 lane → Unknown」以 B1 为准）/ L147 / L163 / L423；B3 分册 L44（mutate async 体已由 antigravity-ui-chain 反编译 569 行）；B5 分册 L409（S2 analytics 已反编译）/ L413（R1 已裁定 B5 键形）/ L425（S1 已覆盖）；B1 分册 U1 行补 confirm_pending_auto_switch 同步体事实（状态机 0x10011bff0 归 B4、wrapper 0x10020cdc0 inline async 无 BlockingTask 体）。整节叙述（B4 §21.x 等）仍为 reduce 时点原文，由文内 R2 指针行覆盖，未重写。",
+    "【流程观察项，供后续写回批】（IDB 欠账清偿节点实证，收口轮登记）：①IDA 函数注释单行上限 1024 UTF-8 字节，超出即截断并把边界字符替换为 '_'；多行注释不受限——长注释须在分隔符前插换行（每行 ≤900B）。②写回脚本须先核目标槽位并保留既有注释（沿 B4 preserve-rule）：R2 W2 async-wrappers 脚本以 repeatable 槽覆盖且不保留既有注释，曾致 B3 在 0x1009bafe0 注释丢失（已修复）。③S lane 的截断扫描原只扫五 lane，S2 另有 3 条截断（已补全）；后续截断扫描须覆盖全部 lane。④「dim4-gap handler 侧约 70 EA」为 R1 时点约数，实际枚举为 54 个函数入口 EA；引用以 interface-report 为准。"
+  ],
+  "command_ledger": {
+    "dispatcher": 127,
+    "dispatcher_call_sites": 139,
+    "handler_backed_observed": 121,
+    "handler_backed_observed_breakdown": "121 = dispatcher 命中 120 + 提取器漏项 1（mutate_antigravity_accounts）；**R2：121 条 owner 链全部闭合**（R1 时点 118 闭合 + 3 条 blocks_start；blocks_start 3 条已由 W2 supplementary/async-wrappers 反编译 wrapper 体 + BlockingTask 体后闭合：get_hotspot_display 0x1002132c0→0x1009bafe0；restart_codex 0x1001d8610→0x1009c7d00；test_api_proxy_config 0x10018ad30→0x1009c1690）",
+    "frontend_real_commands": 125,
+    "true_gap_do_not_implement": [
+      "apply_custom_instruction",
+      "clear_custom_instruction_block",
+      "load_custom_instruction_state",
+      "preview_custom_instruction_apply",
+      "rollback_custom_instruction"
+    ],
+    "extractor_miss_supplemented": "mutate_antigravity_accounts（UI 链已补记：handler 0x100214b20 → BlockingTask::poll 0x1009b84c0 → core::antigravity::execute 0x100555a50；extractor 产物本身未改写）",
+    "registered_not_observed": [
+      "diagnose_codex_router",
+      "get_claude_web_search_compat",
+      "get_official_account_usage",
+      "get_relay_active",
+      "get_relay_proxy_status",
+      "set_claude_web_search_compat"
+    ],
+    "async_wrapper_sites": {
+      "dispatcher_total": 70,
+      "async_body_on_disk_r1": 14,
+      "async_body_on_disk_r2": 70,
+      "wrapper_bodies_r2": 56,
+      "blocking_task_bodies_r2": 43,
+      "inline_async_sites_r2": 14,
+      "hexrays_fail_disasm_recovered": [
+        "test_relay_provider_stream@0x1001f0970"
+      ],
+      "leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/"
+    },
+    "blocks_start_resolved_r2": [
+      {
+        "cmd": "get_hotspot_display",
+        "ea": "0x1002132c0",
+        "blocking_body": "0x1009bafe0",
+        "owner": "commands::hotspot::get_hotspot_source → (source==Antigravity) commands::hotspot::cached_antigravity_quota; None quota → warn「*hotspot: Antigravity display unavailable: 」+ tag 2（空 display）",
+        "side_effects": "read-only",
+        "basis": "wrapper decompiled (no args, spawn_blocking@0x10060d6d0) + BlockingTask::poll@0x1009bafe0 decompiled; content strings 'codexmate_lib::commands::hotspot', 'src/commands/hotspot.rs'"
+      },
+      {
+        "cmd": "restart_codex",
+        "ea": "0x1001d8610",
+        "blocking_body": "0x1009c7d00",
+        "owner": "StateManager::try_get → CodexMutationGate::lock → platform::process::CodexProcessLifecycle::prepare_transition(5) → launch(5); Result<(),String>",
+        "side_effects": "⚠⚠ kills/relaunches the ChatGPT desktop app（CodexProcessLifecycle transition flavor 5）under CodexMutationGate；⚠ process control",
+        "basis": "wrapper decompiled + BlockingTask::poll@0x1009c7d00 decompiled; content string 'restarting the ChatGPT desktop app'; callees CodexMutationGate::lock / CodexProcessLifecycle::{prepare_transition,launch}"
+      },
+      {
+        "cmd": "test_api_proxy_config",
+        "ea": "0x10018ad30",
+        "blocking_body": "0x1009c1690",
+        "owner": "commands::system::load_api_request_context_from_repo → core::api_client::test_api_connectivity(ctx, Option<url>) → CoreEnvelope::ok；context None → returns None（no envelope）",
+        "args": [
+          "mode",
+          "url"
+        ],
+        "side_effects": "⚠ outbound HTTP probe to the configured/overridden proxy URL；read-only on repo",
+        "basis": "wrapper decompiled (CommandArg<D>::from_command ×2 keys 'mode'/'url') + BlockingTask::poll@0x1009c1690 decompiled；确认 B1 §1.6 owner test_api_connectivity"
+      }
+    ]
+  },
+  "coverage_counts": {
+    "function_universe_total": 44609,
+    "app_functions": 2302,
+    "five_lane_union_in_app_universe": 2174,
+    "supplementary": {
+      "S1": {
+        "functions": 61,
+        "leaves": {
+          "skills": 19,
+          "mcp": 18,
+          "codex-config": 6,
+          "codex-thread-source": 4,
+          "project-view-handoff": 14
+        }
+      },
+      "S2": {
+        "functions": 50,
+        "leaves": {
+          "debug-bundle": 35,
+          "debug-report-upload": 4,
+          "autostart": 5,
+          "deeplink": 5,
+          "analytics": 1
+        }
+      },
+      "S3": {
+        "relay-wrappers": 17,
+        "antigravity-ui-chain_backend_functions": 4,
+        "dim4-gap_handler_functions": 34,
+        "dim4-gap_commands": 18
+      },
+      "idb": "129 注释 / 128 归树 / 1 comment-only（glue 留根）"
+    },
+    "covered": "2302/2302",
+    "lanes": {
+      "B1_accounts": {
+        "functions": 341,
+        "decompiled": 341,
+        "truncated": 0,
+        "destructive_marked": 27,
+        "leafs": 17,
+        "commands_owner_chain": 43,
+        "idb_in_tree": 341
+      },
+      "B2_relay": {
+        "functions": 1039,
+        "submodules": 49,
+        "decompiled": 1039,
+        "truncated": 0,
+        "deep_read": 162,
+        "structural": 877,
+        "glue": 862,
+        "destructive_marked": 84,
+        "frontend_commands": 18,
+        "idb_in_tree": 1039
+      },
+      "B3_antigravity": {
+        "functions": 216,
+        "decompiled": 216,
+        "truncated": 0,
+        "destructive_marked": 33,
+        "commands": 6,
+        "idb_in_tree": 208,
+        "glue_root_comment_only": 8
+      },
+      "B4_system_run_platform": {
+        "functions": 236,
+        "decompiled": 236,
+        "truncated": 0,
+        "destructive_marked": 52,
+        "dispatcher_commands": 127,
+        "owner_in_lane": 33,
+        "idb_in_tree": 236
+      },
+      "B5_sessions_analytics_models": {
+        "functions": 390,
+        "decompiled": 390,
+        "truncated": 0,
+        "destructive_marked": 13,
+        "commands": 20,
+        "serde_tables": 111,
+        "serde_tables_underrecorded": 22,
+        "idb_in_tree": 390
+      }
+    },
+    "frontend": {
+      "routes": 8,
+      "ipc_contracts": 111,
+      "ccf_direct": 14,
+      "real_commands": 125,
+      "ccf_rows": 300,
+      "ccf_unresolved": 0,
+      "vs_1.2.7": {
+        "ipc": "147→111 (+8/−44)",
+        "ccf_rows": "402→300",
+        "ccf_commands": "160→127"
+      }
+    },
+    "idb_writeback": {
+      "five_lane_comments": 2222,
+      "distinct_functions_tagged": 2184,
+      "comment_total_match": true,
+      "vibe_residue": 0,
+      "stranded": 0,
+      "dirtree_done": true,
+      "receipt": "intermediate/aimami/1.2.8/macos-arm64/idb-writeback-completion.json",
+      "r2_supplementary": {
+        "w1_commented": 197,
+        "w2_commented": 115,
+        "w2_thread_entries_commented": 32,
+        "snapshots": [
+          "AiMaMi.pre-w1-cc-switch-anthropic.i64",
+          "AiMaMi.pre-w2-async-thread-entries.i64"
+        ]
+      }
+    },
+    "supplementary_r2": {
+      "note": "四角度 C/D 裁定 truly_undone 170 + residual 56 的 R2 补做；均不在 codexmate_lib app 宇宙 2302 内（vendor crate / tauri+tokio 库闭包 / std thread-entry），app_functions=2302 不变",
+      "W1_cc_switch_anthropic": {
+        "crate_functions": 154,
+        "glue_comment_only": 43,
+        "chain_callees": 106,
+        "pseudocode_files": 303,
+        "crate_bytes": 240508,
+        "truncated": 0,
+        "failed": 0,
+        "idb": {
+          "commented": 197,
+          "in_tree": 154,
+          "glue_root": 43,
+          "stranded": 0,
+          "saves_ok": 198
+        }
+      },
+      "W2_async_wrappers": {
+        "wrapper_bodies": 56,
+        "blocking_task_bodies": 43,
+        "pseudocode_files": 99,
+        "hexrays_ok": 98,
+        "hexrays_fail_disasm_recovered": 1,
+        "truncated": 0,
+        "idb": {
+          "commented": 99,
+          "in_tree": 0,
+          "root": 99
+        }
+      },
+      "W2_thread_entries": {
+        "thread_entry_bodies": 16,
+        "pseudocode_files": 16,
+        "truncated": 0,
+        "idb": {
+          "commented": 32,
+          "in_tree": 12,
+          "root": 4
+        }
+      },
+      "first_party_functions_total_r2": "2302 (codexmate app) + 154 (cc_switch_anthropic vendor crate) = 2456 全部有 Hex-Rays 伪代码",
+      "index_rows": "internal-reverse/INDEX.jsonl 行 544–546（DEEP_R2_WRITTEN ×3）"
+    }
+  },
+  "excluded_modules": [
+    "voice",
+    "audio",
+    "capture",
+    "runtime-settings",
+    "trigger-listener"
+  ],
+  "consumer_action": "95 non-Relay commands readyToImplement; reverse_guided_six_dim_static_accepted_no_live_parity_claim; custom_instructions x5 do_not_implement.",
+  "do_not_infer": [
+    "macOS 证据不得外推 Windows（红线8/28）",
+    "structural 等级的 relay 函数（877/1039）引用前须读其 pseudocode_file",
+    "CoreEnvelope 键名集合以 B5 口径 {schemaVersion, success, code, message, warnings[], data} 为准（R1 已裁定）；键序与后端可能的前端未读额外字段未在后端定位，键序不得硬编码",
+    "不得宣称 upstream 等价 / 真机一致 / full_leaf_100",
+    "不得把 dim2 / dim3 = PASS 读作「全部伪代码为 Hex-Rays 输出」或「全部调用树经反编译确认」：app 宇宙 2302 中 1 份为分块枚举替代；vendor crate `cc_switch_anthropic` 154 函数在 2302 之外（R2 已覆盖，但不得把 2302 这个数字改写为 2456 去对外声称 app 宇宙扩大）；async 包装体 70/70 已反编译（R2），但 14 条 inline await 的业务链在各 lane core_poll、8 条 block_on thread-entry 止于 hand-off 层、relay 877 条 structural",
+    "不得回读 raw lane / leaf manifest 的 gate 字段作提门依据（lane 自评历史值；以本 bundle 为准，见 raw_gate_note）",
+    "不得回读 raw dispatcher 表 body_callees 的 call-site 地址当函数入口做路由归因（clean_* / set_account_alias 教训，见 open_items）",
+    "R2：`cc_switch_anthropic` 是纯同步 JSON→JSON 转译库（不做网络 I/O；async/HTTP 全在 relay 侧 `core::relay::proxy_server::anthropic::*`）；引用其字段映射时以 supplementary/cc-switch-anthropic/evidence.md 的字段表为准，不得整段复制伪代码；`http::decode_request_body`@0x100ef8050 在 1.2.8 relay call-tree 中无调用者（dead on relay path），不得当作活跃路径实现",
+    "R2：blocks_start 3 条的 ⚠ 副作用为合同的一部分——`restart_codex` = ⚠⚠ 杀掉并重启 ChatGPT 桌面 App（CodexMutationGate 下 transition flavor 5），`test_api_proxy_config` = ⚠ 向配置的代理 URL 发出站 HTTP 探测；不得按「普通查询命令」实现"
+  ],
+  "gate_script_result": {
+    "command": "python3 <本地路径>/.gemini/config/skills/rust-reverse-pipeline/scripts/verify_reverse_gate.py --evidence <内部存储>/intermediate/aimami/1.2.8/macos-arm64/nonrelay-95-gate-bundle --scope feature --implementation-targets <内部存储>/intermediate/aimami/1.2.8/nonrelay-95-targets.txt --require-pseudocode --min-pseudocode-count 95",
+    "exit_code": 0,
+    "status": "pass",
+    "failure_count": 0,
+    "warning_count": 0,
+    "pseudocode_count": 95,
+    "stdout_sha256": "054a6f0c1a6a49182ae2bb2d881ec5230dc50462df796c7ec0fc8d55a6ed55a2",
+    "verdict": "pass",
+    "raw_report": {
+      "path": "intermediate/aimami/1.2.8/gate-verify-mac-nonrelay95-pass.json",
+      "bytes": 3921,
+      "sha256": "054a6f0c1a6a49182ae2bb2d881ec5230dc50462df796c7ec0fc8d55a6ed55a2"
+    },
+    "note": "Unmodified official verifier, feature scope, require-pseudocode, minimum 95. Phase 3 full-app consumer-layout run retained in the Phase 4 amendment as historical context."
+  },
+  "amendments": [
+    {
+      "date": "2026-12-07",
+      "session": "<审计会话>",
+      "round": "R1 双审返工",
+      "amended_at": "2026-12-07T11:05:12Z",
+      "trigger": "R0 双审两路 overall=rework（workflow aimami-128-mac-baseline-dual-review，run wf_aeb39195-91c；本地路 7 findings：High 1 / Medium 2 / Low 4；对抗路 10 findings：high 2 / medium 4 / low 4，全部 CONFIRMED）",
+      "change": [
+        "dim2.evidence 如实表述：2301 份 Hex-Rays + 1 份（run::inner::{{closure}}@0x1003433c0）HexRays None 以块级枚举 + 32 批反汇编替代；ACL 364 条 Permission 完整枚举列 Unknown",
+        "dim3 增 scope_caveat：PASS 为 app-universe 口径；async 包装体 70 站点中 56 个未反编译；8 命令 consumerStartBlocked（task-plan 分级为准）",
+        "dim5.evidence 订正制品状态：Windows 内层 exe 已解包登记（sha 20b584ad…），仍零逆向证据",
+        "CoreEnvelope 键形「待裁定」→「已裁定：B5 口径为准（0x100bf7420 内容级证据）」；do_not_infer 同步",
+        "clean_orphan_rollouts / clean_catalog_ghost_threads 归因「待裁定」→「已裁定：canonical owner = B5 core::sessions::health；0x1009e93a7 / 0x100a02437 为 relay 函数中段非入口」",
+        "blocker ⑦ → resolved_blockers（four-angle-cd-adjudication.json 落盘，truly_undone 170）；新增 truly_undone / D1–D4 open_item",
+        "prekill 措辞改为「6 文件已迁入 intermediate/…/idb-snapshot/prekill-20261207T0419Z/（md5 已核、pointers §5 登记）；是否另复制进 raw/binary/ SOT 待 PM 定」",
+        "新增 idb_state_note（实例仍打开，sha256 为 06:10:19Z 保存点，以关闭终态为准）、raw_gate_note（15 份 raw manifest 自评 gate 为历史值，以本 bundle 为准）、dimensions_basis_note（dim1–4 PASS 为手工口径，提门依据待 PM）",
+        "accepted_unknown_note 按来源分列：结构化数值仅 5 份 manifest；其余 11 个 leaf 结构化计数 null（reason 文本转述 vs 计数不混写）",
+        "command_ledger 增 handler_backed_observed_breakdown（121 = 120 + 1；118 owner 链闭合 + 3 blocks_start）",
+        "bundle 补产：logic/FULL-CHAIN-1.2.8-supplementary.md（13 leaf 分册）、SYSTEM-DIFF.md（Windows 全 Unknown）、interface-report.json（132 条命令汇总）、reviews/CLAUDE.md + reviews/AGENT.md；relay 分册订正（clean_* 归因 + S3 指针）；manifest / AI.md / README.md / pointers / BASELINE-FINAL / COVERAGE-FINAL 同步",
+        "未改：门控六旗（全 false）、三档队列（data/task-plan.json）、data/*-summary.json、data/producer-ledger.json、任何 raw/intermediate 制品、规则文件"
+      ],
+      "evidence": [
+        "raw/aimami/1.2.8/macos-arm64/backend/sessions-analytics-models/ida/pseudocode/core__models__CoreEnvelope_LT_T_GT___ok@0x100bf7420.c",
+        "raw/aimami/1.2.8/macos-arm64/backend/function-universe.jsonl（函数边界：0x1009e8fd0+983 / 0x100a01cf0+1863 / 0x1005807e0+155）",
+        "raw/aimami/1.2.8/macos-arm64/backend/relay/call-tree.json（两 relay 函数 callers）",
+        "raw/aimami/1.2.8/macos-arm64/backend/system-run-platform/ida/run-inner-closure-blocks/{hexrays-attempts.json,enum.json,disasm/}",
+        "raw/aimami/1.2.8/macos-arm64/backend/supplementary/four-angle-cd-adjudication.json",
+        "intermediate/aimami/1.2.8/macos-arm64/idb-snapshot/prekill-20261207T0419Z/（6 文件）",
+        "raw/binary/MANIFEST.md L22 + 根 INDEX.jsonl 行 2189（Windows 内层 exe）",
+        "reviews/CLAUDE.md §3 与 reviews/AGENT.md §3（逐项处置）"
+      ],
+      "zero_ida": true
+    },
+    {
+      "date": "2026-12-07",
+      "session": "<审计会话>",
+      "round": "R2 登记与文档回填（四角度 D1–D4 补做后）",
+      "amended_at": "2026-12-07T13:40:00Z",
+      "trigger": "R1 返工后 R2 复审确认 overall=approve（2026-12-07T11:39Z，reviews/CLAUDE.md §4 / reviews/AGENT.md §4），未关闭项 = 56 async 包装体 + 3 blocks_start + truly_undone 170（D1–D4）+ task-plan 文字；编排按用户整体执行原话「全量分析完，包括最深的深度」+「做完才允许停」派发 W1/W2 补做 lane，产物 LEAF_WRITTEN 后由本节点登记回填",
+      "change": [
+        "dim2.evidence / note / scope_caveat：`cc_switch_anthropic` 154 函数从「缺口」改为「已覆盖」；口径注明 2302 = codexmate app 宇宙、另加 vendor crate 154 = 2456 第一方函数，2302 数字不改写",
+        "dim3.scope_caveat / evidence：async 包装体 56 站点从「未反编译」改为「已反编译」（70/70）；blocks_start 3 条按 W2 结果更新为 owner 链闭合；保留 inline await 14 / block_on hand-off 8 / relay structural 877 的如实边界",
+        "command_ledger：handler_backed_observed_breakdown 改 121 条全部闭合；新增 async_wrapper_sites、blocks_start_resolved_r2（3 条 owner/副作用/依据）",
+        "resolved_blockers +1（R2：truly_undone 170 + 56 async 包装体补做，D1–D4 处置）",
+        "open_items：4 条改写为 R2 已闭合 / 已同步（async 包装体、truly_undone D1–D4、task-plan 文字、CROSS-REVIEW 待 ack、IDB 保存点过期），新增 residual risk 未补做清单（35/13/240/6/99）原样登记",
+        "do_not_infer +2（cc_switch_anthropic 引用口径与 decode_request_body dead；blocks_start 3 条 ⚠ 副作用）、修订 dim2/dim3 读法一条",
+        "coverage_counts 新增 supplementary_r2 与 idb_writeback.r2_supplementary；app_functions=2302 不变",
+        "bundle 同步：interface-report.json（56 条 hs=nd → async、3 条 st=blocked → closed，summary 同步）；manifest.json（amendments/bundle_files/open_items/coverage）；AI.md；README.md；logic/FULL-CHAIN-1.2.8-relay.md 文首 R2 指针 + §8.1；logic/FULL-CHAIN-1.2.8-supplementary.md §16；pointers/evidence-paths.md §4/§5/§6；data/task-plan.json 三级队列重算；reviews/CLAUDE.md §6、reviews/AGENT.md §6；audits/BASELINE-FINAL-1.2.8.md、audits/COVERAGE-FINAL-1.2.8.md",
+        "raw 侧新增：backend/supplementary/{AGENTS.md,CLAUDE.md}（D4 指针文件，不新写规则）；未改任何 raw leaf 内容、未改规则文件、未改门控六旗",
+        "本节点零反编译、零 IDB 写回（只读核验 W1/W2 leaf 在盘 + IDB comment 回读）；未执行 open_file / new_database / select_instance / idb_save"
+      ],
+      "evidence": [
+        "raw/aimami/1.2.8/macos-arm64/backend/supplementary/cc-switch-anthropic/{evidence.md,manifest.json,validation.json}",
+        "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/{evidence.md,manifest.json,validation.json,interface-report.json}",
+        "raw/aimami/1.2.8/macos-arm64/backend/supplementary/thread-entries/{evidence.md,manifest.json,validation.json}",
+        "raw/aimami/1.2.8/macos-arm64/backend/supplementary/four-angle-cd-adjudication.json#conclusion.{groups,pending_orchestration_decisions,residual_risk_not_counted_as_truly_undone}",
+        "internal-reverse/INDEX.jsonl 行 544–546",
+        "reviews/CLAUDE.md §4 / reviews/AGENT.md §4（R2 复审确认 overall=approve）"
+      ],
+      "zero_ida_decompile": true,
+      "zero_idb_writeback": true
+    },
+    {
+      "date": "2026-12-07",
+      "session": "<审计会话>",
+      "round": "mac 收口（第 3 阶段：R1 approve、R2 补做完成、IDB 欠账清偿后）",
+      "amended_at": "2026-12-07T14:36:10Z",
+      "trigger": "IDB 写回欠账清偿节点（2026-12-07T14:16–14:20Z，回执 intermediate/aimami/1.2.8/macos-arm64/idb-writeback-debt/idb-debt-writeback-completion.json）完成后，其回执与 REVERSE-STATUS CHECKPOINT 14:26:46Z 第 6 项明示 bundle 文字（blockers ⑥ / README L34 / AI.md L108 / open_items 写回批 / manifest.binary.idb.sha256）已过时，留 ack/reduce 节点同步；本节点=ack/终态登记",
+      "change": [
+        "status REDUCED_PENDING_REVIEW → DONE_STATIC_FULL_BASELINE_MAC（mac 静态完整基线收口；六旗全 false 不变）",
+        "blockers ⑥ 改写为「收口批已清偿」（保留编号）；resolved_blockers +1（IDB 注释欠账清偿，含 grounded 数值）",
+        "open_items：IDB 注释保真项 / 待 ack 节点项 / IDB 保存点项三条追加收口更新；新增「其它分册 reduce 时点残留已订正」与「流程观察项」两条",
+        "idb_state_note 更新为 14:20:11Z 保存点（71f0890e…eec56 / 384,576,636 B，本节点现场重算）；实例仍打开，以关闭终态为准",
+        "lane 分册 R2 指针订正：logic/FULL-CHAIN-1.2.8-system-run-platform.md（L86/L143/L145/L147/L163/L423/L424）、antigravity.md（L44）、sessions-analytics-models.md（L409/L413/L425）、accounts.md（U1）；原节不重写",
+        "data/producer-ledger.json 追加 R1 / R2 / 收口三轮（7→10）；data/task-plan.json 状态同步（mac done_static_full_baseline_mac / win ready_for_start）；README.md ⑥ / AI.md 续接说明 4 同步",
+        "未改：门控六旗、三档 ready 队列（仍全空）、reverseRequiredQueues 成员、dimensions、gate_script_result、任何 raw/intermediate 制品、规则文件；本节点零 IDA 调用、零 IDB 写回、未执行 open_file / new_database / select_instance / idb_save；不写 ACK/DONE 消费者执行行、不写 win 任何产物"
+      ],
+      "evidence": [
+        "intermediate/aimami/1.2.8/macos-arm64/idb-writeback-debt/idb-debt-writeback-completion.json",
+        "intermediate/aimami/1.2.8/macos-arm64/idb-writeback-debt/grounded.json",
+        "internal-reverse/REVERSE-STATUS.md CHECKPOINT 2026-12-07T14:26:46Z",
+        "根 INDEX.jsonl 行 2214–2215",
+        "reviews/AGENT.md §5（reduce 时点残留清单）"
+      ],
+      "zero_ida": true,
+      "zero_idb_writeback": true
+    },
+    {
+      "date": "2026-12-07",
+      "session": "<审计会话>",
+      "round": "mac 收口文本同步轮（收口登记后）",
+      "amended_at": "2026-12-07T15:42:04Z",
+      "trigger": "收口登记（2026-12-07T14:36:10Z）后的七项核查发现文本不一致：bundle dim5 措辞 deferred_until_mac_closure 与 root task-plan.json / internal-reverse INDEX 行 547 登记的 windows-x64 ready_for_start 不一致；编排派发文本同步节点（零事实数值变更）",
+      "change": [
+        "dim5.note：措辞 deferred_until_mac_closure → ready_for_start（win 未认领未开工；Windows 零证据事实与 dim5=FAIL 不变）",
+        "status_note 同步（补文本同步轮；「本节点」指代改为「收口节点 / 本包」）",
+        "amended_at / amended_round 更新为本轮；amendments +1（本条）",
+        "未改：门控六旗（全 false）、full_leaf_100_definition_v2、dimensions.dim1–4 与 dim6、dim5.status 与 dim5.evidence、platform_scope_declared、blockers / resolved_blockers / open_items / accepted_unknown*、command_ledger、coverage_counts、gate_script_result、do_not_infer、closeout_complete；零 IDA 调用、零 IDB 写回，未执行 open_file / new_database / select_instance / idb_save"
+      ],
+      "evidence": [
+        "internal-reverse/task-plan.json#<审计会话>（targets[windows-x64].status=ready_for_start；macos-arm64=DONE_STATIC_FULL_BASELINE_MAC）",
+        "internal-reverse/INDEX.jsonl 行 547（mac 收口行；Windows ready_for_start, zero evidence）",
+        "internal-reverse/REVERSE-STATUS.md 收口 CHECKPOINT 2026-12-07T14:36:10Z",
+        "internal-reverse/audits/BASELINE-FINAL-1.2.8.md、internal-reverse/audits/COVERAGE-FINAL-1.2.8.md（本轮同步；SHA 见 manifest.json#amendments）"
+      ],
+      "zero_ida": true,
+      "zero_idb_writeback": true
+    },
+    {
+      "date": "2026-12-07",
+      "session": "<审计会话>",
+      "round": "mac 收口文本订正第 2 轮（收口登记后；残留措辞一致化）",
+      "amended_at": "2026-12-07T16:25:41Z",
+      "trigger": "文本同步轮后的复验 grep 仍定位到 deferred_until_mac_closure / REDUCED_PENDING_REVIEW / in-progress 残留：本文件 platform_scope_declared、data/task-plan.json platformScopeDeclared、两份终稿文件头与平台门引用、README / AI / SYSTEM-DIFF / pointers、三份 lane 分册与三份 data 摘要的 reduce 时点正文，以及 AI.md 中已被收口轮事实超越的过期表述（bundle 状态 / IDB SHA / 分册订正 / ack 剩余项）；编排派发文本订正节点（零事实数值变更）",
+      "change": [
+        "platform_scope_declared：Windows 侧「Windows Unknown — deferred_until_mac_closure」→ 统一措辞「Windows-x64 zero-evidence, ready_for_start (mac closed DONE_STATIC_FULL_BASELINE_MAC; win not claimed/not started)」",
+        "status_note 同步（补文本订正第 2 轮）；amended_at / amended_round 更新为本轮；amendments +1（本条）",
+        "同轮同步（逐文件前后 sha256 见 manifest.json#amendments 本轮 amended_files）：data/task-plan.json#platformScopeDeclared 同令牌；README.md L7 / AI.md（status 段、IDB 保存点、B5 19 条 async、IDB 保真、分册订正、ack 剩余项）/ SYSTEM-DIFF.md L5 / pointers/evidence-paths.md L517；logic/FULL-CHAIN-1.2.8-{sessions-analytics-models,relay,accounts}.md 与 data/{accounts,relay,system-run-platform}-summary.json 的 reduce 时点正文补〔收口更新〕注记（原句与历史字段值不改；JSON 加 platform_scope_declared_updated 字段）；../BASELINE-FINAL-1.2.8.md L84 / L103、../COVERAGE-FINAL-1.2.8.md L6 / L62；internal-reverse/REVERSE-STATUS.md L9040 scope 标注；internal-reverse/task-plan.json 指针同步；data/producer-ledger.json +1 round",
+        "未改：门控六旗（全 false）、full_leaf_100_definition_v2、status、dimensions.dim1–4 与 dim6、dim5.status 与 dim5.evidence、blockers / resolved_blockers / open_items / accepted_unknown*、command_ledger、coverage_counts、gate_script_result、do_not_infer、closeout_complete；零 IDA 调用、零 IDB 写回，未执行 open_file / new_database / select_instance / idb_save"
+      ],
+      "evidence": [
+        "internal-reverse/INDEX.jsonl 行 548（上一轮文本同步登记；本轮登记行为其后继行）",
+        "internal-reverse/task-plan.json#<审计会话>（targets[windows-x64].status=ready_for_start；closure.windows=ready_for_start）",
+        "gate-report.json#resolved_blockers 收口轮与 #open_items「收口轮登记」条（分册订正、producer-ledger rounds 7→10、manifest.binary.idb 已重算的盘上依据）",
+        "manifest.json#amendments（本轮 amended_files 逐文件前后 sha256）"
+      ],
+      "zero_ida": true,
+      "zero_idb_writeback": true
+    },
+    {
+      "date": "2026-12-09",
+      "session": "<审计会话>",
+      "round": "mac 收口后冻结轮（最后一轮文本收敛；本轮后 manifest 冻结不再变更）",
+      "amended_at": "2026-12-09T04:52:03Z",
+      "trigger": "收口后终验的陈旧表述扫描（四模式二进制安全扫描，范围 bundle 22 文件 + 两份终稿）在上一文本轮之后仍列出未标注命中：旧 IDB 保存点哈希引用 6 处 + 逆向缺口表述 36 处；编排派发冻结轮节点按统一事实订正或加〔历史记录，已闭合〕行内标注，并重算 manifest.bundle_files 后冻结",
+      "change": [
+        "dimensions.dim2 / dim3.scope_caveat：R1 时点缺口子句后加〔历史记录，已闭合〕行内标注（结论与数值不变）",
+        "open_items：「R2 已闭合」条与「R1 未处理，供 R2 核对」条加〔历史记录，已闭合〕标注；「IDB」条追加冻结轮现场重算观察（SOT .i64 盘上现值 6caa8eea6b18… @2026-12-08T09:20:40Z；收口登记保存点 71f0890e… 不改写；实例仍打开，以关闭终态为准）",
+        "status_note 补冻结轮；amended_at / amended_round 更新；amendments +1（本条）",
+        "未改：status、门控六旗（全 false）、dimensions 状态与结论、binary.idb（本文件无该字段；manifest 侧保留收口登记保存点值）、blockers / resolved_blockers、command_ledger、coverage_counts、gate_script_result；零 IDA 调用、零 IDB 写回，未执行 open_file / new_database / select_instance / idb_save"
+      ],
+      "evidence": [
+        "internal-reverse/INDEX.jsonl 行 549（上一轮文本订正第 2 轮登记；本轮登记行为其后继行）",
+        "raw/binary/AiMaMi 1.2.8.app/Contents/MacOS/AiMaMi.i64（冻结轮 SMB 视图 sha256 现场重算 = 6caa8eea6b18b5c3b40f8fc7c5e74bc48ea966fd3a7c9cf1178c2c4f39e992b9 / 384576636 B / mtime 2026-12-08T09:20:40Z）",
+        "manifest.json#amendments 冻结轮条（逐文件 before/after SHA）"
+      ],
+      "zero_ida": true,
+      "zero_idb_writeback": true
+    },
+    {
+      "date": "2026-12-09",
+      "session": "<审计会话>",
+      "round": "mac 最终收敛轮（冻结轮终验 A 项未标注命中 17 行订正；本轮后 manifest 重新冻结）",
+      "amended_at": "2026-12-09T06:59:49Z",
+      "trigger": "冻结轮终验（只读）overall=FAIL，唯一原因 A 项：四模式 + deferred_until_mac_closure + PENDING_RESTART/写回未完成 类变体扫描〔历史记录，已闭合：下列引号内均为被订正的 reduce 时点原文〕在 E1–E6 外仍有 17 行未标注——4 册【人话结论】与 B4 册头把「IDB 写回未完成〔历史记录，已闭合〕」「PENDING_RESTART〔历史记录，已闭合〕」「五个 lane 都没有反编译〔历史记录，已闭合〕」写成现行事实，accounts 分册 L607「待复审〔历史记录，已闭合〕」，三份 lane 摘要 PENDING_RESTART〔历史记录，已闭合〕命中，均与盘上回执相反；编排派发最终收敛轮，对冻结 manifest 解冻一次后重新冻结",
+      "change": [
+        "本轮 gate-report.json 仅追加本条 amendments 记录并同步 amended_at / amended_round / status_note；status、门控六旗（全 false）、dimensions、platform_scope_declared、blockers / resolved_blockers、command_ledger、coverage_counts、gate_script_result 未改",
+        "bundle 内逐文件订正与 before/after SHA 见 manifest.json#amendments 最终收敛轮条（logic 六册 / 五份 lane 摘要 / interface-report / AI.md / data/producer-ledger.json）",
+        "零 IDA 调用、零 IDB 写回，未执行 open_file / new_database / select_instance / idb_save"
+      ],
+      "evidence": [
+        "internal-reverse/INDEX.jsonl 行 550（冻结轮登记；本轮登记行为其后继行）",
+        "intermediate/aimami/1.2.8/macos-arm64/idb-writeback-completion.json（五 lane in-tree 341 / 1039 / 208 / 236 / 390，tag_ok_sum 2222，stranded 0，vibe 0）",
+        "intermediate/aimami/1.2.8/macos-arm64/idb-writeback-debt/idb-debt-writeback-completion.json（payload 123 条 / 93 EA；grounded exact 2594 + norm_exact 8 / not_exact 0、truncated 0、stranded 0、vibe_residue 0、codexmate_lib 2302/2302 in tree）",
+        "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/interface-report.json（sites_done 56/56、blocking_bodies 43、blocks_start_resolved 3/3 resolved=true）",
+        "reviews/CLAUDE.md §4 / reviews/AGENT.md §4（R2 复审确认 overall=approve，2026-12-07T11:39Z）",
+        "manifest.json#amendments 最终收敛轮条"
+      ],
+      "zero_ida": true,
+      "zero_idb_writeback": true
+    },
+    {
+      "date": "2026-12-10",
+      "session": "<审计会话>",
+      "round": "mac 末行收敛轮（最终收敛轮终验 A 项唯一未标注命中订正；本轮后 manifest 冻结）",
+      "amended_at": "2026-12-10T03:40:07Z",
+      "trigger": "最终收敛轮终验（只读）overall=FAIL，唯一原因 A 项：六类字面模式（四模式 + deferred_until_mac_closure + PENDING_RESTART / 写回未完成类变体）〔历史记录，已闭合：下列引号内为 reduce 时点原文〕二进制安全扫描 bundle 22 文件 + 两份终稿共 24 文件，E1–E6 外未标注命中 1 处——data/relay-summary.json L906 blockers[3]「IDB writeback PENDING_RESTART 0/1039 (red-line 24/39); script+1039 comments ready; blocks strictImplementationUse only」行内无标注、同下标伴随 blockers_updated[3]=null，而最终收敛轮写入的闭合标注落在 blockers_updated[4]（下标错位一格，贴在仍开放的 blockers[4]「Windows-x64 zero evidence (red-line 28)」上）；此前两次末行收敛进程对共享盘零写入（据 workflow 运行记录 wf_17d42ee2-c10：2026-12-09 一次被 429 中断，2026-12-10 一次写前 smbfs 核对未过），本轮写前盘上核对与最终收敛轮登记值一致、无半成品；编排层恢复挂载后重派末行收敛轮，对重新冻结的 manifest 再解冻一次后重新冻结（最终收敛轮登记文本中的「本轮后 manifest 重新冻结」为该轮时点记录〔历史记录，已闭合〕，自本条起以本条为准）",
+      "change": [
+        "本轮 gate-report.json 仅追加本条 amendments 记录并同步 amended_at / amended_round / status_note；status、门控六旗（全 false）、dimensions、platform_scope_declared、blockers / resolved_blockers、command_ledger、coverage_counts、gate_script_result 未改",
+        "bundle 内逐文件订正与 before/after SHA 见 manifest.json#amendments 末行收敛轮条（data/relay-summary.json / data/producer-ledger.json / gate-report.json）",
+        "零 IDA 调用、零 IDB 写回，未执行 open_file / new_database / select_instance / idb_save"
+      ],
+      "evidence": [
+        "internal-reverse/INDEX.jsonl 行 551（最终收敛轮登记；本轮登记行为其后继行）",
+        "本文件#command_ledger.async_wrapper_sites（dispatcher_total 70 = async_body_on_disk_r2 70）与 #blocks_start_resolved_r2（3 条）——本轮伴随标注所引 async 70/70、blocks_start 3/3 解除的盘上依据",
+        "manifest.json#amendments 末行收敛轮条"
+      ],
+      "zero_ida": true,
+      "zero_idb_writeback": true
+    },
+    {
+      "date": "2026-12-17",
+      "session": "<审计会话>",
+      "task_id": "<审计会话>",
+      "round": "canonical-corrections-128",
+      "amended_at": "2026-12-17T17:04:45Z",
+      "trigger": "review-rerun-local-128 + review-rerun-adversarial-128 + grounded-rerun-128 confirmed canonical stale pointers and requested same-owner correction",
+      "change": [
+        "前端 trigger-proof 旧 85/43 stale 指针改为 128 全量，明确 114 production_reachable / 12 definition_only / 2 localStorage keys",
+        "补 OAuth dynamic kind=m 可达、manual/feedback 双路径、switch_account definition_only 与 switch_account_and_restart_codex UI 可达",
+        "通知条目行号 329384 订正为 29384",
+        "macOS load_relay_state 现场语义订正为 tag==3 -> CoreError::Display -> 错误信封，tag!=3 -> success",
+        "Windows 补 backend-only/native-without-frontend 六项、outside-legacy/native registration 七项、5 true gaps 与 A/B/C/D verdicts",
+        "Windows 补 0x14005ec80 的 335637B / 54743 instructions / 9106 blocks / 216 jumps blockwise evidence",
+        "Windows 分离历史 4544 aggregate-only 与当前 4694 matching root-terminal pairs",
+        "Windows 并列 117055 manifest / 117056 closeout / 117288 native-angles 三个 function census",
+        "补 gate recheck pseudocode_count=0 与 pseudocode-manifest-missing",
+        "终稿补 5 项历史缺陷覆盖与本轮全部 remaining",
+        "所有修改使用 append-only amendment 叙述，保留旧结论与历史 locator",
+        "不修改 status、任何 gate 布尔值、queue、dim6 或 live_reference，不写 ACK/DONE consumer execution"
+      ],
+      "evidence": [
+        {
+          "id": "frontend-trigger-full",
+          "path": "intermediate/aimami/1.2.8/macos-arm64/frontend/trigger-proof-complete.jsonl",
+          "locator": "lines 1-128; rows=128; reachable=114; definition_only=12; localStorage=2",
+          "sha256": "240a76bfc0b7f58b564dca65c9ae30f710be9afe7df4a894acb0700006dfb5d0"
+        },
+        {
+          "id": "frontend-conflict-table",
+          "path": "intermediate/aimami/1.2.8/macos-arm64/frontend/control-anchors-shell.jsonl + trigger-proof-complete.jsonl + raw/.../accounts-frontend.md",
+          "locator": "shell line 20; trigger lines 120-121,125; accounts lines 64-68,95-102",
+          "sha256": "see source_evidence records"
+        },
+        {
+          "id": "relay-tag-branch",
+          "path": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/relay-wrappers/ida/pseudocode/commands_relay_load_relay_state_hb2b8bcd7a2ff484f__0x1005a7c40.c",
+          "locator": "lines 22-47; v6==3 error and v6!=3 success",
+          "sha256": "4553266572a55d7c8dd38f26c1c2e3e578f5f1b41e592bf0be32a0b1c4ae1985"
+        },
+        {
+          "id": "notification-anchor",
+          "path": "intermediate/aimami/1.2.8/macos-arm64/frontend/control-anchors-shell.jsonl",
+          "locator": "line 20; actual_anchor.start=29384; original_anchor.line=329384",
+          "sha256": "729b4eabdf66606986b9eb9d1e6aa0cf1a45d23469ed9c5b1106b48129e8bd87"
+        },
+        {
+          "id": "windows-native-angles",
+          "path": "intermediate/aimami/1.2.8/windows-x64/native-angles.json",
+          "locator": "angle B/C/D and function census 117288",
+          "sha256": "7f3071b294158e5c65c1c37fdb0c747fe012dad2e1427e2c20a7a6ccff2d90f5"
+        },
+        {
+          "id": "windows-oversized",
+          "path": "raw/aimami/1.2.8/windows-x64/backend/deep/supplementary/summary.json + raw/.../platform-behavior.json",
+          "locator": "0x14005ec80, 335637B, 54743 instructions, 9106 blocks, 216 jumps",
+          "sha256": "91457234760937f130b556056f816606422871593efed69aa3e667b6ad311433"
+        },
+        {
+          "id": "windows-provenance",
+          "path": "intermediate/aimami/1.2.8/windows-x64/account-record-provenance-check.json + raw/.../angle-calltree-grounded.json",
+          "locator": "historical aggregate 4544; current replay pairs 4694",
+          "sha256": "1df85c69d5fd3fc7e5d848093c3fa390f1c4a07b9370d6a1c50ad53fc5cecca3"
+        },
+        {
+          "id": "windows-gate-recheck",
+          "path": "intermediate/aimami/1.2.8/windows-reconciliation.json",
+          "locator": "gate_rechecked.pseudocode_count=0; warning=pseudocode-manifest-missing",
+          "sha256": "8e5ac1ef73d9416c60a9f13c920862fddb3dbcd107605404423f53d4f952cec6"
+        },
+        {
+          "id": "historical-defects",
+          "path": "internal-reverse/audits/COVERAGE-FINAL-1.2.8.md",
+          "locator": "five historical defect rows and this amendment",
+          "sha256": null
+        }
+      ],
+      "gate_effect": {
+        "consumerStartReady": false,
+        "strictImplementationUse": false,
+        "readyToImplement": false,
+        "implementation_use": false,
+        "gate_accepted": false,
+        "full_leaf_100": false,
+        "dim6": null,
+        "live_reference": null,
+        "changed_by_this_amendment": false
+      },
+      "owner_matrix": {
+        "label": "canonical-corrections-128",
+        "target_paths": [
+          "<内部存储>/internal-reverse/audits/macos-1.2.8-baseline/README.md",
+          "<内部存储>/internal-reverse/audits/macos-1.2.8-baseline/AI.md",
+          "<内部存储>/internal-reverse/audits/macos-1.2.8-baseline/SYSTEM-DIFF.md",
+          "<内部存储>/internal-reverse/audits/macos-1.2.8-baseline/manifest.json",
+          "<内部存储>/internal-reverse/audits/macos-1.2.8-baseline/gate-report.json",
+          "<内部存储>/internal-reverse/audits/macos-1.2.8-baseline/data/task-plan.json",
+          "<内部存储>/internal-reverse/audits/macos-1.2.8-baseline/data/producer-ledger.json",
+          "<内部存储>/internal-reverse/audits/windows-1.2.8-baseline/README.md",
+          "<内部存储>/internal-reverse/audits/windows-1.2.8-baseline/AI.md",
+          "<内部存储>/internal-reverse/audits/windows-1.2.8-baseline/SYSTEM-DIFF.md",
+          "<内部存储>/internal-reverse/audits/windows-1.2.8-baseline/manifest.json",
+          "<内部存储>/internal-reverse/audits/windows-1.2.8-baseline/gate-report.json",
+          "<内部存储>/internal-reverse/audits/windows-1.2.8-baseline/data/task-plan.json",
+          "<内部存储>/internal-reverse/audits/windows-1.2.8-baseline/data/producer-ledger.json",
+          "<内部存储>/internal-reverse/audits/BASELINE-FINAL-1.2.8.md",
+          "<内部存储>/internal-reverse/audits/COVERAGE-FINAL-1.2.8.md"
+        ],
+        "canonical_scope": "same-owner additive amendment of macOS/Windows 1.2.8 consumer bundles and two final audits",
+        "current_producer": "Claude",
+        "machine": "<本地机器>",
+        "session": "<审计会话>",
+        "task_id": "<审计会话>",
+        "source_index_lines": {
+          "root_INDEX": "2180-2252",
+          "internal_reverse_INDEX": "541-560"
+        },
+        "source_task_plan": "<内部存储>/internal-reverse/task-plan.json:12635",
+        "source_status": "<内部存储>/internal-reverse/REVERSE-STATUS.md:9194",
+        "active_claim_readback": {
+          "status": "in-progress",
+          "overall_done": false,
+          "workflow_run_id": "wf_833f59ef-24d",
+          "label": "coord-128",
+          "producer": "Claude",
+          "machine": "<本地机器>",
+          "session": "<审计会话>"
+        },
+        "allowed_write_mode": "same-owner canonical additive amendment, append-only narrative, no takeover",
+        "collision_status": "NONE",
+        "takeover_token": "N/A",
+        "rules_and_dual_entries_verified": true,
+        "prewrite": {
+          "hostname": "<本地机器>",
+          "mount": "smbfs <内部存储>",
+          "shared_root": "<内部存储>",
+          "root_entry_exists": true,
+          "platform_entries_exist": {
+            "macos-arm64": true,
+            "windows-x64": true
+          },
+          "collision_files": {
+            "<内部存储>/INDEX.jsonl": {
+              "nul_bytes": 0,
+              "label_hits": 0,
+              "session_hits": 135
+            },
+            "<内部存储>/internal-reverse/INDEX.jsonl": {
+              "nul_bytes": 0,
+              "label_hits": 0,
+              "session_hits": 164
+            },
+            "<内部存储>/internal-reverse/task-plan.json": {
+              "nul_bytes": 0,
+              "label_hits": 0,
+              "session_hits": 30
+            },
+            "<内部存储>/internal-reverse/REVERSE-STATUS.md": {
+              "nul_bytes": 0,
+              "label_hits": 0,
+              "session_hits": 22
+            },
+            "<内部存储>/internal-reverse/AI-EXECUTION-QUEUE.md": {
+              "nul_bytes": 0,
+              "label_hits": 0,
+              "session_hits": 2
+            }
+          },
+          "target_paths_preexisted": true,
+          "correction_log_preexisted": false
+        }
+      },
+      "platform": "macos-arm64",
+      "amended_files": {
+        "internal-reverse/audits/macos-1.2.8-baseline/README.md": {
+          "before_sha256": "32ebf4b1e9665952d8d570a53b5a4cb1889823813e286c0140e182185e7bcc51",
+          "before_bytes": 13742,
+          "after_sha256": "486af41961785e717890601d0ac30119ce90b716947bca7c1cdbce51047ee221",
+          "after_bytes": 17064
+        },
+        "internal-reverse/audits/macos-1.2.8-baseline/AI.md": {
+          "before_sha256": "7ac6f427e31f744c9098c60d8e3e2fc9f8dd1d2a27db0d4af44c84855476a423",
+          "before_bytes": 24775,
+          "after_sha256": "764dd49d8207b4d78e52738b2da1f192d5df4763ad634250b5ddcd897309b8bd",
+          "after_bytes": 28097
+        },
+        "internal-reverse/audits/macos-1.2.8-baseline/SYSTEM-DIFF.md": {
+          "before_sha256": "83be60c8081ccbebc117c573bfd4c90c7d3a883ac8be5dc94b0c82baf29bd6a2",
+          "before_bytes": 18631,
+          "after_sha256": "ac312ad3481eaa08a5cf4abd444f057cd8a313f6a3e6f61b497edac48a831b02",
+          "after_bytes": 21953
+        },
+        "internal-reverse/audits/macos-1.2.8-baseline/data/task-plan.json": {
+          "before_sha256": "bec1e7aa27b0b659f3b2a34437514bcca4ea639ad380f35afde793c2290868ad",
+          "before_bytes": 19585,
+          "after_sha256": "266665aaccd3603740d9b7ece86260435fedf96b8170ed879c106c7efb6f077e",
+          "after_bytes": 29530
+        },
+        "internal-reverse/audits/macos-1.2.8-baseline/data/producer-ledger.json": {
+          "before_sha256": "06d34c6ea752f2f0abb4516473350c6d604d02cbb0a223448226434f758abe9a",
+          "before_bytes": 38285,
+          "after_sha256": "0e5e7c5c69c2c0441d7335a577d3dd4745ce7c2377e1c59d4a31823b160c2db9",
+          "after_bytes": 45808
+        },
+        "internal-reverse/audits/windows-1.2.8-baseline/README.md": {
+          "before_sha256": "9f14a76f47e99a5ce11a4d501f2f186ca5c0710b916a32369db174b57e7690cb",
+          "before_bytes": 1828,
+          "after_sha256": "aa3174c2f2478f16ad6e959e76c1ce33ceada09d5706d3bd96a27f5d5bf652dc",
+          "after_bytes": 5847
+        },
+        "internal-reverse/audits/windows-1.2.8-baseline/AI.md": {
+          "before_sha256": "8e245e50e92b55735be20d749170b3fced1f616a030a5573be08e6761e0e617d",
+          "before_bytes": 2432,
+          "after_sha256": "78ebf7eb30ed161cb88505185f3dd2e359061768c7d847ba84edb0ae3cc19f57",
+          "after_bytes": 6451
+        },
+        "internal-reverse/audits/windows-1.2.8-baseline/SYSTEM-DIFF.md": {
+          "before_sha256": "e2b00379bc0d7688841c2bc8730046c8918f3b430ed98f101eba619e4f44174b",
+          "before_bytes": 8482,
+          "after_sha256": "60a3ee9e4bc71a346d34c6d5a478f432580758f1339999af8fa81d17b1543fb1",
+          "after_bytes": 12501
+        },
+        "internal-reverse/audits/windows-1.2.8-baseline/data/task-plan.json": {
+          "before_sha256": "193deadcb93c756f3898dcb30ad88426af4cd48db51492cc706c10ff24e564db",
+          "before_bytes": 3925,
+          "after_sha256": "ae6ed0ef3438d83d632ceb5d1397da5c331ebeda54e1bf80162624dee2eff855",
+          "after_bytes": 12315
+        },
+        "internal-reverse/audits/windows-1.2.8-baseline/data/producer-ledger.json": {
+          "before_sha256": "c39f0366b278c72ef31253e04513fd7b7fa5254e897e4a7f16da2d9fd9d1e43b",
+          "before_bytes": 1572,
+          "after_sha256": "d59a20233af64d6e355a56fc47abf9fac3bfeee0b0be38912034ae3fd5cef89a",
+          "after_bytes": 7078
+        },
+        "internal-reverse/audits/BASELINE-FINAL-1.2.8.md": {
+          "before_sha256": "4c8c9404a1b18b0a06da23b8cefe70deb3f04ca0538f6abd32511bcbb1a6c10b",
+          "before_bytes": 24933,
+          "after_sha256": "a5917391e6fe6f95396ee6d5ce1e26c02eb2ed9d16b4d031da5b024b0130c543",
+          "after_bytes": 27667
+        },
+        "internal-reverse/audits/COVERAGE-FINAL-1.2.8.md": {
+          "before_sha256": "35e59157f1f233662522613693ff4a3fef2ed19eba614999f13c02823f9991ed",
+          "before_bytes": 27118,
+          "after_sha256": "c5fe1c16101905b34dc0ce36e4cbab6b3b417e66cf850c9a45a949db90c8b572",
+          "after_bytes": 29097
+        },
+        "internal-reverse/audits/macos-1.2.8-baseline/manifest.json": {
+          "before_sha256": "51a1c33758c50bfe28e37f668abac0db700b3d3a22d7664038c7185f038eb7a3",
+          "before_bytes": 127678,
+          "after_sha256": null,
+          "after_bytes": null,
+          "after_sha256_recorded_externally": "<内部存储>/intermediate/aimami/1.2.8/canonical-corrections-128.json"
+        },
+        "internal-reverse/audits/macos-1.2.8-baseline/gate-report.json": {
+          "before_sha256": "4a2f60e6fbc2af6bf832e2ea1b69de66c701d591cf341f3303b0f6a894868c7a",
+          "before_bytes": 76883,
+          "after_sha256": null,
+          "after_bytes": null,
+          "after_sha256_recorded_externally": "<内部存储>/intermediate/aimami/1.2.8/canonical-corrections-128.json"
+        }
+      },
+      "self_hash_note": "本文件自身 after_sha256 不能嵌入自身内容，最终值见 canonical-corrections-128.json final_files。"
+    },
+    {
+      "phase": "Phase 4-B Tier-5",
+      "at_utc": "2026-12-31T11:12:07.832084+00:00",
+      "user_directive": "补齐至少要到第 5 档。",
+      "session": "<审计会话>",
+      "run_id": "<审计会话>",
+      "task_id": "<审计会话>",
+      "machine": "<本地机器>",
+      "takeover_token": "<审计会话>",
+      "dim6_matrix_sha256": "366c06494be75395fb15bb473146cb35861d87161c2426ee381524a577d4b390",
+      "consumer_gate_eval_sha256": "370f0b7de150b427c7d1747eb68960600f07229bc46e8df3616a8c8d4fe9a6a1",
+      "ida_calls": 0,
+      "idb_mutations": 0,
+      "idb_save": 0,
+      "independent_review_status": "awaiting_p4c",
+      "runtime_tests_executed": false,
+      "allowedImplementationMode": "reverse_guided_six_dim_static_accepted_no_live_parity_claim",
+      "consumerStartReady": true,
+      "strictImplementationUse": true,
+      "readyToImplement": true,
+      "implementation_use": true,
+      "gate_accepted": true,
+      "full_leaf_100": false,
+      "full_leaf_100_definition_v2": false,
+      "live_reference": false,
+      "overall_done": false,
+      "dim6": "PASS_STATIC_ACCEPTANCE_MAPPING",
+      "command_scope_95_six_dim_closed": true,
+      "official_verifier_pass_report": {
+        "path": "<内部存储>/intermediate/aimami/1.2.8/gate-verify-mac-nonrelay95-pass.json",
+        "bytes": 3921,
+        "sha256": "054a6f0c1a6a49182ae2bb2d881ec5230dc50462df796c7ec0fc8d55a6ed55a2"
+      },
+      "historical_phase3_full_app_consumer_layout_verifier": {
+        "command": "python3 <本地路径>/.gemini/config/skills/rust-reverse-pipeline/scripts/verify_reverse_gate.py --evidence <内部存储>/internal-reverse/audits/macos-1.2.8-baseline --scope full-app --implementation-targets <内部存储>/intermediate/aimami/1.2.8/nonrelay-95-targets.txt --out <内部存储>/intermediate/aimami/1.2.8/gate-verify-mac-raw.json",
+        "exit_code": 1,
+        "raw_report": {
+          "path": "intermediate/aimami/1.2.8/gate-verify-mac-raw.json",
+          "bytes": 50557,
+          "sha256": "4eb30e8822c663cc79f16d303aeeef5bda91db88d9733dd558998d23f4421984",
+          "lines": 376
+        },
+        "input_manifest": {
+          "path": "internal-reverse/audits/macos-1.2.8-baseline/manifest.json",
+          "bytes": 138943,
+          "sha256": "3818f2ac3809e735bcf93a80cd74b7271cf0e1ba5b4a7361856319041f2f8c6b",
+          "lines": 1834
+        },
+        "verdict": "fail",
+        "failure_count": 231,
+        "warning_count": 1,
+        "failure_categories": {
+          "required-file-missing-or-empty": 12,
+          "required-file-missing": 6,
+          "version-baseline-binary-sha-missing": 1,
+          "manifest-json-missing-keys": 1,
+          "manifest-json-scope-mismatch": 1,
+          "manifest-json-binary-format-invalid": 1,
+          "manifest-json-implementation-targets-empty": 1,
+          "required-stage-missing-ok": 12,
+          "evidence-md-too-small": 1,
+          "evidence-section-missing": 3,
+          "ipc-contracts-empty": 1,
+          "frontend-control-flow-missing": 95,
+          "call-tree-missing": 95,
+          "interfaces-empty": 1
+        },
+        "note": "Official unmodified verifier run after M1/M2/L1/L2 corrections and preliminary bundle manifest refresh; input_manifest records the exact run-input snapshot, before final result/pointer SHA sealing. No gate promotion."
+      }
+    },
+    {
+      "phase": "Phase 4-D final seal",
+      "at_utc": "2026-12-31T11:38:40.568220+00:00",
+      "session": "<审计会话>",
+      "run_id": "<审计会话>",
+      "task_id": "<审计会话>",
+      "machine": "<本地机器>",
+      "takeover_token": "<审计会话>",
+      "independent_review_task": "<审计会话>",
+      "verdict": "APPROVE",
+      "findings": {
+        "high": 0,
+        "medium": 0,
+        "informational_low_retained": 2
+      },
+      "review_files": [
+        {
+          "path": "internal-reverse/audits/macos-1.2.8-baseline/reviews/AGENT.md",
+          "bytes": 60380,
+          "sha256": "c9f34811eee1ed2549428c0533c4ff6d0ec9975b326ea1928dfed2eba7bcbbf0"
+        },
+        {
+          "path": "internal-reverse/audits/macos-1.2.8-baseline/reviews/CROSS-REVIEW.md",
+          "bytes": 38711,
+          "sha256": "ba2ba706e333638274fe0cb44b911bef5b2ad6c83112e2b97c7cbebcbc8a3af6"
+        },
+        {
+          "path": "internal-reverse/audits/windows-1.2.8-baseline/reviews/AGENT.md",
+          "bytes": 37471,
+          "sha256": "19483a167639e1337496991c8d1011b30829a8bbbb2029b67be30259288edddd"
+        },
+        {
+          "path": "internal-reverse/audits/windows-1.2.8-baseline/reviews/CROSS-REVIEW.md",
+          "bytes": 39179,
+          "sha256": "46b477f164a61ca5315e0cccd44356baea104e8f1717dfe04707bcddf2d5013f"
+        }
+      ],
+      "note": "Independent APPROVE recorded; all gate booleans and retained scope boundaries unchanged."
+    }
+  ],
+  "closeout_complete": false,
+  "reviews": "R0 双审两路 overall=rework → R1 返工 → R2 复审确认 overall=approve（2026-12-07T11:39Z，reviews/CLAUDE.md §4 / reviews/AGENT.md §4）；R2 登记与文档回填节点 2026-12-07 追加 §6；reviews/CROSS-REVIEW.md 待 ack 节点；mac 收口登记 2026-12-07（本节点）：R1 approve + R2 补做 + IDB 欠账清偿已回填；CROSS-REVIEW.md 与逐叶 ready 评估仍留 ack 节点",
+  "evidence_pointers": [
+    {
+      "label": "canonical-corrections-128",
+      "items": [
+        {
+          "id": "frontend-trigger-full",
+          "path": "intermediate/aimami/1.2.8/macos-arm64/frontend/trigger-proof-complete.jsonl",
+          "locator": "lines 1-128; rows=128; reachable=114; definition_only=12; localStorage=2",
+          "sha256": "240a76bfc0b7f58b564dca65c9ae30f710be9afe7df4a894acb0700006dfb5d0"
+        },
+        {
+          "id": "frontend-conflict-table",
+          "path": "intermediate/aimami/1.2.8/macos-arm64/frontend/control-anchors-shell.jsonl + trigger-proof-complete.jsonl + raw/.../accounts-frontend.md",
+          "locator": "shell line 20; trigger lines 120-121,125; accounts lines 64-68,95-102",
+          "sha256": "see source_evidence records"
+        },
+        {
+          "id": "relay-tag-branch",
+          "path": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/relay-wrappers/ida/pseudocode/commands_relay_load_relay_state_hb2b8bcd7a2ff484f__0x1005a7c40.c",
+          "locator": "lines 22-47; v6==3 error and v6!=3 success",
+          "sha256": "4553266572a55d7c8dd38f26c1c2e3e578f5f1b41e592bf0be32a0b1c4ae1985"
+        },
+        {
+          "id": "notification-anchor",
+          "path": "intermediate/aimami/1.2.8/macos-arm64/frontend/control-anchors-shell.jsonl",
+          "locator": "line 20; actual_anchor.start=29384; original_anchor.line=329384",
+          "sha256": "729b4eabdf66606986b9eb9d1e6aa0cf1a45d23469ed9c5b1106b48129e8bd87"
+        },
+        {
+          "id": "windows-native-angles",
+          "path": "intermediate/aimami/1.2.8/windows-x64/native-angles.json",
+          "locator": "angle B/C/D and function census 117288",
+          "sha256": "7f3071b294158e5c65c1c37fdb0c747fe012dad2e1427e2c20a7a6ccff2d90f5"
+        },
+        {
+          "id": "windows-oversized",
+          "path": "raw/aimami/1.2.8/windows-x64/backend/deep/supplementary/summary.json + raw/.../platform-behavior.json",
+          "locator": "0x14005ec80, 335637B, 54743 instructions, 9106 blocks, 216 jumps",
+          "sha256": "91457234760937f130b556056f816606422871593efed69aa3e667b6ad311433"
+        },
+        {
+          "id": "windows-provenance",
+          "path": "intermediate/aimami/1.2.8/windows-x64/account-record-provenance-check.json + raw/.../angle-calltree-grounded.json",
+          "locator": "historical aggregate 4544; current replay pairs 4694",
+          "sha256": "1df85c69d5fd3fc7e5d848093c3fa390f1c4a07b9370d6a1c50ad53fc5cecca3"
+        },
+        {
+          "id": "windows-gate-recheck",
+          "path": "intermediate/aimami/1.2.8/windows-reconciliation.json",
+          "locator": "gate_rechecked.pseudocode_count=0; warning=pseudocode-manifest-missing",
+          "sha256": "8e5ac1ef73d9416c60a9f13c920862fddb3dbcd107605404423f53d4f952cec6"
+        },
+        {
+          "id": "historical-defects",
+          "path": "internal-reverse/audits/COVERAGE-FINAL-1.2.8.md",
+          "locator": "five historical defect rows and this amendment",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "label": "post-update-verification-and-corrected-contracts",
+      "items": [
+        {
+          "path": "intermediate/aimami/1.2.8/gate-verify-mac-raw.json",
+          "bytes": 50557,
+          "sha256": "4eb30e8822c663cc79f16d303aeeef5bda91db88d9733dd558998d23f4421984",
+          "lines": 376,
+          "exit_code": 1,
+          "failure_count": 231,
+          "warning_count": 1
+        },
+        {
+          "path": "intermediate/aimami/1.2.8/gate-verify-win-raw.json",
+          "bytes": 50559,
+          "sha256": "c70420e0d3a381771bd48ed2528fe59422b2c0acddadb966393b7d4d4e89bc1a",
+          "lines": 376,
+          "exit_code": 1,
+          "failure_count": 231,
+          "warning_count": 1
+        },
+        {
+          "path": "intermediate/aimami/1.2.8/macos-arm64/nonrelay-95-reconciled.json",
+          "bytes": 1519217,
+          "sha256": "b6fb2ddbf1ab66be3ef278016f21b220e46c09410505f72da79d010f78f9beea",
+          "lines": 24503
+        }
+      ]
+    }
+  ],
+  "worker_session": "<审计会话>",
+  "run_id": "<审计会话>",
+  "producer": "<审计会话>",
+  "takeover_token": "<审计会话>",
+  "produced_at": "2026-12-31T07:29:30.245583+00:00",
+  "generated_at_utc": "2026-12-31T07:29:30.245583+00:00",
+  "gate": {
+    "consumerStartReady": true,
+    "strictImplementationUse": true,
+    "readyToImplement": true,
+    "implementation_use": true,
+    "gate_accepted": true,
+    "full_leaf_100": false,
+    "full_leaf_100_definition_v2": false,
+    "dim6": "PASS_STATIC_ACCEPTANCE_MAPPING",
+    "live_reference": false,
+    "overall_done": false,
+    "command_scope_95_six_dim_closed": true
+  },
+  "dim6": "PASS_STATIC_ACCEPTANCE_MAPPING",
+  "live_reference": false,
+  "unknowns": [
+    "live_reference=false; runtime tests and live application parity not executed",
+    "Relay excluded per intermediate/aimami/1.2.8/scope-amendment-128.json",
+    "custom_instructions×5 true_gap_no_backend_handler; do_not_implement",
+    "Historical non-command/background leaves outside the 95-command denominator; not-full-app"
+  ],
+  "coverage": {
+    "production_commands": 95,
+    "closed_static": 95,
+    "macos_closed_static": 95,
+    "windows_closed_static": 95,
+    "shared_frontend_assets": 49,
+    "defined_only": 12,
+    "local_storage_keys": 2,
+    "relay_excluded": true,
+    "noncommand_background_leaves": "outside 95-command denominator",
+    "fullAppCoverageStatus": "not-full-app"
+  },
+  "current_closeout": {
+    "status": "GATE_ACCEPTED_NONRELAY_95_DUAL_PLATFORM_128",
+    "scope": "95 production nonrelay commands only",
+    "completed_nonrelay_utc": "2026-12-31T07:29:30.245583+00:00",
+    "overall_done": false,
+    "gate": {
+      "consumerStartReady": true,
+      "strictImplementationUse": true,
+      "readyToImplement": true,
+      "implementation_use": true,
+      "gate_accepted": true,
+      "full_leaf_100": false,
+      "full_leaf_100_definition_v2": false,
+      "dim6": "PASS_STATIC_ACCEPTANCE_MAPPING",
+      "live_reference": false,
+      "overall_done": false,
+      "command_scope_95_six_dim_closed": true
+    },
+    "windows_idb": {
+      "target_eas": 186,
+      "written_eas": 186,
+      "skipped_non_func_eas": 0,
+      "failed_eas": 0,
+      "moved_to_codexmate_lib": 79,
+      "already_in_codexmate_lib": 107,
+      "readback_mismatch_count": 0,
+      "max_line_utf8_bytes": 880,
+      "vibe_count": 0,
+      "total_funcs": 117343,
+      "dirtree_dirs_count": 146,
+      "codexmate_lib_funcs_after": 1162,
+      "root_funcs": 116181
+    },
+    "idb_saved_bytes": 999622967,
+    "review": "awaiting Phase 4-C independent adversarial review",
+    "independent_review_status": "awaiting_p4c"
+  },
+  "fullAppCoverageStatus": "not-full-app",
+  "no_gate_promotion": false,
+  "independent_review_pending": false,
+  "current_metadata_note": "Current 2026-12-31 nonrelay closure overrides historical pre-12/18 blockers and prior broad universes; old amendments/fresh_live_recheck/root counts are historical, not a new live observation.",
+  "diff_readiness": {
+    "path": "raw/aimami/1.2.8/macos-arm64/backend/reduce/diff-readiness-report.json",
+    "bytes": 1754,
+    "sha256": "e21be09136dfb01af92f6f40446c26f0e546d6a92c01f5edba5915c823d98419",
+    "lines": 42,
+    "readiness": true,
+    "delta_applicable": false,
+    "applicability": "not_applicable_non_delta_full_baseline",
+    "gate_accepted": false,
+    "dim6": null,
+    "live_reference": false
+  },
+  "overall_done": false,
+  "command_scope_95_six_dim_closed": true,
+  "independent_review_status": "approved",
+  "allowedImplementationMode": "reverse_guided_six_dim_static_accepted_no_live_parity_claim",
+  "gate_scope": "95 non-Relay production commands (independent same-platform static + official verify_reverse_gate.py PASS + dim6 static OpenAiMami acceptance mapping)"
+}

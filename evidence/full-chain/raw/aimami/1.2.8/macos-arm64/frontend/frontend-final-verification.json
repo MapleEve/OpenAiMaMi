@@ -1,0 +1,254 @@
+{
+  "schema": "c5cm.aimami.frontend.final-verification.v1",
+  "label": "fe-verify",
+  "task_id": "<审计会话>",
+  "session": "<审计会话>",
+  "machine": "<本地机器>",
+  "produced_at": "2026-12-15T05:55:00Z",
+  "verified_target": "raw/aimami/1.2.8/macos-arm64/frontend",
+  "method": "独立读盘复验：全部 sha256 现场重算、入口/chunk 引用 BFS 反查、页面/对话框/命令字面量在 minified 原件独立锚定；不采信 fe-inventory/fe-restore 自述数字",
+  "write_boundary": "仅新增本文件 frontend-final-verification.json（PREWRITE 前实测不存在，exclusive-create）；未触 IDA、后端、audits、INDEX、共享总账",
+  "byte_integrity": {
+    "verdict": "PASS",
+    "dumped_files": 49,
+    "dumped_bytes": 2307814,
+    "recount_vs_byte_ledger": "49/49 sha256+bytes 全一致（ledger 123 行解析 0 坏行；层分布 packaging 49 / decoded_original 41 / analysis_copy 31 / summary 1 / binary_thin 1）",
+    "asset_breakdown": {
+      "js": 41,
+      "css": 4,
+      "png": 2,
+      "index_html": 1,
+      "licenses": 1
+    },
+    "index_html_direct_refs": [
+      "index-DJKzTPVu.js",
+      "index-weCPKK0S.css"
+    ],
+    "js_reachability": "BFS from entry: 41/41 reachable, unreachable=0（14 动态 + 27 共享独立复现）",
+    "asset_closure": {
+      "referenced": 47,
+      "orphan_assets": 0,
+      "dangling_refs": 0,
+      "css_orphan": 0
+    },
+    "cross_platform": {
+      "mac_files": 49,
+      "win_files": 49,
+      "byte_identical": 47,
+      "diff": [
+        {
+          "rel": "index.html",
+          "mac_b": 1455,
+          "win_b": 1487,
+          "delta_b": 32,
+          "cr_only_equal": true
+        },
+        {
+          "rel": "licenses/antigravity-google-sans-OFL.txt",
+          "mac_b": 4394,
+          "win_b": 4487,
+          "delta_b": 93,
+          "cr_only_equal": true
+        }
+      ],
+      "conclusion": "两端加载同一 JS bundle，UI 集合逐字节一致；渲染分支差异只可能来自平台门控运行时变量"
+    }
+  },
+  "page_closure": {
+    "verdict": "PASS",
+    "routes": [
+      "overview",
+      "accounts",
+      "sessions",
+      "mcp",
+      "skills",
+      "relayModel",
+      "maintenance",
+      "settings"
+    ],
+    "routes_n": 8,
+    "routes_anchor": "8 路由字面量在入口 beautified/minified 原件全部在场（独立 grep 复现）",
+    "route_state": "useState('overview') @ 入口 beautified L43750（ui-pages 登记与 beautified 对齐）",
+    "lazy_panel": {
+      "name": "AnalyticsPanel",
+      "chunk": "assets/analytics-panel-DZx0fkth.js",
+      "tabs": [
+        "activity",
+        "sessions",
+        "token",
+        "tools",
+        "changes",
+        "quota"
+      ],
+      "tabs_n": 6,
+      "tabs_anchor": "六键页签映射 h={activity/sessions/token/tools/changes/quota} 在面板 chunk beautified 原件独立锚定",
+      "time_range_chain": "N = a==='activity' ? [week,month,year] : [today,week,month] + rangeToday/rangeWeek/rangeMonth 在场",
+      "lazy_decl_line": 42986,
+      "usage_line": 43096
+    },
+    "sub_views": {
+      "denominator": 21,
+      "source": "win ui-pages.json 2026-12-10 新扫（共用枚举真源）；mac 同名旧扫 20 为扫描粒度差（win 多 API reachability chip @ 入口 beautified L42578）",
+      "per_page_sum_verified": "21 条逐页求和与 counts 一致",
+      "line_anchor_gaps": [
+        {
+          "route": "overview",
+          "name": "stat header (stat cards)",
+          "issue": "条目缺 beautified_line 字段",
+          "content_anchor": "overview.statAccounts 字面量在入口 chunk 在场（抽查）"
+        },
+        {
+          "route": "relayModel",
+          "name": "provider cards (reorder / enable / edit / delete)",
+          "issue": "条目缺 beautified_line 字段",
+          "content_anchor": "内容在 relay-page chunk 在场（登记缺字段，非内容缺失）"
+        },
+        {
+          "route": "relayModel",
+          "name": "Mami relay card",
+          "issue": "条目缺 beautified_line 字段",
+          "content_anchor": "同上"
+        },
+        {
+          "route": "sessions",
+          "name": "thread tree (project / main thread / child thread)",
+          "issue": "条目缺 beautified_line 字段",
+          "content_anchor": "同上"
+        }
+      ],
+      "line_anchor_ok": "17/21 有 beautified_line 且在界非空；4 条缺登记字段"
+    },
+    "dialogs": {
+      "denominator_raw": 53,
+      "denominator_unique": 51,
+      "unique_breakdown": {
+        "content_sites_unique": 42,
+        "native_calls": 8,
+        "shell_via_page_props": 1
+      },
+      "per_page_sum": {
+        "overview": 2,
+        "accounts": 19,
+        "mcp": 2,
+        "skills": 3,
+        "relayModel": 12,
+        "sessions": 8,
+        "maintenance": 4,
+        "settings": 3
+      },
+      "anchoring": {
+        "titles_literal_anchored": 47,
+        "native_import_call_line_anchored": 5,
+        "dialog_content_line_plus_i18n_key_anchored": 1,
+        "true_missing": 0,
+        "detail": "47 条 titles(en/key) 字面量在 minified 原件在场；5 条 native（relay export/import、sessions markdown export/batch dir、maintenance debug bundle save）行锚即 await import('./index-DejsjLD7.js') save/open 调用行，与条目 plugin_call 字段精确对应；1 条 antigravity action confirm 行锚为 DialogContent children 行且 antigravity.switchRestricted key 在 minified 在场；52/53 beautified_line 在界非空"
+      },
+      "embedded_dialog_bodies": 10,
+      "shell_surfaces": 12,
+      "shell_widgets": 3,
+      "token_import_flag_closed": {
+        "former_flag": "mac ui-pages 'token import' 在 win 清单无逐字同名对应（fe-inventory flagged，fe-restore 未复核）",
+        "resolution": "已闭环：mac pages[1].dialogs[1].name='token import' 与 win accounts.dialogs[8].embedded_bodies[1].name='token import body (auth / session token; preview then import)' 为同一 UI，win 新扫将其归类为内嵌主体而非顶层对话框条目；纯扫描归类差，非平台差异、非缺失"
+      }
+    }
+  },
+  "command_closure": {
+    "verdict": "PASS",
+    "ipc_contracts_rows": 111,
+    "ipc_distinct_commands": 111,
+    "ccf_rows": 300,
+    "ccf_distinct_commands": 127,
+    "ccf_unresolved": 0,
+    "only_in_ipc": 0,
+    "only_in_ccf": 16,
+    "false_positives_excluded": [
+      "custom_instructions_entry_enabled",
+      "recharge_entry_enabled"
+    ],
+    "false_positive_cross_evidence": "两条均在后端 module-recovery commands_not_found 7 条名单内（后端未找到对应 Tauri 命令 handler），证明其为前端 localStorage/UI 门控误报，非真命令",
+    "real_commands": 125,
+    "real_commands_formula": "125 = 111 ipc 合同 + 14 CCF-direct（16 only_in_ccf − 2 误报）",
+    "extraction_undercount": {
+      "command": "mutate_antigravity_accounts",
+      "evidence": "minified 原件 assets/antigravity-accounts-BvRa4NP6.js 内真实调用 Ge(\"mutate_antigravity_accounts\",{action:s}) 字节在场（独立 grep 复核）；antigravity chunk 内命令字面量 5/5 命中（begin/cancel_antigravity_oauth_login、get_antigravity_applied_enhancements、load_antigravity_accounts、mutate_antigravity_accounts）",
+      "frontend_command_universe": "125 真实 + 1 欠记补录 = 126 个前端真实调用命令字面量"
+    }
+  },
+  "per_page_docs": {
+    "verdict": "PASS",
+    "docs_n": 10,
+    "spot_checks": [
+      "pages/README.md：三层来源（封装/解码/分析副本）、计数口径 53/51/10/12/3、命令口径 111+14=125、平台门控事实（48px 拖拽区/hotspot/更新提示）、悬空引用修复说明全部在档",
+      "pages/accounts-frontend.md §4：监督点名两处调用（chatgpt oauth begin/cancel、preview/import token、import_accounts_from_file 等）与 mutate_antigravity_accounts 欠记事实全部落档",
+      "pages/overview-frontend.md：AnalyticsPanel lazy 声明 L42986、6 页签、load_dashboard_analytics/set_dashboard_analytics_active/load_quota_history 时间范围链落档"
+    ]
+  },
+  "true_gaps_and_leftovers": [
+    {
+      "id": "gap-8",
+      "severity": "pointer-only",
+      "what": "audits/macos-1.2.8-baseline/logic/FULL-CHAIN-1.2.8-relay.md:510 仍悬空引用 logic/frontend-pages-1.2.8.md（文件全共享根 0 命中，本轮 find 复核 0 结果）",
+      "status": "逐页文档本体已在 raw/aimami/1.2.8/macos-arm64/frontend/pages/ 产出；audits 指针订正归协调节点（超出 fe 节点写域）"
+    },
+    {
+      "id": "legacy-counts",
+      "severity": "cosmetic",
+      "what": "BASELINE-FINAL-1.2.8.md §2 与 COVERAGE-FINAL-1.2.8.md §2 沿用旧计数 20 子视图/38 对话框",
+      "status": "订正归协调节点；正确口径 21/53(51) 已在 ui-pages win 真源、frontend-inventory-1.2.8.json、frontend-complete-manifest.json、pages/README.md 四处落档"
+    },
+    {
+      "id": "mac-ui-pages-stale",
+      "severity": "cosmetic",
+      "what": "mac ui-pages.json 仍为 2026-12-04 旧扫（20/38/8），未重扫为新扫口径",
+      "status": "共用枚举真源已裁定为 win ui-pages.json（2026-12-10），pages/README.md 已声明；mac 补扫为可选精修，不阻塞"
+    },
+    {
+      "id": "subview-line-fields",
+      "severity": "cosmetic",
+      "what": "4 条 sub_views 条目缺 beautified_line 登记字段",
+      "status": "内容均在 chunk 在场（抽查 overview.statAccounts 在场证实），属登记字段缺失非内容缺失"
+    },
+    {
+      "id": "ledger-backfill",
+      "severity": "coordinator-only",
+      "what": "INDEX.jsonl 追加、producer-ledger、REVERSE-STATUS 回填",
+      "status": "归协调节点（fe 节点写域不含）"
+    },
+    {
+      "id": "no-sourcemap",
+      "severity": "registered-fact",
+      "what": "构建前 TS/JSX 源码不可从发布字节还原（source-maps.txt 0 字节）",
+      "status": "已登记为事实非缺口；还原本体 = 原始字节(dumped) + 解码原件(beautified) + 逐页可读材料(pages/)"
+    },
+    {
+      "id": "dim6-live-reference",
+      "severity": "by-scope",
+      "what": "dim6/live_reference",
+      "status": "依既定口径留空/未执行"
+    }
+  ],
+  "verdict": {
+    "full_restoration_confirmed": true,
+    "denominators": {
+      "dumped_files": 49,
+      "dumped_bytes": 2307814,
+      "js_chunks": 41,
+      "css": 4,
+      "png": 2,
+      "routes": 8,
+      "analytics_tabs": 6,
+      "sub_views": 21,
+      "dialogs_raw": 53,
+      "dialogs_unique": 51,
+      "embedded_dialog_bodies": 10,
+      "shell_surfaces": 12,
+      "shell_widgets": 3,
+      "ipc_contracts": 111,
+      "ccf_commands_union": 127,
+      "real_commands": 125,
+      "frontend_command_universe": 126
+    },
+    "true_missing": 0,
+    "statement": "共用前端构建（双端 41 JS 逐字节同哈希）的逐字节正向还原完整：字节、引用闭合、8 路由、6 页签、21 子视图、53(51) 对话框、10 内嵌主体、12 surfaces、3 widgets、125+1 命令全部独立锚定闭环，无真缺失；遗留项均为指针订正/计数订正/回填类，归协调节点，不构成还原缺口"
+  }
+}

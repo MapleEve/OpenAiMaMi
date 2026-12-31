@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "project": "OpenAiMami",
+  "release": "1.2.8",
+  "license": "Apache-2.0",
+  "stack": "Tauri 2 + React + Rust",
+  "policy": {
+    "content_imported": true,
+    "publication_shape": "Only the standalone Git LFS archive in OpenAiMami IDB contains the .i64 reference databases.",
+    "notes": "Sanitized metadata only. Dual-platform static closure for exactly 95 non-Relay production commands. No full-app or live-reference claim."
+  },
+  "binaries": [
+    {
+      "platform": "macos-arm64",
+      "variant": "release",
+      "source_file": "AiMaMi 1.2.8.app/Contents/MacOS/AiMaMi.i64",
+      "size": 669666434,
+      "sha256": "0d243b2c587dafd6972afcdb4dbe9cffd91ac16806db8ee9cd0d2f8ed01f5d74",
+      "input_binary_size": 76645312,
+      "input_binary_sha256": "88e6a2ef236f654751bc3379b0784c436e83c5bd9a33ec28d8980995ab5e598f"
+    },
+    {
+      "platform": "windows-x64",
+      "variant": "release",
+      "source_file": "AiMaMi 1.2.8 win64.exe.i64",
+      "size": 1000900919,
+      "sha256": "a6c6b7e7c380356fb43d09bc8a2ccd6e79c6d5710e2eb384e7efe54a0f79192a",
+      "input_binary_size": 39719936,
+      "input_binary_sha256": "20b584ad28f5eb2bc5f3a6f8ca9bad0b1e4a297a2437fc90728f30b912652546"
+    }
+  ],
+  "delta_summary": {
+    "baseline": "1.2.7",
+    "target": "1.2.8",
+    "ipc_commands": {
+      "production_nonrelay": 95,
+      "primary": 94,
+      "supplementary": 1,
+      "defined_only_excluded": 12,
+      "local_storage_keys_excluded": 2
+    },
+    "frontend": {
+      "dumped_assets": 49,
+      "scope": "Shared frontend only; independent backend evidence for both platforms"
+    },
+    "backend_scope": "95 non-Relay production commands per platform; Relay out-of-scope; custom_instructions x5 true gap, do not implement",
+    "highlights": [
+      "Independent macOS x86_64 slice from Universal Mach-O, historical macos-arm64 path retained",
+      "Independent Windows PE32+ x64 evidence, 54 tokio_wrapper + 41 dispatcher_direct registrations",
+      "dim6 PASS_STATIC_ACCEPTANCE_MAPPING; no runtime tests or live parity claim"
+    ],
+    "idb_archive": {
+      "file": "AiMaMi-1.2.8-i64-databases.zip",
+      "size": 443148238,
+      "sha256": "7cce10231e3aca60a104faf9e43f6aede4a4ca3c01b81b41506324211b8bfa89",
+      "repo": "https://github.com/MapleEve/OpenAiMami-IDB/tree/main/1.2.8"
+    },
+    "gates": {
+      "consumerStartReady": true,
+      "strictImplementationUse": true,
+      "readyToImplement": true,
+      "implementation_use": true,
+      "gate_accepted": true,
+      "scope": "95 non-Relay production commands only",
+      "dim6": "PASS_STATIC_ACCEPTANCE_MAPPING",
+      "full_leaf_100": false,
+      "live_reference": false,
+      "fullAppCoverageStatus": "not-full-app",
+      "runtime_tests_executed": false
+    }
+  },
+  "published_scope": "Exactly 95 non-Relay production commands per platform, static contract closure; Relay out-of-scope; custom_instructions x5 true gap; no full-app claim"
+}

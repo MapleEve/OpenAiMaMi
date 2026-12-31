@@ -1,0 +1,861 @@
+{
+  "schema": "c5cm.aimami.frontend.inventory.v1",
+  "product": "aimami",
+  "version": "1.2.8",
+  "task_id": "<审计会话>",
+  "session": "<审计会话>",
+  "machine": "<本地机器>",
+  "produced_by": "Claude / <本地机器> (fe-inventory node)",
+  "produced_at": "2026-12-15T04:28:33Z",
+  "scope_ruling": "1.2.8 静态完整基线精修：前端共用一份（用户拍板 + 1.2.7 共用前端先例）；本清点对共用构建只处理一次，覆盖 macos-arm64 与 windows-x64 两个物理目录并核其字节关系；不重复提取两端，不触碰 IDA / 后端 / 共享总账",
+  "prewrite_gate": {
+    "script": "rust-reverse-pipeline/scripts/prewrite-owner-gate.py",
+    "decision": "ALLOW",
+    "write_mode": "owner",
+    "owner_basis": "index_exact_path",
+    "index_exact_path_owners": {
+      "<本地机器>": [
+        2188
+      ]
+    },
+    "foreign_index_path_owners": {},
+    "write_style": "exclusive-create (O_EXCL)"
+  },
+  "sot_binary_verification": {
+    "index_line_2180": {
+      "platform": "macos-arm64",
+      "path": "raw/binary/AiMaMi 1.2.8.app/Contents/MacOS/AiMaMi",
+      "sha256": "88e6a2ef236f654751bc3379b0784c436e83c5bd9a33ec28d8980995ab5e598f",
+      "bytes": 76645312,
+      "verified": "INDEX L2180 原文读回；本节点未复算二进制（前端清点不读 .app 主二进制），mac thin 输入 sha256 5cc5c2e6dee40a293daecefbb5b5ad327464615995648a65870e6d5a5ddaf884 与 macos-arm64/MANIFEST.md 一致"
+    },
+    "index_line_2189": {
+      "platform": "windows-x64",
+      "path": "raw/binary/AiMaMi 1.2.8 win64.exe",
+      "sha256": "20b584ad28f5eb2bc5f3a6f8ca9bad0b1e4a297a2437fc90728f30b912652546",
+      "bytes": 39719936,
+      "verified": "INDEX L2189 原文读回，与 trace notes.binary_identity 一致"
+    }
+  },
+  "packaging_provenance": {
+    "mac_dumped": "tauri-dumper 0.1.5 读 arm64 thin（lipo -thin arm64 自 L2180 fat 主二进制）解出；日志 raw/aimami/1.2.8/macos-arm64/tauri-dumper.log；'Found 49 assets' = 磁盘 49 文件",
+    "win_dumped": "tauri-dumper 0.1.5 直接读 L2189 PE 解出；日志 raw/aimami/1.2.8/windows-x64/tauri-dumper.log；前序节点产出，windows-x64/MANIFEST.md 登记",
+    "frontend_products": "extract_frontend_contracts.py + extract_frontend_ast.mjs + extract_component_control_flow.mjs + merge-control-flow.py + beautify-verify.mjs (prettier 3.10.1) + ui-pages-scan.mjs（仅 win 侧留脚本副本）；mac 产 2026-12-04，win 产 2026-12-10（重跑于 win dumped，红线8 合规，非复制 mac）"
+  },
+  "dir_summary": {
+    "macos-arm64/dumped": {
+      "files": 49,
+      "bytes": 2307814,
+      "breakdown": "index.html 1 + assets 47 (js41+css4+png2) + licenses 1"
+    },
+    "windows-x64/dumped": {
+      "files": 49,
+      "bytes": 2307939,
+      "breakdown": "同结构"
+    },
+    "macos-arm64/frontend": {
+      "files": 63,
+      "bytes": 43559017,
+      "note": "含 AiMaMi.arm64.thin 36,619,200 B 与 beautified/ 41 文件 3,148,816 B"
+    },
+    "windows-x64/frontend": {
+      "files": 66,
+      "bytes": 7134866,
+      "note": "含 beautified/ 41 文件 3,148,816 B（与 mac 逐字节同集合）"
+    }
+  },
+  "cross_platform_byte_compare": {
+    "dumped": {
+      "files_total": 49,
+      "identical": 47,
+      "differing": 2,
+      "only_mac": 0,
+      "only_win": 0,
+      "differing_detail": [
+        {
+          "path": "index.html",
+          "mac_bytes": 1455,
+          "mac_sha256": "d45c9bb8f7fc9ffcc8f1fd5bd4be894d55c82b2fe7a672f976876b360d42a4f1",
+          "win_bytes": 1487,
+          "win_sha256": "054a5097ddf3c232e0437a20f422f12c3ebe3db7ab804f16ea084f3fa570bded"
+        },
+        {
+          "path": "licenses/antigravity-google-sans-OFL.txt",
+          "mac_bytes": 4394,
+          "mac_sha256": "54c290753de0b8a368e9438005a69b878596e24d902dbbc0ff300291d6db2389",
+          "win_bytes": 4487,
+          "win_sha256": "a1e7d3579b59d7406af5a08dc25f115b01eea8af0833486d4f2a3ff83df0bc88"
+        }
+      ],
+      "conclusion": "共用构建字节级确认：47 个 assets/（含全部 41 js 与 4 css、2 png）双端逐字节同 sha256；差异仅 index.html（win 1,487 vs mac 1,455，+32 B）与 licenses/antigravity-google-sans-OFL.txt（win 4,487 vs mac 4,394，+93 B），合计 +125 B = 两端 dumped 字节差 2,307,939−2,307,814"
+    },
+    "frontend_common": {
+      "files": 61,
+      "identical": 54,
+      "differing": 7,
+      "differing_paths": [
+        "ast-facts.json",
+        "beautified-assets.sha256",
+        "beautified-coverage.json",
+        "beautified-files.txt",
+        "beautify-verify.mjs",
+        "frontend-contract-report.md",
+        "ui-pages.json"
+      ],
+      "differing_reason": "ast-facts.json（仅 frontend_root 一键不同，win MANIFEST 已记）/ beautified-assets.sha256 与 beautified-files.txt（平台路径行）/ beautify-verify.mjs（3 B）/ frontend-contract-report.md（Frontend root 一行）/ ui-pages.json（新旧两代扫描器，见 gap-1）",
+      "only_mac": [
+        "AiMaMi.arm64.thin",
+        "frontend-vs-1.2.7.json"
+      ],
+      "only_win": [
+        "MANIFEST.md",
+        "frontend-vs-127.json",
+        "merge-control-flow.py",
+        "ui-pages-scan.mjs",
+        "win-vs-mac-128.json"
+      ]
+    },
+    "beautified": {
+      "files": 41,
+      "bytes_total": 3148816,
+      "identical": "41/41 集合逐字节一致（本节点实测 mac beautified 全表与 win 全表 sha256 相等）"
+    }
+  },
+  "dumped_mac_inventory": [
+    {
+      "path": "assets/accounts-workspace-Bt7RzKS4.js",
+      "bytes": 197513,
+      "sha256": "0f22ab49d6fab694ec5303ba9e0f2f612f6531df96ee200b6128ab4df5f7ed1b"
+    },
+    {
+      "path": "assets/accounts-workspace-ikTw9qaA.css",
+      "bytes": 12513,
+      "sha256": "cc53399e3e2d51db8f675883606ba9b8b4d4350664388595e40b010c9be128ba"
+    },
+    {
+      "path": "assets/analytics-panel-DZx0fkth.js",
+      "bytes": 32308,
+      "sha256": "f1abfac6a1d0f7d1a63bf9109801031d6b4ca0a7cd8f7e8d9ffa44f707e8b248"
+    },
+    {
+      "path": "assets/antigravity-accounts-B6Ntpjuz.css",
+      "bytes": 17143,
+      "sha256": "fe9f83cb82388cbb35b53fa8e70a58f41c54935dad39966288b8609f68a9c226"
+    },
+    {
+      "path": "assets/antigravity-accounts-BvRa4NP6.js",
+      "bytes": 101055,
+      "sha256": "039cbae9c6a708fa94101b2a2f2c207927e4e67eb7f13c6c8d0cb170d2ade0ea"
+    },
+    {
+      "path": "assets/app-DFSjNrJ2.js",
+      "bytes": 1225,
+      "sha256": "3e939a644139bf5c2ba0424b1f024651806bc43a141a84d4777c53e4cf6eff0b"
+    },
+    {
+      "path": "assets/archive-B8tgMLdy.js",
+      "bytes": 422,
+      "sha256": "6829e78ecdba75ba4ecaaee675a936cd96f0c82d6aced07a6964b479ed59557d"
+    },
+    {
+      "path": "assets/badge-DyncK-UY.js",
+      "bytes": 722,
+      "sha256": "e83f9af11e29a3e8dd47272f91af6a970d1b4db2654f21c07d983b80922e6f7c"
+    },
+    {
+      "path": "assets/bento-card-BxuI_sAH.js",
+      "bytes": 549,
+      "sha256": "fc3fd0958ddc8fc4fdb4304514e3a4eea21208a71e15c2d03028e7ab3ff780ed"
+    },
+    {
+      "path": "assets/chart-tooltip-BnCRegcV.js",
+      "bytes": 858,
+      "sha256": "d2f8d693da25739d2c9f08a5dd510404176160e40973c2fddd30acf065821599"
+    },
+    {
+      "path": "assets/chevron-right-Q2QL2FP6.js",
+      "bytes": 298,
+      "sha256": "aca4110275f063de1e7139ab4715c64e5d2424deeb8c3466bca60569f7732978"
+    },
+    {
+      "path": "assets/copy-RxEW33np.js",
+      "bytes": 400,
+      "sha256": "f7a408b053f3e1df718c530155718d99ea31338c57667932315031fb69567efa"
+    },
+    {
+      "path": "assets/dropdown-menu-Besaw_ij.js",
+      "bytes": 21245,
+      "sha256": "3fe2444621dd6a238b726122ee131d82df30a4c15998350aa0c171df1aff9456"
+    },
+    {
+      "path": "assets/gemini-Bk-V9kKu.png",
+      "bytes": 61823,
+      "sha256": "5e7cfecaa53f4f65a313fe89b0f389548126544a78fad8489510c70ae641a4a1"
+    },
+    {
+      "path": "assets/globe-BPJQF1r6.js",
+      "bytes": 411,
+      "sha256": "fd80074d974fa5da65fb33df8e6a21c05e4fb05c60de12de2fac14fa4e4e81b1"
+    },
+    {
+      "path": "assets/index-BFl_oiRB.js",
+      "bytes": 1080,
+      "sha256": "cc1151c6a8c0e29dda2a2ffa9b534009b8518314f90e4a80449d710ff55a68ca"
+    },
+    {
+      "path": "assets/index-BlH7MKmj.js",
+      "bytes": 3489,
+      "sha256": "3ed135fa72ac7fb90f5977518ade7ae0259c374b3696b97154a23613ac01e188"
+    },
+    {
+      "path": "assets/index-CE4mWEzz.js",
+      "bytes": 589,
+      "sha256": "fe76076d858387e1613458d7f3977819b5aa6604f989022acfcb0f32efc66f91"
+    },
+    {
+      "path": "assets/index-DJKzTPVu.js",
+      "bytes": 1044336,
+      "sha256": "2f41b9dc22b21a763ddfaa50e0321d08dccceb8d00b38ea8d12ee88a1c3b77c5"
+    },
+    {
+      "path": "assets/index-DejsjLD7.js",
+      "bytes": 1610,
+      "sha256": "736dbdde41906ee3343e6b8395c2c6ecd29feda3a1070c80c7f16319c78b41f4"
+    },
+    {
+      "path": "assets/index-DkqVay8H.js",
+      "bytes": 1568,
+      "sha256": "56dd11e48c4d54fa4bac753f85b85f8643a83ff44212b3c2c422d38ba5ca69a1"
+    },
+    {
+      "path": "assets/index-weCPKK0S.css",
+      "bytes": 144130,
+      "sha256": "2ea76e68accd1d224d1b0cee8364844a55e1a57e3dcfa551db7f0b95cd09ad78"
+    },
+    {
+      "path": "assets/invoke-error-DHN0ClN_.js",
+      "bytes": 385,
+      "sha256": "522e689226c5ff2ab78b64804977e6121f64f3cbc922364af589c17c0d6a00b7"
+    },
+    {
+      "path": "assets/maintenance-page-BoyTDgGe.js",
+      "bytes": 17876,
+      "sha256": "790c55edaebb0b5d7d45638e6acb5d8ec5619c8673da41efcb083692d5f55109"
+    },
+    {
+      "path": "assets/mcp-page-BioiJvcb.js",
+      "bytes": 12051,
+      "sha256": "28b6427c93d6731b559372fcca000ca9b5f7969937bf736f9e14b2de317968ea"
+    },
+    {
+      "path": "assets/monitor-CgHrGFkX.js",
+      "bytes": 428,
+      "sha256": "0f940fe618e31cffa34ebd3a54ee750deb95b7fc14888384976e63c56bd32b35"
+    },
+    {
+      "path": "assets/pencil-DedFb1jH.js",
+      "bytes": 694,
+      "sha256": "fe196dc73bd22437ba8a75339f12050205285925f15df64e588274b70adb6214"
+    },
+    {
+      "path": "assets/plus-0D3CHM_d.js",
+      "bytes": 322,
+      "sha256": "7f6124f567e0ab9ab3f987a874bd3aa781f50df02ee45514cf7b98b4f5f7982b"
+    },
+    {
+      "path": "assets/refresh-cw-wrY1spPJ.js",
+      "bytes": 489,
+      "sha256": "1888b7fb86fc4e14775f5d1604e8e43fa9213209a82711c1b0202c396f36bede"
+    },
+    {
+      "path": "assets/relay-page-amw4GNn-.js",
+      "bytes": 67975,
+      "sha256": "35ab70c8e9e01ddb0f12e7fed5710f288f699b23260ef93a828e2d7826b09ed8"
+    },
+    {
+      "path": "assets/rotate-ccw-BLOPKYLf.js",
+      "bytes": 368,
+      "sha256": "b8ff1dafc51fb074ceba221cfa09e2ae919d6332662ae97c35a51e5a8a76692b"
+    },
+    {
+      "path": "assets/search-bNCt9_Vo.js",
+      "bytes": 336,
+      "sha256": "ed81badd68ad6a79c8a9091e2e6cee6f8033c9b2a4cf661a6f883b9b253fa5a2"
+    },
+    {
+      "path": "assets/segmented-options-CePt3hXW.js",
+      "bytes": 561,
+      "sha256": "0b930e233f5b1969010522809bdf1560ed15ad81b444749ea138530bcadf7534"
+    },
+    {
+      "path": "assets/select-PO3zhnt6.js",
+      "bytes": 21690,
+      "sha256": "a68dc4ce0bd706a3f509f2e7aed23f6d16ff0cdae462de1d3e1359c4b8e1a35c"
+    },
+    {
+      "path": "assets/server-BkdVh8Xy.js",
+      "bytes": 507,
+      "sha256": "5a5b89e5a8bb06f793d7557d0b6dfb52adf1fe08a8f57d8dc560dc6137888dff"
+    },
+    {
+      "path": "assets/sessions-page-BaBy6njG.css",
+      "bytes": 18001,
+      "sha256": "9d055c8222ca75625e2f147c9a70fa79191be98d34f96f676780fba53d7904ac"
+    },
+    {
+      "path": "assets/sessions-page-By5w-ORw.js",
+      "bytes": 460054,
+      "sha256": "3bfa798ad5d74d8e40f1089a9cb6d8405566435ee11590b4b3896b3a965683d7"
+    },
+    {
+      "path": "assets/settings-page-DxpcgZ06.js",
+      "bytes": 10061,
+      "sha256": "c274e18c2cb44f7933af9f6ef63b5ff170930073090cceb18558ae8c1ad0410d"
+    },
+    {
+      "path": "assets/skills-page-CTK5GA7a.js",
+      "bytes": 9636,
+      "sha256": "17ca0708017014e3265c67c50141b4858155c5db2a98897408456419deebccf0"
+    },
+    {
+      "path": "assets/switch-BfcnFe-C.js",
+      "bytes": 2454,
+      "sha256": "7eef6fcd53fcbeaecc02887fbda59fb95dd731e646402e8da848cddc7760eb71"
+    },
+    {
+      "path": "assets/trash-2-BQcRFQzg.js",
+      "bytes": 526,
+      "sha256": "893aece3a995ee5ad4de5b12902e3dfdc4dcbf842aa5bcb312514b3cd5dd6c04"
+    },
+    {
+      "path": "assets/upload-C6D3w7kl.js",
+      "bytes": 426,
+      "sha256": "d80a68099c0c05aefbac45f2b982cf9aa0e34180bd775b42bc384c510895aa7b"
+    },
+    {
+      "path": "assets/usage-refresh-scope-setting-DCf9JnE9.js",
+      "bytes": 2444,
+      "sha256": "963d1609a784ad38b05d69bca574bd5a1cd4b3f4b382e5f01e943218b54c4db5"
+    },
+    {
+      "path": "assets/use-display-clock-C0xzBZVr.js",
+      "bytes": 2057,
+      "sha256": "cbd220f25339810bc7d1dda817762df52c22c0db90081f0d35cba748bd857891"
+    },
+    {
+      "path": "assets/use-reduced-motion-CglIykuF.js",
+      "bytes": 139,
+      "sha256": "59fc7c89c113ce80c7ee2e58ae08a56193e626eb821ed72d49bc13c92a3b9310"
+    },
+    {
+      "path": "assets/woyao-pro-DqsTB8HE.png",
+      "bytes": 26767,
+      "sha256": "e5ba0fcd3eeb1724adf499693e864d3e912fe7e782065b329cb5a651cf34d8bd"
+    },
+    {
+      "path": "assets/zap-B-wpX0do.js",
+      "bytes": 431,
+      "sha256": "39201054324c738f3c95525e75913ef1dd929b6d5a8d2b0efcaa42d7f05c434d"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1455,
+      "sha256": "d45c9bb8f7fc9ffcc8f1fd5bd4be894d55c82b2fe7a672f976876b360d42a4f1"
+    },
+    {
+      "path": "licenses/antigravity-google-sans-OFL.txt",
+      "bytes": 4394,
+      "sha256": "54c290753de0b8a368e9438005a69b878596e24d902dbbc0ff300291d6db2389"
+    }
+  ],
+  "dumped_win_inventory": [
+    {
+      "path": "assets/accounts-workspace-Bt7RzKS4.js",
+      "bytes": 197513,
+      "sha256": "0f22ab49d6fab694ec5303ba9e0f2f612f6531df96ee200b6128ab4df5f7ed1b"
+    },
+    {
+      "path": "assets/accounts-workspace-ikTw9qaA.css",
+      "bytes": 12513,
+      "sha256": "cc53399e3e2d51db8f675883606ba9b8b4d4350664388595e40b010c9be128ba"
+    },
+    {
+      "path": "assets/analytics-panel-DZx0fkth.js",
+      "bytes": 32308,
+      "sha256": "f1abfac6a1d0f7d1a63bf9109801031d6b4ca0a7cd8f7e8d9ffa44f707e8b248"
+    },
+    {
+      "path": "assets/antigravity-accounts-B6Ntpjuz.css",
+      "bytes": 17143,
+      "sha256": "fe9f83cb82388cbb35b53fa8e70a58f41c54935dad39966288b8609f68a9c226"
+    },
+    {
+      "path": "assets/antigravity-accounts-BvRa4NP6.js",
+      "bytes": 101055,
+      "sha256": "039cbae9c6a708fa94101b2a2f2c207927e4e67eb7f13c6c8d0cb170d2ade0ea"
+    },
+    {
+      "path": "assets/app-DFSjNrJ2.js",
+      "bytes": 1225,
+      "sha256": "3e939a644139bf5c2ba0424b1f024651806bc43a141a84d4777c53e4cf6eff0b"
+    },
+    {
+      "path": "assets/archive-B8tgMLdy.js",
+      "bytes": 422,
+      "sha256": "6829e78ecdba75ba4ecaaee675a936cd96f0c82d6aced07a6964b479ed59557d"
+    },
+    {
+      "path": "assets/badge-DyncK-UY.js",
+      "bytes": 722,
+      "sha256": "e83f9af11e29a3e8dd47272f91af6a970d1b4db2654f21c07d983b80922e6f7c"
+    },
+    {
+      "path": "assets/bento-card-BxuI_sAH.js",
+      "bytes": 549,
+      "sha256": "fc3fd0958ddc8fc4fdb4304514e3a4eea21208a71e15c2d03028e7ab3ff780ed"
+    },
+    {
+      "path": "assets/chart-tooltip-BnCRegcV.js",
+      "bytes": 858,
+      "sha256": "d2f8d693da25739d2c9f08a5dd510404176160e40973c2fddd30acf065821599"
+    },
+    {
+      "path": "assets/chevron-right-Q2QL2FP6.js",
+      "bytes": 298,
+      "sha256": "aca4110275f063de1e7139ab4715c64e5d2424deeb8c3466bca60569f7732978"
+    },
+    {
+      "path": "assets/copy-RxEW33np.js",
+      "bytes": 400,
+      "sha256": "f7a408b053f3e1df718c530155718d99ea31338c57667932315031fb69567efa"
+    },
+    {
+      "path": "assets/dropdown-menu-Besaw_ij.js",
+      "bytes": 21245,
+      "sha256": "3fe2444621dd6a238b726122ee131d82df30a4c15998350aa0c171df1aff9456"
+    },
+    {
+      "path": "assets/gemini-Bk-V9kKu.png",
+      "bytes": 61823,
+      "sha256": "5e7cfecaa53f4f65a313fe89b0f389548126544a78fad8489510c70ae641a4a1"
+    },
+    {
+      "path": "assets/globe-BPJQF1r6.js",
+      "bytes": 411,
+      "sha256": "fd80074d974fa5da65fb33df8e6a21c05e4fb05c60de12de2fac14fa4e4e81b1"
+    },
+    {
+      "path": "assets/index-BFl_oiRB.js",
+      "bytes": 1080,
+      "sha256": "cc1151c6a8c0e29dda2a2ffa9b534009b8518314f90e4a80449d710ff55a68ca"
+    },
+    {
+      "path": "assets/index-BlH7MKmj.js",
+      "bytes": 3489,
+      "sha256": "3ed135fa72ac7fb90f5977518ade7ae0259c374b3696b97154a23613ac01e188"
+    },
+    {
+      "path": "assets/index-CE4mWEzz.js",
+      "bytes": 589,
+      "sha256": "fe76076d858387e1613458d7f3977819b5aa6604f989022acfcb0f32efc66f91"
+    },
+    {
+      "path": "assets/index-DJKzTPVu.js",
+      "bytes": 1044336,
+      "sha256": "2f41b9dc22b21a763ddfaa50e0321d08dccceb8d00b38ea8d12ee88a1c3b77c5"
+    },
+    {
+      "path": "assets/index-DejsjLD7.js",
+      "bytes": 1610,
+      "sha256": "736dbdde41906ee3343e6b8395c2c6ecd29feda3a1070c80c7f16319c78b41f4"
+    },
+    {
+      "path": "assets/index-DkqVay8H.js",
+      "bytes": 1568,
+      "sha256": "56dd11e48c4d54fa4bac753f85b85f8643a83ff44212b3c2c422d38ba5ca69a1"
+    },
+    {
+      "path": "assets/index-weCPKK0S.css",
+      "bytes": 144130,
+      "sha256": "2ea76e68accd1d224d1b0cee8364844a55e1a57e3dcfa551db7f0b95cd09ad78"
+    },
+    {
+      "path": "assets/invoke-error-DHN0ClN_.js",
+      "bytes": 385,
+      "sha256": "522e689226c5ff2ab78b64804977e6121f64f3cbc922364af589c17c0d6a00b7"
+    },
+    {
+      "path": "assets/maintenance-page-BoyTDgGe.js",
+      "bytes": 17876,
+      "sha256": "790c55edaebb0b5d7d45638e6acb5d8ec5619c8673da41efcb083692d5f55109"
+    },
+    {
+      "path": "assets/mcp-page-BioiJvcb.js",
+      "bytes": 12051,
+      "sha256": "28b6427c93d6731b559372fcca000ca9b5f7969937bf736f9e14b2de317968ea"
+    },
+    {
+      "path": "assets/monitor-CgHrGFkX.js",
+      "bytes": 428,
+      "sha256": "0f940fe618e31cffa34ebd3a54ee750deb95b7fc14888384976e63c56bd32b35"
+    },
+    {
+      "path": "assets/pencil-DedFb1jH.js",
+      "bytes": 694,
+      "sha256": "fe196dc73bd22437ba8a75339f12050205285925f15df64e588274b70adb6214"
+    },
+    {
+      "path": "assets/plus-0D3CHM_d.js",
+      "bytes": 322,
+      "sha256": "7f6124f567e0ab9ab3f987a874bd3aa781f50df02ee45514cf7b98b4f5f7982b"
+    },
+    {
+      "path": "assets/refresh-cw-wrY1spPJ.js",
+      "bytes": 489,
+      "sha256": "1888b7fb86fc4e14775f5d1604e8e43fa9213209a82711c1b0202c396f36bede"
+    },
+    {
+      "path": "assets/relay-page-amw4GNn-.js",
+      "bytes": 67975,
+      "sha256": "35ab70c8e9e01ddb0f12e7fed5710f288f699b23260ef93a828e2d7826b09ed8"
+    },
+    {
+      "path": "assets/rotate-ccw-BLOPKYLf.js",
+      "bytes": 368,
+      "sha256": "b8ff1dafc51fb074ceba221cfa09e2ae919d6332662ae97c35a51e5a8a76692b"
+    },
+    {
+      "path": "assets/search-bNCt9_Vo.js",
+      "bytes": 336,
+      "sha256": "ed81badd68ad6a79c8a9091e2e6cee6f8033c9b2a4cf661a6f883b9b253fa5a2"
+    },
+    {
+      "path": "assets/segmented-options-CePt3hXW.js",
+      "bytes": 561,
+      "sha256": "0b930e233f5b1969010522809bdf1560ed15ad81b444749ea138530bcadf7534"
+    },
+    {
+      "path": "assets/select-PO3zhnt6.js",
+      "bytes": 21690,
+      "sha256": "a68dc4ce0bd706a3f509f2e7aed23f6d16ff0cdae462de1d3e1359c4b8e1a35c"
+    },
+    {
+      "path": "assets/server-BkdVh8Xy.js",
+      "bytes": 507,
+      "sha256": "5a5b89e5a8bb06f793d7557d0b6dfb52adf1fe08a8f57d8dc560dc6137888dff"
+    },
+    {
+      "path": "assets/sessions-page-BaBy6njG.css",
+      "bytes": 18001,
+      "sha256": "9d055c8222ca75625e2f147c9a70fa79191be98d34f96f676780fba53d7904ac"
+    },
+    {
+      "path": "assets/sessions-page-By5w-ORw.js",
+      "bytes": 460054,
+      "sha256": "3bfa798ad5d74d8e40f1089a9cb6d8405566435ee11590b4b3896b3a965683d7"
+    },
+    {
+      "path": "assets/settings-page-DxpcgZ06.js",
+      "bytes": 10061,
+      "sha256": "c274e18c2cb44f7933af9f6ef63b5ff170930073090cceb18558ae8c1ad0410d"
+    },
+    {
+      "path": "assets/skills-page-CTK5GA7a.js",
+      "bytes": 9636,
+      "sha256": "17ca0708017014e3265c67c50141b4858155c5db2a98897408456419deebccf0"
+    },
+    {
+      "path": "assets/switch-BfcnFe-C.js",
+      "bytes": 2454,
+      "sha256": "7eef6fcd53fcbeaecc02887fbda59fb95dd731e646402e8da848cddc7760eb71"
+    },
+    {
+      "path": "assets/trash-2-BQcRFQzg.js",
+      "bytes": 526,
+      "sha256": "893aece3a995ee5ad4de5b12902e3dfdc4dcbf842aa5bcb312514b3cd5dd6c04"
+    },
+    {
+      "path": "assets/upload-C6D3w7kl.js",
+      "bytes": 426,
+      "sha256": "d80a68099c0c05aefbac45f2b982cf9aa0e34180bd775b42bc384c510895aa7b"
+    },
+    {
+      "path": "assets/usage-refresh-scope-setting-DCf9JnE9.js",
+      "bytes": 2444,
+      "sha256": "963d1609a784ad38b05d69bca574bd5a1cd4b3f4b382e5f01e943218b54c4db5"
+    },
+    {
+      "path": "assets/use-display-clock-C0xzBZVr.js",
+      "bytes": 2057,
+      "sha256": "cbd220f25339810bc7d1dda817762df52c22c0db90081f0d35cba748bd857891"
+    },
+    {
+      "path": "assets/use-reduced-motion-CglIykuF.js",
+      "bytes": 139,
+      "sha256": "59fc7c89c113ce80c7ee2e58ae08a56193e626eb821ed72d49bc13c92a3b9310"
+    },
+    {
+      "path": "assets/woyao-pro-DqsTB8HE.png",
+      "bytes": 26767,
+      "sha256": "e5ba0fcd3eeb1724adf499693e864d3e912fe7e782065b329cb5a651cf34d8bd"
+    },
+    {
+      "path": "assets/zap-B-wpX0do.js",
+      "bytes": 431,
+      "sha256": "39201054324c738f3c95525e75913ef1dd929b6d5a8d2b0efcaa42d7f05c434d"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1487,
+      "sha256": "054a5097ddf3c232e0437a20f422f12c3ebe3db7ab804f16ea084f3fa570bded"
+    },
+    {
+      "path": "licenses/antigravity-google-sans-OFL.txt",
+      "bytes": 4487,
+      "sha256": "a1e7d3579b59d7406af5a08dc25f115b01eea8af0833486d4f2a3ff83df0bc88"
+    }
+  ],
+  "page_dialog_resource_enumeration": {
+    "source_of_truth": "windows-x64/frontend/ui-pages.json（2026-12-10T08:10:02Z，ui-pages-scan.mjs 新扫；schema c5cm.aimami.frontend.ui-pages.v1）+ 本节点独立 import 图核验",
+    "entry": "index.html → assets/index-DJKzTPVu.js（1,044,336 B sha256 2f41b9dc22b2…）+ assets/index-weCPKK0S.css（144,130 B）",
+    "navigation_model": "state-based view switch，无 react-router（router_calls=0）；route_keys const cE@index-DJKzTPVu.js L25722；nav const SP@L28716",
+    "routes": [
+      "overview(内联)",
+      "accounts",
+      "sessions",
+      "mcp",
+      "skills",
+      "relayModel",
+      "maintenance",
+      "settings"
+    ],
+    "route_total": 8,
+    "lazy_page_chunks": 7,
+    "inline_pages": 1,
+    "entry_dynamic_imports": {
+      "call_sites": 18,
+      "unique_targets": [
+        "skills-page-CTK5GA7a.js",
+        "settings-page-DxpcgZ06.js",
+        "sessions-page-By5w-ORw.js",
+        "relay-page-amw4GNn-.js",
+        "mcp-page-BioiJvcb.js",
+        "maintenance-page-BoyTDgGe.js",
+        "accounts-workspace-Bt7RzKS4.js",
+        "analytics-panel-DZx0fkth.js",
+        "index-DkqVay8H.js",
+        "index-BFl_oiRB.js",
+        "app-DFSjNrJ2.js"
+      ]
+    },
+    "nested_dynamic_imports": {
+      "accounts-workspace": [
+        "antigravity-accounts-BvRa4NP6.js",
+        "index-DejsjLD7.js"
+      ],
+      "antigravity-accounts": [
+        "index-DJKzTPVu.js"
+      ],
+      "maintenance-page": [
+        "index-DejsjLD7.js"
+      ],
+      "relay-page": [
+        "index-DejsjLD7.js"
+      ],
+      "sessions-page": [
+        "index-DejsjLD7.js"
+      ],
+      "skills-page": [
+        "index-DejsjLD7.js"
+      ],
+      "settings-page": [
+        "app-DFSjNrJ2.js"
+      ]
+    },
+    "js_chunks": {
+      "total": 41,
+      "dynamically_imported": 14,
+      "shared_component_chunks": 27,
+      "orphan_chunks": 0,
+      "dangling_import_targets": 0,
+      "all_47_assets_string_referenced": true
+    },
+    "asset_breakdown": {
+      "js": 41,
+      "css": 4,
+      "png": 2,
+      "css_list": [
+        "accounts-workspace-ikTw9qaA.css 12,513 B",
+        "antigravity-accounts-B6Ntpjuz.css 17,143 B",
+        "index-weCPKK0S.css 144,130 B",
+        "sessions-page-BaBy6njG.css 18,001 B"
+      ],
+      "png_list": [
+        "gemini-Bk-V9kKu.png 61,823 B",
+        "woyao-pro-DqsTB8HE.png 26,767 B"
+      ]
+    },
+    "lazy_non_page_panels": [
+      {
+        "name": "AnalyticsPanel",
+        "chunk": "assets/analytics-panel-DZx0fkth.js",
+        "tabs": 6,
+        "used_by": [
+          "overview"
+        ]
+      }
+    ],
+    "per_page_detail": {
+      "overview": {
+        "sub_views": 5,
+        "dialogs": 2
+      },
+      "accounts": {
+        "sub_views": 3,
+        "dialogs": 19
+      },
+      "mcp": {
+        "sub_views": 1,
+        "dialogs": 2
+      },
+      "skills": {
+        "sub_views": 1,
+        "dialogs": 3
+      },
+      "relayModel": {
+        "sub_views": 4,
+        "dialogs": 12
+      },
+      "sessions": {
+        "sub_views": 2,
+        "dialogs": 8
+      },
+      "maintenance": {
+        "sub_views": 1,
+        "dialogs": 4
+      },
+      "settings": {
+        "sub_views": 4,
+        "dialogs": 3
+      }
+    },
+    "totals": {
+      "sub_views": 21,
+      "dialogs": 53,
+      "shell_surfaces": "12（counts 仅计数）",
+      "embedded_dialog_bodies": "10（counts 仅计数）",
+      "shell_widgets": "3（counts 仅计数）",
+      "lazy_sub_panels": "1（counts 仅计数）",
+      "dead_i18n_namespaces": 6,
+      "dead_i18n_list": [
+        "app",
+        "voice",
+        "import",
+        "subscription",
+        "customInstructions",
+        "tray"
+      ]
+    },
+    "plugin_chunks": 4,
+    "route_cap_note": "未设 8 路由上限：8 路由 + 1 lazy 面板 + 21 子视图 + 53 对话框条目 + 12 shell surfaces 全部入账；条目级明细以 ui-pages.json 为准"
+  },
+  "per_page_docs_status": {
+    "markdown_per_page_docs": "不存在任何逐页 markdown 文档集（audits/macos-1.2.8-baseline/logic/ 六册为后端 lane 分册；windows-1.2.8-baseline/logic/ 两册同）；逐页枚举唯一载体 = ui-pages.json",
+    "ui_pages_versions": {
+      "mac": "2026-12-04T04:46:52Z 旧扫（55,811 B；sub_views 20 / dialogs 38 / shell_surfaces 8 / dead_i18n 4；counts 10 键）",
+      "win": "2026-12-10T08:10:02Z 新扫（77,026 B；sub_views 21 / dialogs 53 / shell_surfaces 12 / dead_i18n 6；counts 19 键）"
+    },
+    "consumer_docs_using_stale_counts": [
+      "internal-reverse/audits/BASELINE-FINAL-1.2.8.md §2（L51：子视图 20、对话框 38）",
+      "internal-reverse/audits/COVERAGE-FINAL-1.2.8.md §2（20 子视图 / 38 对话框）"
+    ]
+  },
+  "whi1xsyet_check": {
+    "result": "not_found",
+    "searched": [
+      "grep -rln whi1xsyet 全共享根（*.json* *.md *.jsonl *.txt）0 命中",
+      "find -name '*whi1xsyet*' maxdepth 6 0 命中",
+      "REVERSE-STATUS.md / task-plan.json 0 命中"
+    ],
+    "conclusion": "无可复用文件，本清点为该缺口的首次落盘"
+  },
+  "gaps": [
+    {
+      "id": "gap-1",
+      "sev": "high",
+      "what": "mac ui-pages.json 为旧扫描代产物，对同一份字节级相同 JS 少计：sub_views 20 vs 21、dialogs 38 vs 53（条目级 42 内容站点 + 8 原生对话框 + 1 shell 经 props）、shell_surfaces 8 vs 12、dead_i18n 4 vs 6",
+      "where": "raw/aimami/1.2.8/macos-arm64/frontend/ui-pages.json（55,811 B）vs windows-x64/frontend/ui-pages.json（77,026 B）",
+      "fix": "以 windows-x64/frontend/ui-pages-scan.mjs 新扫对 mac dumped 重跑（共用构建一次处理口径下也可直接以 win ui-pages.json 为共用唯一真源，mac 副本标注 superseded）"
+    },
+    {
+      "id": "gap-2",
+      "sev": "medium",
+      "what": "mac frontend 目录无 MANIFEST.md（63 文件产品中 25 个合同/CCF/AST/ui-pages 产物无逐文件清单；win 有 30,590 B MANIFEST.md 含 63 产品逐项 sha256）",
+      "where": "raw/aimami/1.2.8/macos-arm64/frontend/（对照 windows-x64/frontend/MANIFEST.md sha256 825e538c0216…）",
+      "fix": "为 mac frontend 补 MANIFEST.md（或共用口径下声明 win MANIFEST 覆盖共用产物集 + mac 特有 thin/frontend-vs-1.2.7.json 两文件另列）"
+    },
+    {
+      "id": "gap-3",
+      "sev": "medium",
+      "what": "扫描器脚本 ui-pages-scan.mjs（78,573 B）与 merge-control-flow.py（3,303 B）仅存于 win frontend；mac frontend 无脚本副本，复现 mac 旧扫不可直接对齐",
+      "where": "windows-x64/frontend/ui-pages-scan.mjs / merge-control-flow.py",
+      "fix": "共用口径下不必复制；若 gap-1 选重跑 mac 则需脚本副本"
+    },
+    {
+      "id": "gap-4",
+      "sev": "medium",
+      "what": "两端 dumped（原始字节原件）均无独立 frontend-assets.sha256 清单文件；win 侧 tauri-dumper.log 内含逐文件 sha256，mac 侧无等价物",
+      "where": "raw/aimami/1.2.8/{macos-arm64,windows-x64}/dumped/",
+      "fix": "以本文件 dumped_*_inventory 两表（49×2 行全 sha256）作为已落盘替代，无需再产；或后续补前端资产 sha 清单文件"
+    },
+    {
+      "id": "gap-5",
+      "sev": "low",
+      "what": "VERSION-BASELINE.md 两端均未产（mac MANIFEST 明记『由后续流水线步骤产出』，至今未产）",
+      "where": "raw/aimami/1.2.8/*/frontend/",
+      "fix": "由前端/门控节点补"
+    },
+    {
+      "id": "gap-6",
+      "sev": "low",
+      "what": "新扫 ui-pages.json 四类仅有计数无明细条目：shell_surfaces 12、embedded_dialog_bodies 10、shell_widgets 3、lazy_sub_panels 1（counts 有值、数组缺位）",
+      "where": "windows-x64/frontend/ui-pages.json counts 键",
+      "fix": "逐页文档化时补四类明细（beautified 行号已可从扫描重放取得）"
+    },
+    {
+      "id": "gap-7",
+      "sev": "info",
+      "what": "消费者文档沿用旧扫计数（BASELINE-FINAL-1.2.8 §2 与 COVERAGE-FINAL-1.2.8 §2 记 20/38），与新扫 21/53 不一致",
+      "where": "internal-reverse/audits/ 两文件",
+      "fix": "由协调节点/消费者文档节点按 gap-1 裁决结果订正（本节点无权改 audits 规则文件）"
+    },
+    {
+      "id": "gap-8",
+      "sev": "medium",
+      "what": "悬空引用：FULL-CHAIN-1.2.8-relay.md §8.6（L510）写「前端 UI/state 逐页叙述（见 logic/frontend-pages-1.2.8.md）」，该文件全共享根 0 命中（唯一命中即引用行本身）；消费者被指向不存在的逐页文档",
+      "where": "internal-reverse/audits/macos-1.2.8-baseline/logic/FULL-CHAIN-1.2.8-relay.md:510 → logic/frontend-pages-1.2.8.md（缺）",
+      "fix": "由逐页还原节点（fe-restore）产出 frontend-pages-1.2.8.md 落 audits/macos-1.2.8-baseline/logic/（windows bundle 如需对应物由协调裁决），或订正引用行指向 ui-pages.json"
+    }
+  ],
+  "numbers_digest": {
+    "dumped_mac": "49 files / 2,307,814 B",
+    "dumped_win": "49 files / 2,307,939 B",
+    "frontend_mac": "63 files / 43,559,017 B（含 thin 36,619,200 B）",
+    "frontend_win": "66 files / 7,134,866 B",
+    "js_chunks": 41,
+    "css": 4,
+    "png": 2,
+    "licenses": 1,
+    "routes": 8,
+    "lazy_page_chunks": 7,
+    "lazy_panel": 1,
+    "sub_views": 21,
+    "dialogs": 53,
+    "shared_chunks": 27,
+    "plugin_chunks": 4,
+    "dead_i18n": 6,
+    "beautified": "41 files / 3,148,816 B 双端逐字节同集合",
+    "cross_platform": "dumped 差 125 B（index.html +32 / license +93），其余 47 assets 逐字节同",
+    "dangling_refs": "FULL-CHAIN-1.2.8-relay.md:510 → frontend-pages-1.2.8.md 缺失（gap-8）"
+  }
+}

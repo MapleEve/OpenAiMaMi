@@ -1,0 +1,980 @@
+{
+  "schema": "c5cm.aimami.frontend.platform-parity.v1",
+  "version": "1.2.8",
+  "platform_from": "macos-arm64",
+  "platform_to": "windows-x64",
+  "comparison_axis": "cross-platform, same version（只读事实登记）",
+  "purpose": "win↔mac 平台差异初判（前端层）：命令集 / 资产 / 派生产物逐项比对；不构成平台外推——windows-x64 侧每个数字均由 win PE 解包产物实算，macos-arm64 侧只作只读参照",
+  "platform_from_rationale": "macos-arm64 先收口（DONE_STATIC_FULL_BASELINE_MAC），按红线28 作为参照侧；platform_to = 本次认领的 windows-x64",
+  "source": "recomputed from raw/aimami/1.2.8/{windows-x64,macos-arm64}/{dumped,frontend/*}；win PE sha256 现场复算",
+  "produced_by": "Claude / <本地机器>",
+  "session": "<审计会话>",
+  "task_id": "<审计会话>",
+  "produced_at": "2026-12-10T10:04:47Z",
+  "workflow_run_id": "wf_a5f4b7da-219",
+  "binaries": {
+    "windows-x64": {
+      "path": "raw/binary/AiMaMi 1.2.8 win64.exe",
+      "sha256": "20b584ad28f5eb2bc5f3a6f8ca9bad0b1e4a297a2437fc90728f30b912652546",
+      "size": 39719936,
+      "sha256_recomputed": "20b584ad28f5eb2bc5f3a6f8ca9bad0b1e4a297a2437fc90728f30b912652546",
+      "size_recomputed": 39719936,
+      "mtime_utc": "2026-12-04 03:51:00 UTC",
+      "basis": "本节点现场复算 sha256/size"
+    },
+    "macos-arm64": {
+      "path": "raw/binary/AiMaMi 1.2.8.app/Contents/MacOS/AiMaMi",
+      "sha256": "88e6a2ef236f654751bc3379b0784c436e83c5bd9a33ec28d8980995ab5e598f",
+      "size": 76645312,
+      "thin_sha256": "5cc5c2e6dee40a293daecefbb5b5ad327464615995648a65870e6d5a5ddaf884",
+      "thin_size": 36619200,
+      "basis": "取自根 INDEX.jsonl L2180 / L2182 登记值；本节点未重算 mac 二进制"
+    }
+  },
+  "dumped_assets": {
+    "files": {
+      "windows-x64": 49,
+      "macos-arm64": 49
+    },
+    "bytes": {
+      "windows-x64": 2307939,
+      "macos-arm64": 2307814
+    },
+    "byte_identical": 47,
+    "same_relpath": 49,
+    "only_windows-x64": [],
+    "only_macos-arm64": [],
+    "content_differing": [],
+    "line_ending_only": [
+      {
+        "file": "index.html",
+        "win_bytes": 1487,
+        "mac_bytes": 1455,
+        "delta_bytes": 32,
+        "win_sha256": "054a5097ddf3c232e0437a20f422f12c3ebe3db7ab804f16ea084f3fa570bded",
+        "mac_sha256": "d45c9bb8f7fc9ffcc8f1fd5bd4be894d55c82b2fe7a672f976876b360d42a4f1",
+        "win_CR": 32,
+        "win_CRLF": 31,
+        "win_LF": 58,
+        "mac_CR": 0,
+        "mac_LF": 58,
+        "win_bare_LF": 27,
+        "win_bare_CR": 1,
+        "basis": "win 字节流删除全部 CR(0x0D) 后与 mac 逐字节相等；差异仅为行尾 CR"
+      },
+      {
+        "file": "licenses/antigravity-google-sans-OFL.txt",
+        "win_bytes": 4487,
+        "mac_bytes": 4394,
+        "delta_bytes": 93,
+        "win_sha256": "a1e7d3579b59d7406af5a08dc25f115b01eea8af0833486d4f2a3ff83df0bc88",
+        "mac_sha256": "54c290753de0b8a368e9438005a69b878596e24d902dbbc0ff300291d6db2389",
+        "win_CR": 93,
+        "win_CRLF": 93,
+        "win_LF": 93,
+        "mac_CR": 0,
+        "mac_LF": 93,
+        "win_bare_LF": 0,
+        "win_bare_CR": 0,
+        "basis": "win 字节流删除全部 CR(0x0D) 后与 mac 逐字节相等；差异仅为行尾 CR"
+      }
+    ],
+    "content_identical_after_cr_normalization": true,
+    "extension_histogram_windows-x64": {
+      ".css": 4,
+      ".html": 1,
+      ".js": 41,
+      ".png": 2,
+      ".txt": 1
+    },
+    "js_byte_identical": [
+      "assets/accounts-workspace-Bt7RzKS4.js",
+      "assets/analytics-panel-DZx0fkth.js",
+      "assets/antigravity-accounts-BvRa4NP6.js",
+      "assets/app-DFSjNrJ2.js",
+      "assets/archive-B8tgMLdy.js",
+      "assets/badge-DyncK-UY.js",
+      "assets/bento-card-BxuI_sAH.js",
+      "assets/chart-tooltip-BnCRegcV.js",
+      "assets/chevron-right-Q2QL2FP6.js",
+      "assets/copy-RxEW33np.js",
+      "assets/dropdown-menu-Besaw_ij.js",
+      "assets/globe-BPJQF1r6.js",
+      "assets/index-BFl_oiRB.js",
+      "assets/index-BlH7MKmj.js",
+      "assets/index-CE4mWEzz.js",
+      "assets/index-DJKzTPVu.js",
+      "assets/index-DejsjLD7.js",
+      "assets/index-DkqVay8H.js",
+      "assets/invoke-error-DHN0ClN_.js",
+      "assets/maintenance-page-BoyTDgGe.js",
+      "assets/mcp-page-BioiJvcb.js",
+      "assets/monitor-CgHrGFkX.js",
+      "assets/pencil-DedFb1jH.js",
+      "assets/plus-0D3CHM_d.js",
+      "assets/refresh-cw-wrY1spPJ.js",
+      "assets/relay-page-amw4GNn-.js",
+      "assets/rotate-ccw-BLOPKYLf.js",
+      "assets/search-bNCt9_Vo.js",
+      "assets/segmented-options-CePt3hXW.js",
+      "assets/select-PO3zhnt6.js",
+      "assets/server-BkdVh8Xy.js",
+      "assets/sessions-page-By5w-ORw.js",
+      "assets/settings-page-DxpcgZ06.js",
+      "assets/skills-page-CTK5GA7a.js",
+      "assets/switch-BfcnFe-C.js",
+      "assets/trash-2-BQcRFQzg.js",
+      "assets/upload-C6D3w7kl.js",
+      "assets/usage-refresh-scope-setting-DCf9JnE9.js",
+      "assets/use-display-clock-C0xzBZVr.js",
+      "assets/use-reduced-motion-CglIykuF.js",
+      "assets/zap-B-wpX0do.js"
+    ]
+  },
+  "frontend_products": {
+    "files": {
+      "windows-x64": 64,
+      "macos-arm64": 63
+    },
+    "bytes": {
+      "windows-x64": 7029039,
+      "macos-arm64": 43559017
+    },
+    "byte_identical": [
+      "api-map.json",
+      "beautified/accounts-workspace-Bt7RzKS4.js",
+      "beautified/analytics-panel-DZx0fkth.js",
+      "beautified/antigravity-accounts-BvRa4NP6.js",
+      "beautified/app-DFSjNrJ2.js",
+      "beautified/archive-B8tgMLdy.js",
+      "beautified/badge-DyncK-UY.js",
+      "beautified/bento-card-BxuI_sAH.js",
+      "beautified/chart-tooltip-BnCRegcV.js",
+      "beautified/chevron-right-Q2QL2FP6.js",
+      "beautified/copy-RxEW33np.js",
+      "beautified/dropdown-menu-Besaw_ij.js",
+      "beautified/globe-BPJQF1r6.js",
+      "beautified/index-BFl_oiRB.js",
+      "beautified/index-BlH7MKmj.js",
+      "beautified/index-CE4mWEzz.js",
+      "beautified/index-DJKzTPVu.js",
+      "beautified/index-DejsjLD7.js",
+      "beautified/index-DkqVay8H.js",
+      "beautified/invoke-error-DHN0ClN_.js",
+      "beautified/maintenance-page-BoyTDgGe.js",
+      "beautified/mcp-page-BioiJvcb.js",
+      "beautified/monitor-CgHrGFkX.js",
+      "beautified/pencil-DedFb1jH.js",
+      "beautified/plus-0D3CHM_d.js",
+      "beautified/refresh-cw-wrY1spPJ.js",
+      "beautified/relay-page-amw4GNn-.js",
+      "beautified/rotate-ccw-BLOPKYLf.js",
+      "beautified/search-bNCt9_Vo.js",
+      "beautified/segmented-options-CePt3hXW.js",
+      "beautified/select-PO3zhnt6.js",
+      "beautified/server-BkdVh8Xy.js",
+      "beautified/sessions-page-By5w-ORw.js",
+      "beautified/settings-page-DxpcgZ06.js",
+      "beautified/skills-page-CTK5GA7a.js",
+      "beautified/switch-BfcnFe-C.js",
+      "beautified/trash-2-BQcRFQzg.js",
+      "beautified/upload-C6D3w7kl.js",
+      "beautified/usage-refresh-scope-setting-DCf9JnE9.js",
+      "beautified/use-display-clock-C0xzBZVr.js",
+      "beautified/use-reduced-motion-CglIykuF.js",
+      "beautified/zap-B-wpX0do.js",
+      "frontend-control-flow-ast.jsonl",
+      "frontend-control-flow-minified-callsite.jsonl",
+      "frontend-control-flow-unresolved.jsonl",
+      "frontend-control-flow.jsonl",
+      "frontend-files.txt",
+      "http-hits.jsonl",
+      "ipc-contracts.jsonl",
+      "query-hits.jsonl",
+      "router-hits.jsonl",
+      "source-map-recovered.jsonl",
+      "source-map-refs.txt",
+      "source-maps.txt"
+    ],
+    "byte_identical_count": 54,
+    "only_windows-x64": [
+      "MANIFEST.md",
+      "merge-control-flow.py",
+      "ui-pages-scan.mjs"
+    ],
+    "only_macos-arm64": [
+      "AiMaMi.arm64.thin",
+      "frontend-vs-1.2.7.json"
+    ],
+    "path_platform_prefix_only": [
+      "ast-facts.json",
+      "beautified-assets.sha256",
+      "beautified-files.txt",
+      "frontend-contract-report.md"
+    ],
+    "other_differing": {
+      "beautified-coverage.json": {
+        "win": [
+          39235,
+          "e947de9206ee63678fe5351e175a262fe11cfdd4f3bf3ff1c342bc8daf00f8cf"
+        ],
+        "mac": [
+          39411,
+          "da78f0b7c8c7e1de47211e32dc3d94328acbd731c07c3b042d54d8f41bba7ca4"
+        ],
+        "leaves": {
+          "win": 721,
+          "mac": 725,
+          "differing": 113,
+          "path_platform_prefix_only": 93,
+          "other": 20
+        },
+        "other_differing_leaves": [
+          {
+            "key": "/binary/format",
+            "win": "PE32+ executable (GUI) x86-64, machine 0x8664 (tauri-dumper 0.1.5 input; dumped/ was produced directly from this PE)",
+            "mac": null
+          },
+          {
+            "key": "/binary/path",
+            "win": "<内部存储>/raw/binary/AiMaMi 1.2.8 win64.exe",
+            "mac": null
+          },
+          {
+            "key": "/binary/sha256",
+            "win": "20b584ad28f5eb2bc5f3a6f8ca9bad0b1e4a297a2437fc90728f30b912652546",
+            "mac": null
+          },
+          {
+            "key": "/binary/size_bytes",
+            "win": 39719936,
+            "mac": null
+          },
+          {
+            "key": "/binary_fat/archs[0]",
+            "win": null,
+            "mac": "x86_64"
+          },
+          {
+            "key": "/binary_fat/archs[1]",
+            "win": null,
+            "mac": "arm64"
+          },
+          {
+            "key": "/binary_fat/path",
+            "win": null,
+            "mac": "<内部存储>/raw/binary/AiMaMi 1.2.8.app/Contents/MacOS/AiMaMi"
+          },
+          {
+            "key": "/binary_fat/sha256",
+            "win": null,
+            "mac": "88e6a2ef236f654751bc3379b0784c436e83c5bd9a33ec28d8980995ab5e598f"
+          },
+          {
+            "key": "/binary_fat/size_bytes",
+            "win": null,
+            "mac": 76645312
+          },
+          {
+            "key": "/binary_thin/path",
+            "win": null,
+            "mac": "<内部存储>/raw/aimami/1.2.8/macos-arm64/frontend/AiMaMi.arm64.thin"
+          },
+          {
+            "key": "/binary_thin/sha256",
+            "win": null,
+            "mac": "5cc5c2e6dee40a293daecefbb5b5ad327464615995648a65870e6d5a5ddaf884"
+          },
+          {
+            "key": "/binary_thin/size_bytes",
+            "win": null,
+            "mac": 36619200
+          },
+          {
+            "key": "/coverage[47]/dumped_sha256",
+            "win": "054a5097ddf3c232e0437a20f422f12c3ebe3db7ab804f16ea084f3fa570bded",
+            "mac": "d45c9bb8f7fc9ffcc8f1fd5bd4be894d55c82b2fe7a672f976876b360d42a4f1"
+          },
+          {
+            "key": "/coverage[47]/dumped_size",
+            "win": 1487,
+            "mac": 1455
+          },
+          {
+            "key": "/coverage[48]/dumped_sha256",
+            "win": "a1e7d3579b59d7406af5a08dc25f115b01eea8af0833486d4f2a3ff83df0bc88",
+            "mac": "54c290753de0b8a368e9438005a69b878596e24d902dbbc0ff300291d6db2389"
+          },
+          {
+            "key": "/coverage[48]/dumped_size",
+            "win": 4487,
+            "mac": 4394
+          },
+          {
+            "key": "/dumped_total_bytes",
+            "win": 2307939,
+            "mac": 2307814
+          },
+          {
+            "key": "/generated_at",
+            "win": "2026-12-10T08:06:15Z",
+            "mac": "2026-12-04T04:20:32Z"
+          },
+          {
+            "key": "/toolchain/runtime",
+            "win": "v24.4.1",
+            "mac": "node v24.4.1"
+          },
+          {
+            "key": "/verification/esbuild_equal_ignoring_paren_tokens",
+            "win": "tie-breaker for the files where esbuild preserves source parentheses around function/arrow expressions that prettier removed: canonical outputs compared at token level with ( and ) dropped.",
+            "mac": "tie-breaker for the two files where esbuild preserves source parentheses around function/arrow expressions that prettier removed: canonical outputs compared at token level with ( and ) dropped."
+          }
+        ]
+      },
+      "beautify-verify.mjs": {
+        "win": [
+          9249,
+          "deaf350b7ac6c6cb6c2b0db92e3f0773bb733d9f557282798cfe78120534f6f8"
+        ],
+        "mac": [
+          9246,
+          "d7412c94de41978fb7d8a00ed79833387c1f69401207240812ce21e1d5ea4acb"
+        ],
+        "line_count": [
+          226,
+          226
+        ],
+        "differing_lines": [
+          {
+            "win": "// aimami 1.2.8 windows-x64 frontend beautify + independent equivalence verification",
+            "mac": "// aimami 1.2.8 macos-arm64 frontend beautify + independent equivalence verification"
+          },
+          {
+            "win": "const ROOT = \"/tmp/aimami128win/work\";",
+            "mac": "const ROOT = \"/tmp/aimami128/work\";"
+          }
+        ],
+        "lines_equal": true,
+        "classification": "脚本自身：仅头注释平台名与 scratch ROOT 常量两行不同，逻辑相同"
+      },
+      "ui-pages.json": {
+        "win": [
+          77026,
+          "64aaff6694bdb97fda64522621d409067dadcc7a8fd813b72af5b54c4c761d56"
+        ],
+        "mac": [
+          55811,
+          "2e380d904e83ef59c56cbf4094d33a9a6839d4a44f18106d2d7a82d44ff05898"
+        ],
+        "leaves": {
+          "win": 1870,
+          "mac": 1338,
+          "differing": 2309,
+          "path_platform_prefix_only": 3,
+          "other": 2306
+        },
+        "classification": "两次扫描（2026-12-04 mac / 2026-12-10 win）的方法与粒度不同；输入 js 相同；逐项对比见 ui_pages 节"
+      }
+    }
+  },
+  "ipc_contracts": {
+    "rows": {
+      "windows-x64": 111,
+      "macos-arm64": 111
+    },
+    "unique_commands": {
+      "windows-x64": 111,
+      "macos-arm64": 111
+    },
+    "win_only": [],
+    "mac_only": [],
+    "common": 111,
+    "win_only_count": 0,
+    "mac_only_count": 0,
+    "row_kind_histogram": {
+      "windows-x64": {
+        "tauriInvokeWrapper": 111
+      },
+      "macos-arm64": {
+        "tauriInvokeWrapper": 111
+      }
+    },
+    "argKeys_or_binding_drift": {}
+  },
+  "ccf": {
+    "rows": {
+      "windows-x64": 300,
+      "macos-arm64": 300
+    },
+    "commands": {
+      "windows-x64": 127,
+      "macos-arm64": 127
+    },
+    "win_only": [],
+    "mac_only": [],
+    "common": 127,
+    "win_only_count": 0,
+    "mac_only_count": 0,
+    "terminal_kind_histogram": {
+      "windows-x64": {
+        "wrapperCall": 117,
+        "tauriInvoke": 183
+      },
+      "macos-arm64": {
+        "wrapperCall": 117,
+        "tauriInvoke": 183
+      }
+    },
+    "rows_with_guards": {
+      "windows-x64": 41,
+      "macos-arm64": 41
+    },
+    "changed_common_commands": 0,
+    "changed_common_commands_detail": []
+  },
+  "ui_pages": {
+    "schema": {
+      "windows-x64": "c5cm.aimami.frontend.ui-pages.v1",
+      "macos-arm64": "c5cm.aimami.frontend.ui-pages.v1"
+    },
+    "produced_at": {
+      "windows-x64": "2026-12-10T08:10:02Z",
+      "macos-arm64": "2026-12-04T04:46:52Z"
+    },
+    "scan_script": {
+      "windows-x64": "frontend/ui-pages-scan.mjs",
+      "macos-arm64": null
+    },
+    "method_length": {
+      "windows-x64": 862,
+      "macos-arm64": 363
+    },
+    "counts": {
+      "dead_i18n_namespaces": {
+        "windows-x64": 6,
+        "macos-arm64": null
+      },
+      "dialog_content_sites": {
+        "windows-x64": 44,
+        "macos-arm64": null
+      },
+      "dialog_content_sites_unique": {
+        "windows-x64": 42,
+        "macos-arm64": null
+      },
+      "dialogs": {
+        "windows-x64": 53,
+        "macos-arm64": 38
+      },
+      "dialogs_unique": {
+        "windows-x64": 51,
+        "macos-arm64": null
+      },
+      "embedded_dialog_bodies": {
+        "windows-x64": 10,
+        "macos-arm64": null
+      },
+      "inline_pages": {
+        "windows-x64": 1,
+        "macos-arm64": 1
+      },
+      "lazy_non_page_panels": {
+        "windows-x64": 1,
+        "macos-arm64": 1
+      },
+      "lazy_page_chunks": {
+        "windows-x64": 7,
+        "macos-arm64": 7
+      },
+      "lazy_sub_panels": {
+        "windows-x64": 1,
+        "macos-arm64": null
+      },
+      "native_dialog_calls": {
+        "windows-x64": 8,
+        "macos-arm64": null
+      },
+      "plugin_chunks": {
+        "windows-x64": 4,
+        "macos-arm64": 4
+      },
+      "routes": {
+        "windows-x64": 8,
+        "macos-arm64": 8
+      },
+      "shared_component_chunks": {
+        "windows-x64": 27,
+        "macos-arm64": 27
+      },
+      "shell_dialogs_via_page_props": {
+        "windows-x64": 1,
+        "macos-arm64": null
+      },
+      "shell_surfaces": {
+        "windows-x64": 12,
+        "macos-arm64": 8
+      },
+      "shell_widgets": {
+        "windows-x64": 3,
+        "macos-arm64": null
+      },
+      "sub_views": {
+        "windows-x64": 21,
+        "macos-arm64": 20
+      },
+      "total_asset_chunks_js": {
+        "windows-x64": 41,
+        "macos-arm64": 41
+      }
+    },
+    "route_keys": {
+      "equal": true,
+      "keys": [
+        "overview",
+        "accounts",
+        "sessions",
+        "mcp",
+        "skills",
+        "relayModel",
+        "maintenance",
+        "settings"
+      ],
+      "match_cE_const_in_source": {
+        "windows-x64": true,
+        "macos-arm64": true
+      },
+      "cE_const": {
+        "file": "frontend/beautified/index-DJKzTPVu.js",
+        "line": 25722,
+        "order": [
+          "overview",
+          "accounts",
+          "sessions",
+          "mcp",
+          "skills",
+          "relayModel",
+          "maintenance",
+          "settings"
+        ]
+      }
+    },
+    "nav_items": {
+      "same_items_and_labels": true,
+      "order_windows-x64": [
+        "overview",
+        "accounts",
+        "sessions",
+        "relayModel",
+        "mcp",
+        "skills",
+        "maintenance",
+        "settings"
+      ],
+      "order_macos-arm64": [
+        "overview",
+        "accounts",
+        "sessions",
+        "mcp",
+        "skills",
+        "relayModel",
+        "maintenance",
+        "settings"
+      ],
+      "match_SP_const_in_source": {
+        "windows-x64": true,
+        "macos-arm64": false
+      },
+      "SP_const": {
+        "file": "frontend/beautified/index-DJKzTPVu.js",
+        "line": 28716,
+        "order": [
+          "overview",
+          "accounts",
+          "sessions",
+          "relayModel",
+          "mcp",
+          "skills",
+          "maintenance",
+          "settings"
+        ]
+      }
+    },
+    "per_page": {
+      "accounts": {
+        "windows-x64": {
+          "sub_views": 3,
+          "dialogs": 19,
+          "lazy": true,
+          "chunk": "accounts-workspace-Bt7RzKS4.js"
+        },
+        "macos-arm64": {
+          "sub_views": 3,
+          "dialogs": 15,
+          "lazy": true,
+          "chunk": "accounts-workspace-Bt7RzKS4.js"
+        }
+      },
+      "maintenance": {
+        "windows-x64": {
+          "sub_views": 1,
+          "dialogs": 4,
+          "lazy": true,
+          "chunk": "maintenance-page-BoyTDgGe.js"
+        },
+        "macos-arm64": {
+          "sub_views": 1,
+          "dialogs": 4,
+          "lazy": true,
+          "chunk": "maintenance-page-BoyTDgGe.js"
+        }
+      },
+      "mcp": {
+        "windows-x64": {
+          "sub_views": 1,
+          "dialogs": 2,
+          "lazy": true,
+          "chunk": "mcp-page-BioiJvcb.js"
+        },
+        "macos-arm64": {
+          "sub_views": 1,
+          "dialogs": 2,
+          "lazy": true,
+          "chunk": "mcp-page-BioiJvcb.js"
+        }
+      },
+      "overview": {
+        "windows-x64": {
+          "sub_views": 5,
+          "dialogs": 2,
+          "lazy": false,
+          "chunk": "index-DJKzTPVu.js"
+        },
+        "macos-arm64": {
+          "sub_views": 4,
+          "dialogs": 2,
+          "lazy": false,
+          "chunk": "index-DJKzTPVu.js"
+        }
+      },
+      "relayModel": {
+        "windows-x64": {
+          "sub_views": 4,
+          "dialogs": 12,
+          "lazy": true,
+          "chunk": "relay-page-amw4GNn-.js"
+        },
+        "macos-arm64": {
+          "sub_views": 4,
+          "dialogs": 4,
+          "lazy": true,
+          "chunk": "relay-page-amw4GNn-.js"
+        }
+      },
+      "sessions": {
+        "windows-x64": {
+          "sub_views": 2,
+          "dialogs": 8,
+          "lazy": true,
+          "chunk": "sessions-page-By5w-ORw.js"
+        },
+        "macos-arm64": {
+          "sub_views": 2,
+          "dialogs": 6,
+          "lazy": true,
+          "chunk": "sessions-page-By5w-ORw.js"
+        }
+      },
+      "settings": {
+        "windows-x64": {
+          "sub_views": 4,
+          "dialogs": 3,
+          "lazy": true,
+          "chunk": "settings-page-DxpcgZ06.js"
+        },
+        "macos-arm64": {
+          "sub_views": 4,
+          "dialogs": 3,
+          "lazy": true,
+          "chunk": "settings-page-DxpcgZ06.js"
+        }
+      },
+      "skills": {
+        "windows-x64": {
+          "sub_views": 1,
+          "dialogs": 3,
+          "lazy": true,
+          "chunk": "skills-page-CTK5GA7a.js"
+        },
+        "macos-arm64": {
+          "sub_views": 1,
+          "dialogs": 2,
+          "lazy": true,
+          "chunk": "skills-page-CTK5GA7a.js"
+        }
+      }
+    },
+    "pages_only_windows-x64": [],
+    "pages_only_macos-arm64": [],
+    "lazy_panels": {
+      "windows-x64": [
+        "AnalyticsPanel"
+      ],
+      "macos-arm64": [
+        "AnalyticsPanel"
+      ]
+    },
+    "dead_i18n_namespaces_no_code_usage": {
+      "windows-x64": [
+        "app",
+        "voice",
+        "import",
+        "subscription",
+        "customInstructions",
+        "tray"
+      ],
+      "macos-arm64": [
+        "subscription",
+        "customInstructions",
+        "tray",
+        "voice"
+      ]
+    },
+    "shared_component_chunks": {
+      "windows-x64": [
+        "assets/archive-B8tgMLdy.js",
+        "assets/badge-DyncK-UY.js",
+        "assets/bento-card-BxuI_sAH.js",
+        "assets/chart-tooltip-BnCRegcV.js",
+        "assets/chevron-right-Q2QL2FP6.js",
+        "assets/copy-RxEW33np.js",
+        "assets/dropdown-menu-Besaw_ij.js",
+        "assets/globe-BPJQF1r6.js",
+        "assets/index-BlH7MKmj.js",
+        "assets/index-CE4mWEzz.js",
+        "assets/invoke-error-DHN0ClN_.js",
+        "assets/monitor-CgHrGFkX.js",
+        "assets/pencil-DedFb1jH.js",
+        "assets/plus-0D3CHM_d.js",
+        "assets/refresh-cw-wrY1spPJ.js",
+        "assets/rotate-ccw-BLOPKYLf.js",
+        "assets/search-bNCt9_Vo.js",
+        "assets/segmented-options-CePt3hXW.js",
+        "assets/select-PO3zhnt6.js",
+        "assets/server-BkdVh8Xy.js",
+        "assets/switch-BfcnFe-C.js",
+        "assets/trash-2-BQcRFQzg.js",
+        "assets/upload-C6D3w7kl.js",
+        "assets/usage-refresh-scope-setting-DCf9JnE9.js",
+        "assets/use-display-clock-C0xzBZVr.js",
+        "assets/use-reduced-motion-CglIykuF.js",
+        "assets/zap-B-wpX0do.js"
+      ],
+      "macos-arm64": [
+        "assets/archive-B8tgMLdy.js",
+        "assets/badge-DyncK-UY.js",
+        "assets/bento-card-BxuI_sAH.js",
+        "assets/chart-tooltip-BnCRegcV.js",
+        "assets/chevron-right-Q2QL2FP6.js",
+        "assets/copy-RxEW33np.js",
+        "assets/dropdown-menu-Besaw_ij.js",
+        "assets/globe-BPJQF1r6.js",
+        "assets/index-BlH7MKmj.js",
+        "assets/index-CE4mWEzz.js",
+        "assets/invoke-error-DHN0ClN_.js",
+        "assets/monitor-CgHrGFkX.js",
+        "assets/pencil-DedFb1jH.js",
+        "assets/plus-0D3CHM_d.js",
+        "assets/refresh-cw-wrY1spPJ.js",
+        "assets/rotate-ccw-BLOPKYLf.js",
+        "assets/search-bNCt9_Vo.js",
+        "assets/segmented-options-CePt3hXW.js",
+        "assets/select-PO3zhnt6.js",
+        "assets/server-BkdVh8Xy.js",
+        "assets/switch-BfcnFe-C.js",
+        "assets/trash-2-BQcRFQzg.js",
+        "assets/upload-C6D3w7kl.js",
+        "assets/usage-refresh-scope-setting-DCf9JnE9.js",
+        "assets/use-display-clock-C0xzBZVr.js",
+        "assets/use-reduced-motion-CglIykuF.js",
+        "assets/zap-B-wpX0do.js"
+      ]
+    },
+    "plugin_chunks": {
+      "windows-x64": [
+        "assets/app-DFSjNrJ2.js",
+        "assets/index-BFl_oiRB.js",
+        "assets/index-DejsjLD7.js",
+        "assets/index-DkqVay8H.js"
+      ],
+      "macos-arm64": [
+        "assets/app-DFSjNrJ2.js",
+        "assets/index-BFl_oiRB.js",
+        "assets/index-DejsjLD7.js",
+        "assets/index-DkqVay8H.js"
+      ]
+    }
+  },
+  "beautified": {
+    "files": {
+      "windows-x64": 41,
+      "macos-arm64": 41
+    },
+    "bytes": {
+      "windows-x64": 3148816,
+      "macos-arm64": 3148816
+    },
+    "byte_identical_files": 41,
+    "verification_counts": {
+      "windows-x64": {
+        "dumped_files_total": 49,
+        "dumped_js": 41,
+        "beautified_files": 41,
+        "missing": 0,
+        "zero_byte": 0,
+        "status_ok": 41,
+        "status_check": 0,
+        "dumped_js_bytes": 2021588,
+        "beautified_bytes": 3148816
+      },
+      "macos-arm64": {
+        "dumped_files_total": 49,
+        "dumped_js": 41,
+        "beautified_files": 41,
+        "missing": 0,
+        "zero_byte": 0,
+        "status_ok": 41,
+        "status_check": 0,
+        "dumped_js_bytes": 2021588,
+        "beautified_bytes": 3148816
+      }
+    },
+    "toolchain": {
+      "windows-x64": {
+        "formatter": "prettier 3.10.1",
+        "verifier_ast": "acorn 8.19.0",
+        "verifier_canonical": "esbuild 0.25.12",
+        "runtime": "v24.4.1",
+        "extractor": "tauri-dumper 0.1.5"
+      },
+      "macos-arm64": {
+        "formatter": "prettier 3.10.1",
+        "verifier_ast": "acorn 8.19.0",
+        "verifier_canonical": "esbuild 0.25.12",
+        "runtime": "node v24.4.1",
+        "extractor": "tauri-dumper 0.1.5"
+      }
+    },
+    "coverage_entries": {
+      "windows-x64": 49,
+      "macos-arm64": 49
+    },
+    "coverage_sha_fields": {
+      "entries_compared": 49,
+      "equal": 47,
+      "js_entries_equal": 41,
+      "differing": [
+        {
+          "dumped_rel": "/index.html",
+          "fields": {
+            "dumped_sha256": {
+              "windows-x64": "054a5097ddf3c232e0437a20f422f12c3ebe3db7ab804f16ea084f3fa570bded",
+              "macos-arm64": "d45c9bb8f7fc9ffcc8f1fd5bd4be894d55c82b2fe7a672f976876b360d42a4f1"
+            }
+          }
+        },
+        {
+          "dumped_rel": "/licenses/antigravity-google-sans-OFL.txt",
+          "fields": {
+            "dumped_sha256": {
+              "windows-x64": "a1e7d3579b59d7406af5a08dc25f115b01eea8af0833486d4f2a3ff83df0bc88",
+              "macos-arm64": "54c290753de0b8a368e9438005a69b878596e24d902dbbc0ff300291d6db2389"
+            }
+          }
+        }
+      ],
+      "note": "仅 index.html 与 licenses/antigravity-google-sans-OFL.txt 的 dumped_sha256 因行尾 CR 不同；41 个 js 的 dumped_sha256 与 beautified_sha256 全等"
+    }
+  },
+  "task_text_mac_command_count_note": "编排任务文本称 mac-1.2.8「125 命令」；盘上实测 mac ipc-contracts 111 个命令、CCF 127 个命令，无 125 口径；本文件按实测登记",
+  "platform_conditional_sites": {
+    "basis": "两平台 41 个 js 逐字节相同，平台差异只可能是共享 JS 内的运行时分支；以下站点逐个读 beautified 源码核实（行号 = windows-x64/frontend/beautified，mac 侧同名文件逐字节相同故行号通用）",
+    "is_mac_helper": {
+      "platform_string_fn": "y$() @ assets/index-DJKzTPVu.js L36890：navigator.userAgentData.platform → navigator.platform → navigator.userAgent（均 toLowerCase）",
+      "is_mac_fn": "v$() @ assets/index-DJKzTPVu.js L36898：return y$().includes(\"mac\")",
+      "export_alias": "v$ as bw @ assets/index-DJKzTPVu.js L44446",
+      "use_sites": 2
+    },
+    "sites": [
+      {
+        "id": "shell_top_drag_region",
+        "file": "assets/index-DJKzTPVu.js",
+        "lines": "L43730 → L43986-43990",
+        "code": "x6 = v$() ? 48 : 0; … p.jsx(\"div\", { className: \"fixed inset-x-0 top-0 z-[60]\", \"data-tauri-drag-region\": !0, style: { WebkitAppRegion: \"drag\", height: x6 } })",
+        "effect": "主窗口顶部拖拽区高度：macOS 48px，Windows 0px",
+        "commands_gated": []
+      },
+      {
+        "id": "hotspot_source_setting",
+        "file": "assets/usage-refresh-scope-setting-DCf9JnE9.js",
+        "lines": "L8 import bw as A; L59 s = A(); L60-65; L66-72; L74-95; L97",
+        "code": "s = A(); hasNotch query enabled: s; getSource query enabled: s && r; setSource mutation; return { supported: s, … }",
+        "effect": "刘海/热点（hotspot）来源设置仅 macOS 可用；supported=false 时 accounts-workspace L547-551 与 settings-page L278 均不渲染该设置行",
+        "commands_gated": [
+          "has_notch",
+          "get_hotspot_source",
+          "set_hotspot_source"
+        ],
+        "commands_basis": {
+          "has_notch": "index-DJKzTPVu.js L13248 hasNotch: () => ce(\"has_notch\").catch(() => !1)",
+          "get_hotspot_source": "index-DJKzTPVu.js L13268 getSource: () => gn(\"get_hotspot_source\")",
+          "set_hotspot_source": "index-DJKzTPVu.js L13269 setSource: (e, t) => gn(\"set_hotspot_source\", { source: e, enabled: t })"
+        }
+      },
+      {
+        "id": "hotspot_display_window",
+        "file": "assets/index-DJKzTPVu.js",
+        "lines": "L13815, L13850, L13903, L44276, L44283",
+        "code": "sd = [\"hotspot-display\"]; __.getDisplay(); Ve.hotspotReady(); P6 = FA(); P6 === \"hotspot\" ? <N6> : <S6>",
+        "effect": "热点悬浮窗（独立 Tauri 窗口）内调用 get_hotspot_display / hotspot_ready；前端无 isMac 判定，窗口是否创建由后端决定",
+        "commands_gated": [],
+        "commands_used": [
+          "get_hotspot_display",
+          "hotspot_ready"
+        ],
+        "commands_basis": {
+          "get_hotspot_display": "index-DJKzTPVu.js L13270 getDisplay: () => gn(\"get_hotspot_display\")",
+          "hotspot_ready": "index-DJKzTPVu.js L13252 hotspotReady: () => ce(\"hotspot_ready\")"
+        }
+      },
+      {
+        "id": "update_installability_prompt",
+        "file": "assets/index-DJKzTPVu.js",
+        "lines": "L24885-24897, L44218-44242, L44243-44265",
+        "code": "k6(): Ve.checkUpdateInstallability().then(a => (a.code === \"app_translocation\" || a.code === \"read_only_location\") && t(!0)); openApplications: () => Ve.openPath(\"/Applications\")；I5()/O5() 按 code 或错误串选文案",
+        "effect": "更新可安装性提示：后端返回 code 为 app_translocation / read_only_location 时显示 macOS 专属文案（update.installPromptDesc / installBlockedAppTranslocation 提到 macOS 临时只读位置与“应用程序”文件夹），动作固定为 open_path(\"/Applications\")；前端无 isMac 判定，是否触发取决于后端",
+        "commands_gated": [],
+        "commands_used": [
+          "check_update_installability",
+          "open_path"
+        ],
+        "windows_note": "Windows 后端是否返回 app_translocation / read_only_location 未知（win 后端未逆），本节点不外推"
+      }
+    ],
+    "other_platform_signals": {
+      "os_detection_search": "对 41 个 beautified js 全文检索：navigator.platform / navigator.userAgentData / navigator.userAgent 仅出现在 y$()（L36890）与 framer-motion 的 WebKit 判定 RS()（L22487，applewebkit/chrome，非 OS 判定）；\"mac\" 字面量 1 处（L36899）；\"Mac\"/\"Macintosh\"/\"Windows\"/\"Win32\"/\"darwin\"/\"linux\"/\"win32\" 字面量 0 处；isMac 助手 v$ 共 2 个调用点",
+      "platform_string_literals_in_js": "\"macos\" 字面量仅 1 处：index-DJKzTPVu.js L12730 platform: { os: \"macos\", arch: \"aarch64\" }（web-mode mock diagnose 的假数据）",
+      "backend_reported_platform_fields": "get_system_info 返回的 os / osVersion / arch 在前端只透传进环境描述对象（index-DJKzTPVu.js L25394–L25396 sE()），未发现按其取值分支",
+      "keyboard_modifiers": "metaKey / ctrlKey 站点均为库级或 meta‖ctrl 对称处理（如 index-DJKzTPVu.js L28165 k.metaKey || k.ctrlKey），未见按平台分叉的快捷键"
+    }
+  },
+  "preliminary_judgement": {
+    "asset_layer": "win PE 与 mac app 内嵌同一份前端 dist：49 个文件 47 个逐字节相同，index.html 与 licenses/antigravity-google-sans-OFL.txt 仅行尾 CR 不同（删 CR 后逐字节相等）",
+    "command_layer": "命令集无平台差异：ipc-contracts 111/111（win_only 0 / mac_only 0），CCF 300 行 127 命令逐命令 rows/guards/argKeys/触发类型/chunk 全等",
+    "derived_layer": "ui-pages.json 的 sub_views 21 vs 20、dialogs 53 vs 38 等差异来自两次扫描的方法/粒度不同（输入 js 相同），不是平台差异",
+    "runtime_branch_layer": "共享 JS 内基于 UA 的平台分支 2 处：顶部 48px 拖拽区（mac only）与 hotspot 来源设置（isMac 门控 has_notch / get_hotspot_source / set_hotspot_source）；另有 1 处由后端 code 驱动的 macOS 专属更新提示（前端无平台判定，文案与 /Applications 动作写死）",
+    "not_covered": "Tauri 插件与后端的平台相关行为（原生对话框、窗口效果、路径、registry/ LaunchAgent 等）不在前端 JS 分支里，本文件未涉及",
+    "windows_backend_note": "has_notch / get_hotspot_source / set_hotspot_source 在 Windows 上前端不发起调用，其 Windows 后端行为无前端证据，须由 win 后端逆向回答；本文件不对后端作任何外推",
+    "scope_note": "仅前端静态层；dim2–dim5（win 后端 owner/pseudocode、call-tree、interface、同平台 gate）本阶段未做"
+  }
+}

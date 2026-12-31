@@ -1,0 +1,2793 @@
+{
+  "schema": "c5cm.aimami.frontend.command-diff.v1",
+  "version_from": "1.2.7",
+  "version_to": "1.2.8",
+  "platform": "macos-arm64",
+  "purpose": "fact registration only — 1.2.8 is a full baseline (not a delta task); comparison against 1.2.7 baseline per task",
+  "source": "recomputed from raw/aimami/<ver>/macos-arm64/frontend/{ipc-contracts.jsonl,frontend-control-flow.jsonl} on both versions + literal sweep of dumped/assets",
+  "produced_by": "Claude / <本地机器>",
+  "session": "<审计会话>",
+  "task_id": "<审计会话>",
+  "produced_at": "2026-12-04T04:47:40Z",
+  "ipc_contracts": {
+    "rows": {
+      "1.2.7": 147,
+      "1.2.8": 111
+    },
+    "unique_commands": {
+      "1.2.7": 147,
+      "1.2.8": 111
+    },
+    "added": 8,
+    "removed": 44,
+    "common": 103
+  },
+  "added_commands": {
+    "get_antigravity_applied_enhancements": {
+      "contracts_1.2.8": 1,
+      "files_1.2.8": [
+        "assets/antigravity-accounts-BvRa4NP6.js"
+      ],
+      "wrappers_1.2.8": [
+        "desktopMode"
+      ],
+      "ccf_rows_1.2.8": 2,
+      "ccf_guard_rows_1.2.8": 0,
+      "literal_in_1.2.7_assets": []
+    },
+    "get_hotspot_display": {
+      "contracts_1.2.8": 1,
+      "files_1.2.8": [
+        "assets/index-DJKzTPVu.js"
+      ],
+      "wrappers_1.2.8": [
+        "getDisplay"
+      ],
+      "ccf_rows_1.2.8": 2,
+      "ccf_guard_rows_1.2.8": 0,
+      "literal_in_1.2.7_assets": []
+    },
+    "get_hotspot_source": {
+      "contracts_1.2.8": 1,
+      "files_1.2.8": [
+        "assets/index-DJKzTPVu.js"
+      ],
+      "wrappers_1.2.8": [
+        "getSource"
+      ],
+      "ccf_rows_1.2.8": 1,
+      "ccf_guard_rows_1.2.8": 0,
+      "literal_in_1.2.7_assets": []
+    },
+    "load_antigravity_accounts": {
+      "contracts_1.2.8": 1,
+      "files_1.2.8": [
+        "assets/antigravity-accounts-BvRa4NP6.js"
+      ],
+      "wrappers_1.2.8": [
+        "load"
+      ],
+      "ccf_rows_1.2.8": 3,
+      "ccf_guard_rows_1.2.8": 0,
+      "literal_in_1.2.7_assets": []
+    },
+    "rename_session": {
+      "contracts_1.2.8": 1,
+      "files_1.2.8": [
+        "assets/index-DJKzTPVu.js"
+      ],
+      "wrappers_1.2.8": [
+        "renameSession"
+      ],
+      "ccf_rows_1.2.8": 3,
+      "ccf_guard_rows_1.2.8": 1,
+      "literal_in_1.2.7_assets": []
+    },
+    "search_sessions": {
+      "contracts_1.2.8": 1,
+      "files_1.2.8": [
+        "assets/index-DJKzTPVu.js"
+      ],
+      "wrappers_1.2.8": [
+        "searchSessions"
+      ],
+      "ccf_rows_1.2.8": 3,
+      "ccf_guard_rows_1.2.8": 0,
+      "literal_in_1.2.7_assets": []
+    },
+    "set_hotspot_source": {
+      "contracts_1.2.8": 1,
+      "files_1.2.8": [
+        "assets/index-DJKzTPVu.js"
+      ],
+      "wrappers_1.2.8": [
+        "setSource"
+      ],
+      "ccf_rows_1.2.8": 3,
+      "ccf_guard_rows_1.2.8": 0,
+      "literal_in_1.2.7_assets": []
+    },
+    "set_session_archived": {
+      "contracts_1.2.8": 1,
+      "files_1.2.8": [
+        "assets/index-DJKzTPVu.js"
+      ],
+      "wrappers_1.2.8": [
+        "setSessionArchived"
+      ],
+      "ccf_rows_1.2.8": 3,
+      "ccf_guard_rows_1.2.8": 1,
+      "literal_in_1.2.7_assets": []
+    }
+  },
+  "removed_commands": {
+    "count": 44,
+    "absent_as_any_string_literal_in_1.2.8_assets": [
+      "cancel_voice_trigger_capture",
+      "capture_voice_trigger_key",
+      "generate_voice_prompt",
+      "get_hotspot_enabled",
+      "get_relay_active",
+      "get_relay_proxy_status",
+      "inject_voice_text",
+      "load_voice_asr_config",
+      "load_voice_llm_config",
+      "load_voice_processing_modes",
+      "load_voice_runtime_status",
+      "load_voice_workspace",
+      "remove_voice_history_entry",
+      "remove_voice_mode_shortcut",
+      "remove_voice_template",
+      "remove_voice_vocabulary",
+      "remove_voice_vocabulary_app_scope",
+      "replace_voice_vocabulary_kind",
+      "request_accessibility_permission",
+      "request_voice_permissions",
+      "resolve_voice_vocabulary_app_info",
+      "save_voice_asr_config",
+      "save_voice_llm_config",
+      "save_voice_processing_modes",
+      "set_hotspot_enabled",
+      "set_voice_global_shortcut",
+      "set_voice_mode_shortcut",
+      "set_voice_overlay_style",
+      "set_voice_processing_mode_id",
+      "set_voice_trigger_bindings",
+      "set_voice_trigger_key",
+      "set_voice_trigger_listener_suppressed",
+      "show_voice_search_overlay",
+      "start_voice_capture",
+      "stop_voice_capture",
+      "test_voice_asr_config",
+      "test_voice_llm_config",
+      "update_voice_runtime_settings",
+      "upsert_voice_template",
+      "upsert_voice_vocabulary",
+      "upsert_voice_vocabulary_app_scope",
+      "voice_processing_done"
+    ],
+    "present_only_in_mock_dispatcher": {
+      "get_claude_web_search_compat": [
+        "index-DJKzTPVu.js"
+      ],
+      "set_claude_web_search_compat": [
+        "index-DJKzTPVu.js"
+      ]
+    },
+    "note": "present_only_in_mock_dispatcher: get/set_claude_web_search_compat appear only as case labels of the web-mode mock switch vg() (ce(e,t)=Nn()?gn(e,t):vg(e,t)); no real invoke path remains; maintenance page toggle is rendered disabled"
+  },
+  "param_drift": {
+    "load_session_messages": {
+      "added": [
+        "cursor"
+      ],
+      "removed": [],
+      "argKeys_1.2.7": [
+        "sessionId"
+      ],
+      "argKeys_1.2.8": [
+        "cursor",
+        "sessionId"
+      ]
+    },
+    "load_thread_analytics_detail": {
+      "added": [
+        "snapshotId"
+      ],
+      "removed": [],
+      "argKeys_1.2.7": [
+        "sessionId"
+      ],
+      "argKeys_1.2.8": [
+        "sessionId",
+        "snapshotId"
+      ]
+    }
+  },
+  "ccf": {
+    "rows": {
+      "1.2.7": 402,
+      "1.2.8": 300
+    },
+    "commands": {
+      "1.2.7": 160,
+      "1.2.8": 127
+    },
+    "added_commands": [
+      "begin_antigravity_oauth_login",
+      "cancel_antigravity_oauth_login",
+      "get_antigravity_applied_enhancements",
+      "get_antigravity_local_usage",
+      "get_codex_local_usage",
+      "get_hotspot_display",
+      "get_hotspot_source",
+      "import_account_token",
+      "load_antigravity_accounts",
+      "preview_account_token_import",
+      "rename_session",
+      "search_sessions",
+      "set_hotspot_source",
+      "set_session_archived",
+      "set_update_relaunch_reveal"
+    ],
+    "removed_commands": [
+      "cancel_voice_trigger_capture",
+      "capture_voice_trigger_key",
+      "generate_voice_prompt",
+      "get_claude_web_search_compat",
+      "get_hotspot_enabled",
+      "get_relay_active",
+      "get_relay_proxy_status",
+      "hide_voice_search_overlay",
+      "inject_voice_text",
+      "load_voice_asr_config",
+      "load_voice_llm_config",
+      "load_voice_processing_modes",
+      "load_voice_runtime_status",
+      "load_voice_workspace",
+      "open_macos_privacy_pane",
+      "remove_voice_history_entry",
+      "remove_voice_mode_shortcut",
+      "remove_voice_template",
+      "remove_voice_vocabulary",
+      "remove_voice_vocabulary_app_scope",
+      "replace_voice_vocabulary_kind",
+      "request_accessibility_permission",
+      "request_voice_permissions",
+      "resolve_voice_vocabulary_app_info",
+      "save_voice_asr_config",
+      "save_voice_llm_config",
+      "save_voice_processing_modes",
+      "set_claude_web_search_compat",
+      "set_hotspot_enabled",
+      "set_voice_global_shortcut",
+      "set_voice_mode_shortcut",
+      "set_voice_overlay_style",
+      "set_voice_processing_mode_id",
+      "set_voice_trigger_bindings",
+      "set_voice_trigger_key",
+      "set_voice_trigger_listener_suppressed",
+      "show_voice_search_overlay",
+      "start_voice_capture",
+      "stop_voice_capture",
+      "test_voice_asr_config",
+      "test_voice_llm_config",
+      "update_voice_runtime_settings",
+      "upsert_voice_template",
+      "upsert_voice_vocabulary",
+      "upsert_voice_vocabulary_app_scope",
+      "voice_overlay_ready",
+      "voice_processing_done",
+      "voice_search_overlay_ready"
+    ],
+    "changed_common_commands": 112,
+    "new_commands_with_chains": [
+      "begin_antigravity_oauth_login",
+      "cancel_antigravity_oauth_login",
+      "get_antigravity_applied_enhancements",
+      "get_antigravity_local_usage",
+      "get_codex_local_usage",
+      "get_hotspot_display",
+      "get_hotspot_source",
+      "import_account_token",
+      "load_antigravity_accounts",
+      "preview_account_token_import",
+      "rename_session",
+      "search_sessions",
+      "set_hotspot_source",
+      "set_session_archived",
+      "set_update_relaunch_reveal"
+    ]
+  },
+  "changed_common_commands_detail": [
+    {
+      "command": "activate_relay_provider",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "ide",
+          "providerId"
+        ],
+        "1.2.8": [
+          "ide",
+          "providerId"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "apply_custom_instruction",
+      "rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "content",
+          "source",
+          "templateCode",
+          "templateTitle"
+        ],
+        "1.2.8": [
+          "content",
+          "source",
+          "templateCode",
+          "templateTitle"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "begin_chatgpt_oauth_login",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "cancel_chatgpt_oauth_login",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "rows",
+        "trigger_types",
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "check_update_installability",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "guard_rows",
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "clean",
+      "rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "clean_catalog_ghost_threads",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "clean_global_state_tmp_files",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "clean_missing_rollout_rows",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "clean_orphan_rollouts",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "clear_custom_instruction_block",
+      "rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "configure_auto_switch",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "argKeys": {
+        "1.2.7": [
+          "enabled",
+          "threshold5hPercent",
+          "thresholdWeeklyPercent"
+        ],
+        "1.2.8": [
+          "enabled",
+          "threshold5hPercent",
+          "thresholdWeeklyPercent"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "confirm_pending_auto_switch",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "confirm_pending_auto_switch_and_restart_codex",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "custom_instructions_entry_enabled",
+      "rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "deactivate_relay_provider",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "ide",
+          "providerId"
+        ],
+        "1.2.8": [
+          "ide",
+          "providerId"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "default_debug_bundle_file_name",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "delete_relay_provider",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "providerId"
+        ],
+        "1.2.8": [
+          "providerId"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "delete_sessions",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "ids"
+        ],
+        "1.2.8": [
+          "ids"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "delete_skill_backup",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "id"
+        ],
+        "1.2.8": [
+          "id"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "detect_api_proxy_config",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "diagnose",
+      "rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "dismiss_pending_auto_switch",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "export_accounts_to_file",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "argKeys": {
+        "1.2.7": [
+          "accountKeys",
+          "targetPath"
+        ],
+        "1.2.8": [
+          "accountKeys",
+          "targetPath"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "export_debug_bundle",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "argKeys": {
+        "1.2.7": [
+          "targetPath"
+        ],
+        "1.2.8": [
+          "targetPath"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "export_relay_config",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "argKeys": {
+        "1.2.7": [
+          "filePath",
+          "includeApiKeys"
+        ],
+        "1.2.8": [
+          "filePath",
+          "includeApiKeys"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "export_session_markdown",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "argKeys": {
+        "1.2.7": [
+          "sessionId",
+          "targetPath"
+        ],
+        "1.2.8": [
+          "sessionId",
+          "targetPath"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "export_sessions_batch",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "argKeys": {
+        "1.2.7": [
+          "format",
+          "ids",
+          "targetDir"
+        ],
+        "1.2.8": [
+          "format",
+          "ids",
+          "targetDir"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "export_thread_statistics",
+      "rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "content",
+          "format"
+        ],
+        "1.2.8": [
+          "content",
+          "format"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "fetch_relay_models_draft",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "input"
+        ],
+        "1.2.8": [
+          "input"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "fix_codex_router_issue",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "itemId"
+        ],
+        "1.2.8": [
+          "itemId"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "focus_main_window",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 4
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 2
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "rows",
+        "guard_rows",
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "force_kill_codex",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "get_account_reset_credit_history",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "accountKey",
+          "cursor"
+        ],
+        "1.2.8": [
+          "accountKey",
+          "cursor"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "get_account_reset_credits",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "accountKey"
+        ],
+        "1.2.8": [
+          "accountKey"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "get_autostart_state",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "get_device_id",
+      "rows": {
+        "1.2.7": 4,
+        "1.2.8": 4
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "get_image_compat",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "get_mystery_unlock_grants",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "get_notification_client_state",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "get_or_create_remote_device_secret",
+      "rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "get_relay_provider_quota",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "providerId"
+        ],
+        "1.2.8": [
+          "providerId"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "get_system_info",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "get_usage_refresh_all_accounts",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "trigger_types",
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "get_usage_refresh_interval",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "trigger_types",
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "graceful_restart_for_update",
+      "rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "guard_rows",
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "has_notch",
+      "rows": {
+        "1.2.7": 5,
+        "1.2.8": 1
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "rows",
+        "trigger_types",
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "hotspot_ready",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "import_accounts_from_file",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "expectedContentSha256",
+          "filePath",
+          "overwriteExisting",
+          "selectedKeys"
+        ],
+        "1.2.8": [
+          "expectedContentSha256",
+          "filePath",
+          "overwriteExisting",
+          "selectedKeys"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "import_relay_config",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "filePath"
+        ],
+        "1.2.8": [
+          "filePath"
+        ]
+      },
+      "change_kinds": [
+        "guard_rows",
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "import_remote_device_secret_if_empty",
+      "rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "argKeys": {
+        "1.2.7": [
+          "secret"
+        ],
+        "1.2.8": [
+          "secret"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "import_skill",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "argKeys": {
+        "1.2.7": [
+          "path"
+        ],
+        "1.2.8": [
+          "path"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "inspect_session_index_health",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "load_bootstrap_state",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "load_custom_instruction_state",
+      "rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "load_dashboard_analytics",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "force",
+          "range"
+        ],
+        "1.2.8": [
+          "force",
+          "range"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "load_installed_skills",
+      "rows": {
+        "1.2.7": 4,
+        "1.2.8": 4
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "load_mcp_servers",
+      "rows": {
+        "1.2.7": 4,
+        "1.2.8": 4
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "load_pending_auto_switch",
+      "rows": {
+        "1.2.7": 5,
+        "1.2.8": 5
+      },
+      "guard_rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "load_quota_history",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "argKeys": {
+        "1.2.7": [
+          "accountKey",
+          "range"
+        ],
+        "1.2.8": [
+          "accountKey",
+          "range"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "load_relay_state",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "load_runtime_display_snapshot",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "load_session_messages",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 4
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 1
+      },
+      "argKeys": {
+        "1.2.7": [
+          "sessionId"
+        ],
+        "1.2.8": [
+          "cursor",
+          "sessionId"
+        ]
+      },
+      "change_kinds": [
+        "rows",
+        "guard_rows",
+        "argKeys",
+        "trigger_types",
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "load_sessions",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "load_skill_backups",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "load_snapshot",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "forceMetadata",
+          "localOnly"
+        ],
+        "1.2.8": [
+          "forceMetadata",
+          "localOnly"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "load_thread_analytics",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "argKeys": {
+        "1.2.7": [
+          "force"
+        ],
+        "1.2.8": [
+          "force"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "load_thread_analytics_detail",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "argKeys": {
+        "1.2.7": [
+          "sessionId"
+        ],
+        "1.2.8": [
+          "sessionId",
+          "snapshotId"
+        ]
+      },
+      "change_kinds": [
+        "argKeys",
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "logout",
+      "rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "merge_mystery_unlock_grants",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "argKeys": {
+        "1.2.7": [
+          "grants"
+        ],
+        "1.2.8": [
+          "grants"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "migrate_session_worktree",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "argKeys": {
+        "1.2.7": [
+          "sessionId"
+        ],
+        "1.2.8": [
+          "sessionId"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "open_path",
+      "rows": {
+        "1.2.7": 5,
+        "1.2.8": 5
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "path"
+        ],
+        "1.2.8": [
+          "path"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "parse_aimami_deeplink",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "argKeys": {
+        "1.2.7": [
+          "url"
+        ],
+        "1.2.8": [
+          "url"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "preview_account_import",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "argKeys": {
+        "1.2.7": [
+          "filePath"
+        ],
+        "1.2.8": [
+          "filePath"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "preview_custom_instruction_apply",
+      "rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "content"
+        ],
+        "1.2.8": [
+          "content"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "quit_after_closing_router",
+      "rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "quit_keeping_router",
+      "rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "rebuild_registry",
+      "rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "recharge_entry_enabled",
+      "rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "refresh_single_account_usage",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "argKeys": {
+        "1.2.7": [
+          "accountKey"
+        ],
+        "1.2.8": [
+          "accountKey"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "refresh_usage_snapshot",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "remove_accounts",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "accountKeys"
+        ],
+        "1.2.8": [
+          "accountKeys"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "remove_mcp_server",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "name"
+        ],
+        "1.2.8": [
+          "name"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "remove_skill",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "id"
+        ],
+        "1.2.8": [
+          "id"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "reorder_relay_providers",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "orderedIds"
+        ],
+        "1.2.8": [
+          "orderedIds"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "restart_codex",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "restore_skill_backup",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "id"
+        ],
+        "1.2.8": [
+          "id"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "reveal_relay_api_key",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "providerId"
+        ],
+        "1.2.8": [
+          "providerId"
+        ]
+      },
+      "change_kinds": [
+        "trigger_types",
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "rollback_custom_instruction",
+      "rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "historyId"
+        ],
+        "1.2.8": [
+          "historyId"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "<审计会话>odex_router_diagnostics",
+      "rows": {
+        "1.2.7": 4,
+        "1.2.8": 4
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "<审计会话>mon_once",
+      "rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [],
+        "1.2.8": []
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "set_account_alias",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "accountKey",
+          "alias"
+        ],
+        "1.2.8": [
+          "accountKey",
+          "alias"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "set_api_proxy_config",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "mode",
+          "url"
+        ],
+        "1.2.8": [
+          "mode",
+          "url"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "set_auto_switch",
+      "rows": {
+        "1.2.7": 5,
+        "1.2.8": 5
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "enabled"
+        ],
+        "1.2.8": [
+          "enabled"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "set_autostart_enabled",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "enabled"
+        ],
+        "1.2.8": [
+          "enabled"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "set_codex_router_enabled",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "enabled",
+          "relaunch"
+        ],
+        "1.2.8": [
+          "enabled",
+          "relaunch"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "set_codex_router_no_account_mode",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "enabled",
+          "relaunch"
+        ],
+        "1.2.8": [
+          "enabled",
+          "relaunch"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "set_dashboard_analytics_active",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "active"
+        ],
+        "1.2.8": [
+          "active"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "set_image_compat",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "enabled"
+        ],
+        "1.2.8": [
+          "enabled"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "set_mcp_server_enabled",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "enabled",
+          "name"
+        ],
+        "1.2.8": [
+          "enabled",
+          "name"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "set_relay_provider_network",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "network",
+          "providerId"
+        ],
+        "1.2.8": [
+          "network",
+          "providerId"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "set_usage_refresh_all_accounts",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "enabled"
+        ],
+        "1.2.8": [
+          "enabled"
+        ]
+      },
+      "change_kinds": [
+        "trigger_types",
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "set_usage_refresh_interval",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "interval"
+        ],
+        "1.2.8": [
+          "interval"
+        ]
+      },
+      "change_kinds": [
+        "trigger_types",
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "switch_account",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "accountKey"
+        ],
+        "1.2.8": [
+          "accountKey"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "switch_account_and_restart_codex",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "accountKey"
+        ],
+        "1.2.8": [
+          "accountKey"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "test_api_proxy_config",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "mode",
+          "url"
+        ],
+        "1.2.8": [
+          "mode",
+          "url"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "test_relay_draft_stream",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "argKeys": {
+        "1.2.7": [
+          "input",
+          "onEvent"
+        ],
+        "1.2.8": [
+          "input",
+          "onEvent"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "test_relay_provider_stream",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "argKeys": {
+        "1.2.7": [
+          "model",
+          "onEvent",
+          "providerId"
+        ],
+        "1.2.8": [
+          "model",
+          "onEvent",
+          "providerId"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "upload_debug_report",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "input"
+        ],
+        "1.2.8": [
+          "input"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "upsert_mcp_server",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 3
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "args",
+          "environment",
+          "headers"
+        ],
+        "1.2.8": [
+          "args",
+          "environment",
+          "headers"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "upsert_relay_provider",
+      "rows": {
+        "1.2.7": 2,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 0,
+        "1.2.8": 0
+      },
+      "argKeys": {
+        "1.2.7": [
+          "input"
+        ],
+        "1.2.8": [
+          "input"
+        ]
+      },
+      "change_kinds": [
+        "chunk_files"
+      ]
+    },
+    {
+      "command": "write_client_debug_log",
+      "rows": {
+        "1.2.7": 3,
+        "1.2.8": 2
+      },
+      "guard_rows": {
+        "1.2.7": 1,
+        "1.2.8": 1
+      },
+      "argKeys": {
+        "1.2.7": [
+          "event"
+        ],
+        "1.2.8": [
+          "event"
+        ]
+      },
+      "change_kinds": [
+        "rows",
+        "chunk_files"
+      ]
+    }
+  ],
+  "ccf_only_commands_not_in_contracts_1.2.8": [
+    "begin_antigravity_oauth_login",
+    "cancel_antigravity_oauth_login",
+    "custom_instructions_entry_enabled",
+    "get_antigravity_local_usage",
+    "get_codex_local_usage",
+    "get_or_create_remote_device_secret",
+    "graceful_restart_for_update",
+    "import_account_token",
+    "import_remote_device_secret_if_empty",
+    "preview_account_token_import",
+    "quit_after_closing_router",
+    "quit_keeping_router",
+    "recharge_entry_enabled",
+    "set_update_relaunch_reveal",
+    "test_relay_draft_stream",
+    "test_relay_provider_stream"
+  ],
+  "ccf_only_commands_not_in_contracts_1.2.7": [
+    "custom_instructions_entry_enabled",
+    "get_or_create_remote_device_secret",
+    "graceful_restart_for_update",
+    "hide_voice_search_overlay",
+    "import_remote_device_secret_if_empty",
+    "open_macos_privacy_pane",
+    "quit_after_closing_router",
+    "quit_keeping_router",
+    "recharge_entry_enabled",
+    "test_relay_draft_stream",
+    "test_relay_provider_stream",
+    "voice_overlay_ready",
+    "voice_search_overlay_ready"
+  ],
+  "false_positive_flag": {
+    "commands": [
+      "custom_instructions_entry_enabled",
+      "recharge_entry_enabled"
+    ],
+    "reason": "localStorage feature-flag keys read via short alias oC('key') — captured as command-like by extract_component_control_flow.mjs globalInvokeAliases (<=4-char callee); present identically in 1.2.7 CCF (160 cmds); not Tauri commands; retained for method parity"
+  },
+  "chunk_inventory": {
+    "files_1.2.7": 39,
+    "files_1.2.8": 49,
+    "only_in_1.2.8": [
+      "accounts-workspace-Bt7RzKS4.js",
+      "accounts-workspace-ikTw9qaA.css",
+      "analytics-panel-DZx0fkth.js",
+      "antigravity-accounts-B6Ntpjuz.css",
+      "antigravity-accounts-BvRa4NP6.js",
+      "antigravity-google-sans-OFL.txt",
+      "app-DFSjNrJ2.js",
+      "archive-B8tgMLdy.js",
+      "badge-DyncK-UY.js",
+      "bento-card-BxuI_sAH.js",
+      "chart-tooltip-BnCRegcV.js",
+      "chevron-right-Q2QL2FP6.js",
+      "copy-RxEW33np.js",
+      "dropdown-menu-Besaw_ij.js",
+      "gemini-Bk-V9kKu.png",
+      "globe-BPJQF1r6.js",
+      "index-BFl_oiRB.js",
+      "index-BlH7MKmj.js",
+      "index-CE4mWEzz.js",
+      "index-DJKzTPVu.js",
+      "index-DejsjLD7.js",
+      "index-weCPKK0S.css",
+      "invoke-error-DHN0ClN_.js",
+      "maintenance-page-BoyTDgGe.js",
+      "mcp-page-BioiJvcb.js",
+      "monitor-CgHrGFkX.js",
+      "pencil-DedFb1jH.js",
+      "plus-0D3CHM_d.js",
+      "refresh-cw-wrY1spPJ.js",
+      "relay-page-amw4GNn-.js",
+      "rotate-ccw-BLOPKYLf.js",
+      "search-bNCt9_Vo.js",
+      "segmented-options-CePt3hXW.js",
+      "select-PO3zhnt6.js",
+      "server-BkdVh8Xy.js",
+      "sessions-page-BaBy6njG.css",
+      "sessions-page-By5w-ORw.js",
+      "settings-page-DxpcgZ06.js",
+      "skills-page-CTK5GA7a.js",
+      "switch-BfcnFe-C.js",
+      "trash-2-BQcRFQzg.js",
+      "upload-C6D3w7kl.js",
+      "usage-refresh-scope-setting-DCf9JnE9.js",
+      "use-display-clock-C0xzBZVr.js",
+      "use-reduced-motion-CglIykuF.js",
+      "zap-B-wpX0do.js"
+    ],
+    "only_in_1.2.7": [
+      "accounts-page-BBwHaXNX.js",
+      "analytics-panel-DZDQXF2K.js",
+      "app-BSI3xz1m.js",
+      "badge-BTtMyVTB.js",
+      "bento-card-BV2Hc3wr.js",
+      "chevron-right-BUH87q7n.js",
+      "circle-x-DVViLWm6.js",
+      "delete-BSFPYuFH.js",
+      "dropdown-menu-CdXNV6KK.js",
+      "globe-7lb_eEzo.js",
+      "index-6kgfJtrU.js",
+      "index-BDMob2YL.js",
+      "index-BcOCbnCc.js",
+      "index-BzvfoPqe.css",
+      "index-CCfI07iB.js",
+      "maintenance-page-CXBHLQ6J.js",
+      "mcp-page-C6nMqn7k.js",
+      "pencil-D-YPW0eY.js",
+      "play-CPEAZ3O4.js",
+      "plus-BtJqTPGH.js",
+      "refresh-cw-BnmNGm_E.js",
+      "relay-page-C4JdkZYC.js",
+      "rotate-ccw-BbnWtDDQ.js",
+      "select-CfE04Mvw.js",
+      "server-DWfvHHOt.js",
+      "sessions-page-D3hy_jtT.css",
+      "sessions-page-D4VURerF.js",
+      "settings-page-D-PLEVpR.js",
+      "shield-check-D1zNW9CA.js",
+      "skills-page--rdheqeZ.js",
+      "switch-Dx5Qb1Os.js",
+      "trash-2-C6JQ3NUd.js",
+      "upload-BWy-3-m-.js",
+      "usage-refresh-scope-setting-CpmRF5_K.js",
+      "voice-page-BgdmCJmC.js",
+      "zap-KZsAibTu.js"
+    ],
+    "same_name": [
+      "index-DkqVay8H.js",
+      "index.html",
+      "woyao-pro-DqsTB8HE.png"
+    ]
+  }
+}
