@@ -1,0 +1,1898 @@
+{
+  "schema": "c5cm.aimami.interface-report.v1",
+  "bundle": "macos-1.2.8-baseline",
+  "product": "aimami",
+  "version": "1.2.8",
+  "platform": "macos-arm64",
+  "produced": "2026-12-07",
+  "session": "<审计会话>",
+  "task_id": "<审计会话>",
+  "round": "R1 双审返工补产 → R2 登记回填（2026-12-07：56 条 hs=nd → async；blocks_start 3 条 → closed；summary 同步）",
+  "source_binary_sha256": "88e6a2ef236f654751bc3379b0784c436e83c5bd9a33ec28d8980995ab5e598f",
+  "scope_note": "bundle 级命令接口汇总：125 前端真实命令 + 1 提取器漏项补记（mutate_antigravity_accounts）+ 6 仅注册未观察 = 132 条；每条只给 status / dispatcher 站点 / handler 侧证据状态 / 入参 / owner 链要点 / ⚠ / 证据指针，不逐函数。逐函数机器可读接口在 raw backend/<lane>/interface-report.json 与 backend/supplementary/<leaf>/interface-report.json。程序化归并（零 IDA）：disp←backend/system-run-platform/ida/dispatcher-table.json（权威）；hs←supplementary/four-angle-cd-adjudication.json#angle_d.command_level_diff；args/fe←frontend/ipc-contracts.jsonl、frontend-control-flow.jsonl；owner/grade/ref←logic/FULL-CHAIN-1.2.8-*.md 命令表与 raw supplementary/{dim4-gap,relay-wrappers,antigravity-ui-chain}/evidence.md；warn←分册行内 ⚠ 与各册 §8 破坏性编目所列命令。",
+  "gate_note": "不提升任何实现门（六旗全 false，见 gate-report.json）。CHAIN_CLOSED 仅表示前端观察 + dispatcher 在册 + handler→core→叶 有盘上证据（等级见 grade/hs），不等于可开工；三档队列以 data/task-plan.json 为准。",
+  "status_legend": {
+    "closed": "CHAIN_CLOSED：owner 链有盘上证据（forbiddenUntilReady；其中 118 条在 forbiddenUntilStrictImplementationUse，待复审后逐叶评估）〔收口更新（收敛轮 2026-12-09）〕复审已于 R2 完成（overall=approve，2026-12-07T11:39Z），逐叶三档 ready 评估仍留 ack 节点；forbiddenUntilStrictImplementationUse 现为 121 条（R2 后重算，data/task-plan.json 为准）；前段图例文字为 R1 时点原文，保留不改",
+    "blocked": "WRAPPER_BLOCKS_START：（R2 后为空集）async 包装体未反编译、owner 行为 Unknown —— 已由 W2 补做闭合〔历史记录，已闭合〕",
+    "registered": "REGISTERED_NOT_OBSERVED：dispatcher 在册、前端无页面调用（有后端 owner 证据，无前端触发面）",
+    "gap": "TRUE_GAP_DO_NOT_IMPLEMENT：前端仅 wrapper 定义、后端零注册；禁实现（product_decision）"
+  },
+  "handler_side_legend": {
+    "sync": "sync_owner_on_disk：run::{closure} / 命令函数 EA 有伪代码在盘",
+    "async": "async_body_on_disk：respond_async_serialized_inner async 体 EA 有伪代码在盘",
+    "nd": "async_body_wrapper_not_on_disk：（R2 后为空集）—— 56 条已由 W2 反编译落盘，转 async"
+  },
+  "kind_legend": {
+    "ras": "respond_async_serialized",
+    "dc": "direct_closure",
+    "rd": "respond_direct（同命令另一应答分支）",
+    "arsd": "async_runtime_spawn_direct",
+    "dcf": "direct_command_fn"
+  },
+  "field_legend": {
+    "st": "status",
+    "disp": "dispatcher 主形态@call_site→handler 闭包 EA（kinds=全部应答分支；缩写见 kind_legend）",
+    "hs": "handler 侧证据状态",
+    "fe": "前端证据来源（缺省=ipc-contracts 在册）",
+    "args": "前端 argKeys（缺省=无参数）",
+    "lane": "canonical owner lane / supplementary leaf",
+    "owner": "owner 链要点（EA 为锚点）",
+    "wrapper": "commands 包装层（S3 relay-wrappers）",
+    "grade": "lane 证据等级",
+    "warn": "分册 ⚠（破坏性或写盘/子进程类副作用）",
+    "ref": "证据指针：B1–B5=logic 分册；dim4-gap §X=raw supplementary/dim4-gap/evidence.md；supp.md §N=logic/FULL-CHAIN-1.2.8-supplementary.md"
+  },
+  "lanes": {
+    "B1": "logic/FULL-CHAIN-1.2.8-accounts.md",
+    "B2": "logic/FULL-CHAIN-1.2.8-relay.md",
+    "B3": "logic/FULL-CHAIN-1.2.8-antigravity.md",
+    "B4": "logic/FULL-CHAIN-1.2.8-system-run-platform.md",
+    "B5": "logic/FULL-CHAIN-1.2.8-sessions-analytics-models.md",
+    "S": "logic/FULL-CHAIN-1.2.8-supplementary.md"
+  },
+  "summary": {
+    "frontend_real_commands": 125,
+    "extractor_miss_supplemented": 1,
+    "dispatcher_distinct": 127,
+    "handler_backed_observed": 121,
+    "chain_closed": 121,
+    "blocks_start": [],
+    "registered_not_observed": [
+      "diagnose_codex_router",
+      "get_claude_web_search_compat",
+      "get_official_account_usage",
+      "get_relay_active",
+      "get_relay_proxy_status",
+      "set_claude_web_search_compat"
+    ],
+    "true_gap": [
+      "apply_custom_instruction",
+      "clear_custom_instruction_block",
+      "load_custom_instruction_state",
+      "preview_custom_instruction_apply",
+      "rollback_custom_instruction"
+    ],
+    "entries": 132,
+    "hs_counts": {
+      "sync": 57,
+      "async": 70,
+      "gap_no_hs": 5,
+      "nd": 0
+    },
+    "async_wrapper_sites": {
+      "total": 70,
+      "async_body_on_disk": 70,
+      "r1_on_disk": 14,
+      "r2_added": 56,
+      "blocking_task_bodies_r2": 43,
+      "inline_async_sites_r2": 14
+    },
+    "true_gap_do_not_implement": [
+      "apply_custom_instruction",
+      "clear_custom_instruction_block",
+      "load_custom_instruction_state",
+      "preview_custom_instruction_apply",
+      "rollback_custom_instruction"
+    ]
+  },
+  "commands": {
+    "activate_relay_provider": {
+      "st": "closed",
+      "disp": "dc@0x1008c717e→0x1008ce2a0",
+      "hs": "sync",
+      "args": [
+        "ide",
+        "providerId"
+      ],
+      "lane": "relay",
+      "owner": "RelayManager::activate@0x100a183b0",
+      "grade": "deep_read",
+      "ref": "B2 §1.1 L38",
+      "wrapper": "commands::relay::activate_relay_provider@0x1005aa000",
+      "warn": true
+    },
+    "apply_custom_instruction": {
+      "st": "gap",
+      "fe": "ipc(wrapper-only)",
+      "args": [
+        "content",
+        "source",
+        "templateCode",
+        "templateTitle"
+      ],
+      "ref": "B4 §21.1；raw backend/custom-instruction-gap.json"
+    },
+    "begin_antigravity_oauth_login": {
+      "st": "closed",
+      "disp": "arsd@0x1008c1935→0x10060dd90",
+      "hs": "async",
+      "fe": "ccf",
+      "args": [
+        "onEvent"
+      ],
+      "lane": "antigravity",
+      "owner": "oauth_installation → authorize_url → LoginSlot::begin → axum loopback 1455 → complete_oauth@0x100546540",
+      "ref": "B3 §2.1 L45",
+      "warn": true
+    },
+    "begin_chatgpt_oauth_login": {
+      "st": "closed",
+      "disp": "arsd@0x1008c2e60→0x1006159a0",
+      "hs": "async",
+      "lane": "accounts",
+      "owner": "commands::account_oauth::begin_chatgpt_oauth_login::{{closure}}；叶 core::oauth_login::exchange_code_for_tokens@0x10055db40、commands::account_oauth::persist_oauth_account@0",
+      "grade": "A",
+      "ref": "B1 §1.1 L37",
+      "r2_wrapper_ea": "0x100171cf0",
+      "r2_blocking_body_ea": null,
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "commands::account_oauth::begin_chatgpt_oauth_login::{{closure}}"
+    },
+    "cancel_antigravity_oauth_login": {
+      "st": "closed",
+      "disp": "dcf@0x1008c1ae8→0x1007eeb50",
+      "hs": "sync",
+      "fe": "ccf",
+      "args": [
+        "id"
+      ],
+      "lane": "antigravity",
+      "owner": "oneshot 取消信号",
+      "ref": "B3 §2.1 L46",
+      "warn": true
+    },
+    "cancel_chatgpt_oauth_login": {
+      "st": "closed",
+      "disp": "dc@0x1008c4384→0x1008c8b90",
+      "hs": "sync",
+      "lane": "accounts",
+      "owner": "commands::account_oauth::cancel_chatgpt_oauth_login @0x100d3c800（无 state）",
+      "grade": "A",
+      "ref": "B4 §3.3 L144；B1 §1.1 L38"
+    },
+    "check_update_installability": {
+      "st": "closed",
+      "disp": "dc@0x1008c4501→0x1008d65d0",
+      "hs": "sync",
+      "lane": "system-run-platform",
+      "owner": "platform::update::check_update_installability@0x100b2c9b0",
+      "ref": "B4 §3.2 L123"
+    },
+    "clean": {
+      "st": "closed",
+      "disp": "dc@0x1008c52cf→0x1008cc1c0",
+      "hs": "sync",
+      "lane": "system-run-platform",
+      "owner": "commands::system::clean@0x1004ee3a0 → Repository::clean@0x1002aa590",
+      "grade": "A-",
+      "ref": "B4 §3.2 L90；B1 §1.3 L58",
+      "warn": true
+    },
+    "clean_catalog_ghost_threads": {
+      "st": "closed",
+      "disp": "ras@0x1008c2d26→0x1008375f0",
+      "hs": "async",
+      "lane": "sessions-analytics-models",
+      "owner": "health::clean_catalog_ghost_threads@0x100b1fe80",
+      "grade": "B",
+      "ref": "B5 §2.1 L58",
+      "warn": true,
+      "r2_wrapper_ea": "0x1001bf300",
+      "r2_blocking_body_ea": [
+        "0x1009bef00"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "core::relay::manager::RelayManager::fix_diagnostic_issue_audited → _$LT$codexmate_lib..platform..paths..CodexPaths$u20$as$u20$core..clone..Clone$GT$::clone → core::relay::codex_mutation::CodexMutationGate::lock → platform::process::is_codex_app_running → platform::process::collect_external_codex_writers → platform::process::reject_external_codex_writers → core::sessions"
+    },
+    "clean_global_state_tmp_files": {
+      "st": "closed",
+      "disp": "ras@0x1008c3825→0x100836b30",
+      "hs": "async",
+      "lane": "sessions-analytics-models",
+      "owner": "health::clean_global_state_tmp_files@0x100b20ab0",
+      "grade": "A",
+      "ref": "B5 §2.1 L59",
+      "warn": true,
+      "r2_wrapper_ea": "0x1001d9c70",
+      "r2_blocking_body_ea": [
+        "0x1009bf7d0"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "_$LT$codexmate_lib..platform..paths..CodexPaths$u20$as$u20$core..clone..Clone$GT$::clone → core::relay::codex_mutation::CodexMutationGate::lock → platform::process::is_codex_app_running → platform::process::collect_external_codex_writers → platform::process::reject_external_codex_writers → core::sessions"
+    },
+    "clean_missing_rollout_rows": {
+      "st": "closed",
+      "disp": "ras@0x1008c4a59→0x100837030",
+      "hs": "async",
+      "lane": "sessions-analytics-models",
+      "owner": "health::clean_missing_rollout_rows@0x100b1e4c0",
+      "grade": "B",
+      "ref": "B5 §2.1 L57",
+      "warn": true,
+      "r2_wrapper_ea": "0x10019b820",
+      "r2_blocking_body_ea": [
+        "0x1009bd910"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "_$LT$codexmate_lib..platform..paths..CodexPaths$u20$as$u20$core..clone..Clone$GT$::clone → core::relay::codex_mutation::CodexMutationGate::lock → platform::process::is_codex_app_running → platform::process::collect_external_codex_writers → platform::process::reject_external_codex_writers → core::sessions"
+    },
+    "clean_orphan_rollouts": {
+      "st": "closed",
+      "disp": "ras@0x1008c4942→0x100837250",
+      "hs": "async",
+      "lane": "sessions-analytics-models",
+      "owner": "health::clean_orphan_rollouts@0x100b1b1b0",
+      "grade": "B",
+      "ref": "B5 §2.1 L56",
+      "warn": true,
+      "r2_wrapper_ea": "0x1001a6270",
+      "r2_blocking_body_ea": [
+        "0x1009c7520"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "core::relay::router_transition::run_with_environment → _$LT$codexmate_lib..platform..paths..CodexPaths$u20$as$u20$core..clone..Clone$GT$::clone → core::relay::codex_mutation::CodexMutationGate::lock → platform::process::is_codex_app_running → platform::process::collect_external_codex_writers → platform::process::reject_external_codex_writers → core::sessions"
+    },
+    "clear_custom_instruction_block": {
+      "st": "gap",
+      "fe": "ipc(wrapper-only)",
+      "args": [],
+      "ref": "B4 §21.1；raw backend/custom-instruction-gap.json"
+    },
+    "configure_auto_switch": {
+      "st": "closed",
+      "disp": "ras@0x1008c57ff→0x100837f80",
+      "hs": "async",
+      "args": [
+        "enabled",
+        "threshold5hPercent",
+        "thresholdWeeklyPercent"
+      ],
+      "lane": "accounts",
+      "owner": "Repository::update_auto_switch_config@0x10029cc90",
+      "grade": "A-",
+      "ref": "B1 §1.5 L79",
+      "r2_wrapper_ea": "0x100210630",
+      "r2_blocking_body_ea": [
+        "0x1009bd0f0"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "commands::accounts::refresh_committed_account_mutation_async::{{closure}} → core::repository::Repository::update_auto_switch_config"
+    },
+    "confirm_pending_auto_switch": {
+      "st": "closed",
+      "disp": "ras@0x1008c4f99→0x100839b40",
+      "hs": "async",
+      "lane": "system-run-platform",
+      "owner": "阻塞真体：async 状态机 @0x10011bff0 → spawn_blocking",
+      "ref": "B4 §3.2 L132",
+      "warn": true,
+      "r2_wrapper_ea": "0x10020cdc0",
+      "r2_blocking_body_ea": null,
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "commands::system::confirm_pending_auto_switch_async::{{closure}}"
+    },
+    "confirm_pending_auto_switch_and_restart_codex": {
+      "st": "closed",
+      "disp": "ras@0x1008c63d4→0x10083b4c0",
+      "hs": "async",
+      "lane": "system-run-platform",
+      "owner": "async 状态机 @0x10011bff0 → spawn_blocking（与 confirm_pending_auto_switch 共用同一 async 体单态化）；真正切换在 B1 Repository::confirm_pending_auto_switch@0x10029e930",
+      "grade": "A-",
+      "ref": "B4 §3.2 L133；B1 §1.1 L36",
+      "warn": true,
+      "r2_wrapper_ea": "0x1001a05d0",
+      "r2_blocking_body_ea": null,
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "commands::system::confirm_pending_auto_switch_async::{{closure}}"
+    },
+    "deactivate_relay_provider": {
+      "st": "closed",
+      "disp": "dc@0x1008c4c04→0x1008cae70(+rd×2)",
+      "hs": "sync",
+      "args": [
+        "ide",
+        "providerId"
+      ],
+      "lane": "relay",
+      "owner": "RelayManager::deactivate@0x1009f94a0",
+      "grade": "structural",
+      "ref": "B2 §1.1 L39",
+      "wrapper": "commands::relay::deactivate_relay_provider@0x1005aa400",
+      "warn": true
+    },
+    "default_debug_bundle_file_name": {
+      "st": "closed",
+      "disp": "dc@0x1008c67b7→0x1008d3200",
+      "hs": "sync",
+      "lane": "debug-bundle",
+      "owner": "dispatcher 闭包 0x1008d3200 → core::debug_bundle::default_bundle_file_name@0x100bb7ad0",
+      "ref": "dim4-gap §C4；supp.md §6.4"
+    },
+    "delete_relay_provider": {
+      "st": "closed",
+      "disp": "dc@0x1008c71e4→0x1008c98b0",
+      "hs": "sync",
+      "args": [
+        "providerId"
+      ],
+      "lane": "relay",
+      "owner": "RelayManager::delete@0x100a14c90",
+      "grade": "deep_read",
+      "ref": "B2 §1.1 L37",
+      "wrapper": "commands::relay::delete_relay_provider@0x1005a8d50",
+      "warn": true
+    },
+    "delete_sessions": {
+      "st": "closed",
+      "disp": "ras@0x1008c3b5c→0x100839580",
+      "hs": "async",
+      "args": [
+        "ids"
+      ],
+      "lane": "sessions-analytics-models",
+      "owner": "core::sessions::delete_sessions@0x100726040",
+      "grade": "B",
+      "ref": "B5 §2.1 L49",
+      "warn": true,
+      "r2_wrapper_ea": "0x1001ece30",
+      "r2_blocking_body_ea": [
+        "0x1009bc530"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "_$LT$codexmate_lib..platform..paths..CodexPaths$u20$as$u20$core..clone..Clone$GT$::clone → core::relay::codex_mutation::CodexMutationGate::lock → platform::process::is_codex_app_running → platform::process::collect_external_codex_writers → platform::process::reject_external_codex_writers → core::sessions::delete_sessions"
+    },
+    "delete_skill_backup": {
+      "st": "closed",
+      "disp": "ras@0x1008c38d6→0x100839630",
+      "hs": "async",
+      "args": [
+        "id"
+      ],
+      "lane": "skills",
+      "owner": "async 0x1001adeb0 → BlockingTask::poll 0x1009b9400 → core::skills::delete_skill_backup@0x10066b4a0",
+      "ref": "dim4-gap §A6；supp.md §4.6",
+      "warn": true
+    },
+    "detect_api_proxy_config": {
+      "st": "closed",
+      "disp": "ras@0x1008c5baa→0x1008371a0",
+      "hs": "async",
+      "lane": "accounts",
+      "owner": "core::api_client::detect_api_proxy_config@0x100d27550",
+      "grade": "A",
+      "ref": "B1 §1.6 L94",
+      "r2_wrapper_ea": "0x1002260a0",
+      "r2_blocking_body_ea": [
+        "0x1009c6c40"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "commands::system::load_api_request_context_from_repo → core::api_client::detect_api_proxy_config"
+    },
+    "diagnose": {
+      "st": "closed",
+      "disp": "ras@0x1008c5f0a→0x10083afc0",
+      "hs": "async",
+      "lane": "accounts",
+      "owner": "Repository::diagnose@0x1002ac020",
+      "grade": "A-",
+      "ref": "B1 §1.3 L59",
+      "r2_wrapper_ea": "0x1001e7250",
+      "r2_blocking_body_ea": [
+        "0x1009c61a0"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "core::repository::Repository::diagnose"
+    },
+    "diagnose_codex_router": {
+      "st": "registered",
+      "disp": "dc@0x1008c5865→0x1008cbde0",
+      "hs": "sync",
+      "fe": "none",
+      "lane": "relay",
+      "owner": "包装层自有逻辑（S3：读 config.toml / catalog 文件 / 顶层 profile，按 9 分支产出中文 summary）",
+      "ref": "B2 §1.2 L60",
+      "wrapper": "commands::relay::diagnose_codex_router@0x1005a8f50"
+    },
+    "dismiss_pending_auto_switch": {
+      "st": "closed",
+      "disp": "dc@0x1008c4b9e→0x1008cefd0",
+      "hs": "sync",
+      "lane": "system-run-platform",
+      "owner": "commands::system::dismiss_pending_auto_switch@0x1004ebca0 → Repository::dismiss_pending_auto_switch@0x10029f820 ⚠",
+      "grade": "A",
+      "ref": "B4 §3.2 L93；B1 §1.5 L81",
+      "warn": true
+    },
+    "export_accounts_to_file": {
+      "st": "closed",
+      "disp": "ras@0x1008c2f3b→0x100838ec0",
+      "hs": "async",
+      "args": [
+        "accountKeys",
+        "targetPath"
+      ],
+      "lane": "accounts",
+      "owner": "core::account_io::export_accounts@0x100b7a490 ⚠",
+      "grade": "A-",
+      "ref": "B1 §1.2 L44",
+      "warn": true,
+      "r2_wrapper_ea": "0x1001aa5d0",
+      "r2_blocking_body_ea": [
+        "0x1009ba4a0"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "core::account_io::export_accounts"
+    },
+    "export_debug_bundle": {
+      "st": "closed",
+      "disp": "ras@0x1008c6868→0x100837980",
+      "hs": "async",
+      "args": [
+        "targetPath"
+      ],
+      "lane": "debug-bundle",
+      "owner": "async 0x1001ba880 → spawn_blocking → BlockingTask::poll 0x1009baed0/0x1009ca140 → core::debug_bundle::export_debug_bundle@0x100b98620 → publish_debug_bundle@0x100ba7030",
+      "ref": "dim4-gap §C1；supp.md §6.1",
+      "warn": true
+    },
+    "export_relay_config": {
+      "st": "closed",
+      "disp": "dc@0x1008c5af9→0x1008d23d0",
+      "hs": "sync",
+      "args": [
+        "filePath",
+        "includeApiKeys"
+      ],
+      "lane": "relay",
+      "owner": "io::export_to_file@0x100bd97a0",
+      "grade": "deep_read",
+      "ref": "B2 §1.1 L49",
+      "wrapper": "commands::relay::export_relay_config@0x1005a7eb0",
+      "warn": true
+    },
+    "export_session_markdown": {
+      "st": "closed",
+      "disp": "ras@0x1008c4e37→0x100838a70",
+      "hs": "async",
+      "args": [
+        "sessionId",
+        "targetPath"
+      ],
+      "lane": "sessions-analytics-models",
+      "owner": "core::sessions::export::export_session_markdown@0x10073bc80",
+      "grade": "B",
+      "ref": "B5 §2.1 L50",
+      "warn": true,
+      "r2_wrapper_ea": "0x1001b4ad0",
+      "r2_blocking_body_ea": [
+        "0x1009b9760"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "_$LT$codexmate_lib..platform..paths..CodexPaths$u20$as$u20$core..clone..Clone$GT$::clone → core::sessions::export::export_session_markdown"
+    },
+    "export_sessions_batch": {
+      "st": "closed",
+      "disp": "ras@0x1008c431e→0x100839870",
+      "hs": "async",
+      "args": [
+        "format",
+        "ids",
+        "targetDir"
+      ],
+      "lane": "sessions-analytics-models",
+      "owner": "core::sessions::export::export_sessions_batch@0x100739430",
+      "grade": "A",
+      "ref": "B5 §2.1 L51",
+      "warn": true,
+      "r2_wrapper_ea": "0x1001704e0",
+      "r2_blocking_body_ea": [
+        "0x1009c1480"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "_$LT$codexmate_lib..platform..paths..CodexPaths$u20$as$u20$core..clone..Clone$GT$::clone → core::sessions::export::export_sessions_batch"
+    },
+    "export_thread_statistics": {
+      "st": "closed",
+      "disp": "ras@0x1008c6a7b→0x100839280",
+      "hs": "async",
+      "args": [
+        "content",
+        "format"
+      ],
+      "lane": "sessions-analytics-models",
+      "owner": "core::analytics::threads::write_export@0x1007605c0",
+      "grade": "B",
+      "ref": "B5 §2.1 L64",
+      "warn": true,
+      "r2_wrapper_ea": "0x1001f39a0",
+      "r2_blocking_body_ea": [
+        "0x1009be5e0"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "_$LT$codexmate_lib..platform..paths..CodexPaths$u20$as$u20$core..clone..Clone$GT$::clone → core::analytics::threads::write_export"
+    },
+    "fetch_relay_models_draft": {
+      "st": "closed",
+      "disp": "ras@0x1008c7362→0x100838610",
+      "hs": "async",
+      "args": [
+        "input"
+      ],
+      "lane": "relay",
+      "owner": "upstream_url::{normalize_upstream_base_url@0x1004c64a0, join_upstream_url_with_query@0x1004c65a0} + fetch_models::{parse_extra_headers, sanitize_api_key} + http_client::C",
+      "grade": "deep_read(upstream_url)",
+      "ref": "B2 §1.1 L44",
+      "r2_wrapper_ea": "0x1001b79e0",
+      "r2_blocking_body_ea": null,
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "core::relay::upstream_url::normalize_upstream_base_url → core::relay::manager::RelayManager::resolve_draft_credentials → core::relay::fetch_models::sanitize_api_key → core::relay::fetch_models::parse_extra_headers → core::relay → core::relay::upstream_url::join_upstream_url_with_query"
+    },
+    "fix_codex_router_issue": {
+      "st": "closed",
+      "disp": "ras@0x1008c0f20→0x100838850",
+      "hs": "async",
+      "args": [
+        "itemId"
+      ],
+      "lane": "relay",
+      "owner": "RelayManager::fix_diagnostic_issue_audited@0x100a01cf0；后置 refresh_tray_menu",
+      "grade": "deep_read",
+      "ref": "B2 §1.1 L52",
+      "warn": true,
+      "r2_wrapper_ea": "0x10021c120",
+      "r2_blocking_body_ea": null,
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "commands::tray_menu::refresh_tray_menu"
+    },
+    "focus_main_window": {
+      "st": "closed",
+      "disp": "dc@0x1008c6f88→0x1008d2aa0",
+      "hs": "sync",
+      "lane": "system-run-platform",
+      "owner": "commands::hotspot::focus_main_window@0x10039e580",
+      "ref": "B4 §3.2 L115"
+    },
+    "force_kill_codex": {
+      "st": "closed",
+      "disp": "dc@0x1008c5335→0x1008c83e0",
+      "hs": "sync",
+      "lane": "system-run-platform",
+      "owner": "commands::system::force_kill_codex@0x1004e7d90",
+      "ref": "B4 §3.2 L88",
+      "warn": true
+    },
+    "get_account_reset_credit_history": {
+      "st": "closed",
+      "disp": "ras@0x1008c4435→0x10083b410",
+      "hs": "async",
+      "args": [
+        "accountKey",
+        "cursor"
+      ],
+      "lane": "accounts",
+      "owner": "core::account_reset_credits::fetch_history@0x1005600b0",
+      "grade": "A-",
+      "ref": "B1 §1.4 L71",
+      "r2_wrapper_ea": "0x1001d6be0",
+      "r2_blocking_body_ea": [
+        "0x1009c6680"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "commands::account_reset_credits::request_context → core::account_reset_credits::fetch_history"
+    },
+    "get_account_reset_credits": {
+      "st": "closed",
+      "disp": "arsd@0x1008c276b→0x1006194b0",
+      "hs": "async",
+      "args": [
+        "accountKey"
+      ],
+      "lane": "accounts",
+      "owner": "core::account_reset_credits::fetch_credits@0x10055f9a0",
+      "grade": "A-",
+      "ref": "B1 §1.4 L70",
+      "r2_wrapper_ea": "0x1001e7e20",
+      "r2_blocking_body_ea": [
+        "0x1009bba30"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "commands::account_reset_credits::request_context → core::account_reset_credits::fetch_credits"
+    },
+    "get_antigravity_applied_enhancements": {
+      "st": "closed",
+      "disp": "dcf@0x1008c1dfb→0x100a1c990",
+      "hs": "sync",
+      "lane": "antigravity",
+      "owner": "Controller::mode_state@0x10039a6e0 → DesktopModeState{mode,applied}",
+      "ref": "B3 §2.1 L42"
+    },
+    "get_antigravity_local_usage": {
+      "st": "closed",
+      "disp": "arsd@0x1008c15ea→0x10061cac0",
+      "hs": "async",
+      "fe": "ccf",
+      "lane": "antigravity",
+      "owner": "usage::daily::Reports::read_page@0x100646b70",
+      "ref": "B3 §2.1 L47"
+    },
+    "get_autostart_state": {
+      "st": "closed",
+      "disp": "dcf@0x1008c2b27→0x1004eeb40(+rd×2)",
+      "hs": "sync",
+      "lane": "autostart",
+      "owner": "direct_command_fn → commands::autostart::get_autostart_state@0x1004eeb40（read_enabled@0x1004ee980）",
+      "ref": "dim4-gap §D1；supp.md §7.1"
+    },
+    "get_claude_web_search_compat": {
+      "st": "registered",
+      "disp": "dc@0x1008c539b→0x1008d1ff0(+rd×1)",
+      "hs": "sync",
+      "fe": "none",
+      "lane": "system-run-platform",
+      "owner": "commands::system::get_claude_web_search_compat@0x1004ec890",
+      "ref": "B4 §3.2 L99"
+    },
+    "get_codex_local_usage": {
+      "st": "closed",
+      "disp": "ras@0x1008c6c43→0x1008381c0",
+      "hs": "async",
+      "fe": "ccf",
+      "lane": "sessions-analytics-models",
+      "owner": "core::analytics::local_usage::load@0x10074b910",
+      "grade": "A",
+      "ref": "B5 §2.1 L65",
+      "r2_wrapper_ea": "0x1001d5ea0",
+      "r2_blocking_body_ea": null,
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "_$LT$codexmate_lib..platform..paths..CodexPaths$u20$as$u20$core..clone..Clone$GT$::clone"
+    },
+    "get_device_id": {
+      "st": "closed",
+      "disp": "dc@0x1008c6323→0x1008cfa20",
+      "hs": "sync",
+      "lane": "system-run-platform",
+      "owner": "commands::system::get_device_id @0x1004e7400 → Repository::get_or_create_device_id@0x100294e20",
+      "grade": "A",
+      "ref": "B4 §3.2 L83；B1 §1.6 L95",
+      "warn": true
+    },
+    "get_hotspot_display": {
+      "st": "closed",
+      "disp": "ras@0x1008c6e71→0x100836f80",
+      "hs": "async",
+      "lane": "system-run-platform",
+      "owner": "commands::hotspot::get_hotspot_source → (source==Antigravity) cached_antigravity_quota；None quota → warn「*hotspot: Antigravity display unavailable: 」+ tag 2（空 display）",
+      "ref": "B4 §21.2 + supplementary/async-wrappers（R2 W2：wrapper 0x1002132c0 + BlockingTask::poll 0x1009bafe0）",
+      "r2_wrapper_ea": "0x1002132c0",
+      "r2_blocking_body_ea": [
+        "0x1009bafe0"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "commands::hotspot::get_hotspot_source → (source==Antigravity) commands::hotspot::cached_antigravity_quota",
+      "warn": "read-only",
+      "grade": "A-"
+    },
+    "get_hotspot_source": {
+      "st": "closed",
+      "disp": "dc@0x1008c6dc0→0x1008cdc70",
+      "hs": "sync",
+      "lane": "system-run-platform",
+      "owner": "commands::hotspot::get_hotspot_source@0x10039e700",
+      "ref": "B4 §3.2 L114"
+    },
+    "get_image_compat": {
+      "st": "closed",
+      "disp": "dc@0x1008c569d→0x1008ce000",
+      "hs": "sync",
+      "lane": "system-run-platform",
+      "owner": "commands::system::get_image_compat@0x1004e8120",
+      "ref": "B4 §3.2 L85"
+    },
+    "get_mystery_unlock_grants": {
+      "st": "closed",
+      "disp": "dc@0x1008c45cd→0x1008d0d20",
+      "hs": "sync",
+      "lane": "system-run-platform",
+      "owner": "commands::system::get_mystery_unlock_grants@0x1004eaf60 →@0x1002988a0",
+      "grade": "A",
+      "ref": "B4 §3.2 L94；B1 §1.6 L97"
+    },
+    "get_notification_client_state": {
+      "st": "closed",
+      "disp": "dc@0x1008c0c9a→0x1008c87c0",
+      "hs": "sync",
+      "lane": "system-run-platform",
+      "owner": "commands::system::get_notification_client_state@0x1004eca90 →@0x1002a9e50",
+      "grade": "A",
+      "ref": "B4 §3.2 L96；B1 §1.6 L99",
+      "warn": true
+    },
+    "get_official_account_usage": {
+      "st": "registered",
+      "disp": "ras@0x1008c309d→0x10083ad90",
+      "hs": "async",
+      "fe": "none",
+      "lane": "accounts",
+      "owner": "core::official_account_usage::fetch@0x1004c0e50",
+      "grade": "A-",
+      "ref": "B1 §1.4 L69",
+      "r2_wrapper_ea": "0x10020b300",
+      "r2_blocking_body_ea": null,
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "(inlined async: see wrapper .c)"
+    },
+    "get_or_create_remote_device_secret": {
+      "st": "closed",
+      "disp": "dc@0x1008c64a0→0x1008d58b0",
+      "hs": "sync",
+      "fe": "ccf",
+      "lane": "system-run-platform",
+      "owner": "commands::system::get_or_create_remote_device_secret@0x1004ed720 →@0x1002a5720",
+      "grade": "A",
+      "ref": "B4 §3.2 L97；B1 §1.6 L100",
+      "warn": true
+    },
+    "get_relay_active": {
+      "st": "registered",
+      "disp": "dc@0x1008c77f2→0x1008c8fa0",
+      "hs": "sync",
+      "fe": "none",
+      "lane": "relay",
+      "owner": "RelayManager::get_active → CoreEnvelope::ok",
+      "ref": "B4 §3.3 L142"
+    },
+    "get_relay_provider_quota": {
+      "st": "closed",
+      "disp": "ras@0x1008c778c→0x10083b860",
+      "hs": "async",
+      "args": [
+        "providerId"
+      ],
+      "lane": "relay",
+      "owner": "quota::fetch_async@0x10010d3a0（async）+ RelayManager::ensure_provider_loaded@0x1009fe2f0",
+      "grade": "deep_read(quota)/structural(ma",
+      "ref": "B2 §1.1 L46",
+      "r2_wrapper_ea": "0x1001f86a0",
+      "r2_blocking_body_ea": null,
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "core::relay::manager::RelayManager::ensure_provider_loaded → core::relay::quota::fetch_async::{{closure}}"
+    },
+    "get_relay_proxy_status": {
+      "st": "registered",
+      "disp": "dc@0x1008c4567→0x1008c7c20",
+      "hs": "sync",
+      "fe": "none",
+      "lane": "relay",
+      "owner": "RelayManager::compose_proxy_status → CoreEnvelope::ok",
+      "ref": "B4 §3.3 L141"
+    },
+    "get_system_info": {
+      "st": "closed",
+      "disp": "dc@0x1008c6506→0x1008d0a80",
+      "hs": "sync",
+      "lane": "system-run-platform",
+      "owner": "commands::system::get_system_info@0x1004e7780",
+      "grade": "A",
+      "ref": "B4 §3.2 L84；B1 §1.6 L96"
+    },
+    "get_usage_refresh_all_accounts": {
+      "st": "closed",
+      "disp": "dc@0x1008c5cdc→0x1008d1c50",
+      "hs": "sync",
+      "lane": "system-run-platform",
+      "owner": "commands::system::get_usage_refresh_all_accounts@0x1004ecf80",
+      "grade": "A-",
+      "ref": "B4 §3.2 L103；B1 §1.5 L84"
+    },
+    "get_usage_refresh_interval": {
+      "st": "closed",
+      "disp": "dc@0x1008c5c10→0x1008cd8d0",
+      "hs": "sync",
+      "lane": "system-run-platform",
+      "owner": "commands::system::get_usage_refresh_interval@0x1004eb2e0 → Repository::get_usage_refresh_interval@0x10029d690",
+      "grade": "A-",
+      "ref": "B4 §3.2 L101；B1 §1.5 L82"
+    },
+    "graceful_restart_for_update": {
+      "st": "closed",
+      "disp": "dc@0x1008c349b→0x1008d62c0",
+      "hs": "sync",
+      "fe": "ccf",
+      "lane": "system-run-platform",
+      "owner": "commands::system::graceful_restart_for_update@0x1008d62c0（闭包内联）",
+      "ref": "B4 §3.2 L124",
+      "warn": true
+    },
+    "has_notch": {
+      "st": "closed",
+      "disp": "dc@0x1008c6d5a→0x1008cba50",
+      "hs": "sync",
+      "lane": "system-run-platform",
+      "owner": "commands::hotspot::has_notch@0x1003a1120",
+      "ref": "B4 §3.2 L113"
+    },
+    "hotspot_ready": {
+      "st": "closed",
+      "disp": "dc@0x1008c704c→0x1008d33a0",
+      "hs": "sync",
+      "lane": "system-run-platform",
+      "owner": "commands::hotspot::hotspot_ready@0x10039e310",
+      "ref": "B4 §3.2 L116"
+    },
+    "import_account_token": {
+      "st": "closed",
+      "disp": "arsd@0x1008c3435→0x10060f700",
+      "hs": "async",
+      "fe": "ccf",
+      "args": [
+        "content",
+        "fingerprint"
+      ],
+      "lane": "accounts",
+      "owner": "core::account_token_import::import@0x100c778e0 → persist_account_auth",
+      "grade": "A-",
+      "ref": "B1 §1.2 L48",
+      "warn": true,
+      "r2_wrapper_ea": "0x1001bba60",
+      "r2_blocking_body_ea": [
+        "0x1009b9a20"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "commands::accounts::refresh_local_runtime_snapshot_after_mutation_async::{{closure}} → commands::accounts::merge_post_commit_refresh_result → core::relay::codex_mutation::CodexMutationGate::try_lock → commands::account_token_import::safe_error → core::account_token_import::import"
+    },
+    "import_accounts_from_file": {
+      "st": "closed",
+      "disp": "arsd@0x1008c35d5→0x10061a330",
+      "hs": "async",
+      "args": [
+        "expectedContentSha256",
+        "filePath",
+        "overwriteExisting",
+        "selectedKeys"
+      ],
+      "lane": "accounts",
+      "owner": "core::account_io::import_accounts@0x100b7db00 ⚠",
+      "grade": "A",
+      "ref": "B1 §1.2 L46",
+      "warn": true,
+      "r2_wrapper_ea": "0x1002273d0",
+      "r2_blocking_body_ea": [
+        "0x1009c5a30"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "commands::accounts::refresh_local_runtime_snapshot_after_mutation_async::{{closure}} → commands::accounts::merge_post_commit_refresh_result → core::account_io::import_accounts"
+    },
+    "import_relay_config": {
+      "st": "closed",
+      "disp": "dc@0x1008c5c76→0x1008ca310",
+      "hs": "sync",
+      "args": [
+        "filePath"
+      ],
+      "lane": "relay",
+      "owner": "RelayManager::import_config@0x1009f9ea0 → io::{parse_import_file@0x100bda8c0, apply_import_to_state@0x100bdb740, PreparedImport::publish}",
+      "grade": "deep_read(io)/structural(manag",
+      "ref": "B2 §1.1 L50",
+      "wrapper": "commands::relay::import_relay_config@0x1005a81a0",
+      "warn": true
+    },
+    "import_remote_device_secret_if_empty": {
+      "st": "closed",
+      "disp": "dc@0x1008c27d1→0x1008cc910",
+      "hs": "sync",
+      "fe": "ccf",
+      "args": [
+        "secret"
+      ],
+      "lane": "system-run-platform",
+      "owner": "commands::system::import_remote_device_secret_if_empty@0x1004ee010 →@0x1002a8090",
+      "grade": "A-",
+      "ref": "B4 §3.2 L98；B1 §1.6 L101",
+      "warn": true
+    },
+    "import_skill": {
+      "st": "closed",
+      "disp": "ras@0x1008c3f53→0x10083a0f0(+rd×3)",
+      "hs": "async",
+      "args": [
+        "path"
+      ],
+      "lane": "skills",
+      "owner": "async 0x100175750 → BlockingTask::poll 0x1009c3800 → core::skills::import_skill@0x100667cb0",
+      "ref": "dim4-gap §A2；supp.md §4.2",
+      "warn": true
+    },
+    "inspect_session_index_health": {
+      "st": "closed",
+      "disp": "ras@0x1008c3aab→0x100836be0",
+      "hs": "async",
+      "lane": "sessions-analytics-models",
+      "owner": "core::sessions::health::inspect_session_index_health@0x100b22290",
+      "grade": "A",
+      "ref": "B5 §2.1 L55",
+      "r2_wrapper_ea": "0x1001c3490",
+      "r2_blocking_body_ea": [
+        "0x1009badf0"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "_$LT$codexmate_lib..platform..paths..CodexPaths$u20$as$u20$core..clone..Clone$GT$::clone → core::sessions"
+    },
+    "load_antigravity_accounts": {
+      "st": "closed",
+      "disp": "arsd@0x1008c1ce5→0x1006133f0",
+      "hs": "async",
+      "lane": "antigravity",
+      "owner": "snapshot@0x10055bb70 → Snapshot::hotspot_quota → publish_hotspot_quota",
+      "ref": "B3 §2.1 L43"
+    },
+    "load_bootstrap_state": {
+      "st": "closed",
+      "disp": "dc@0x1008c6180→0x1008c9f30",
+      "hs": "sync",
+      "lane": "system-run-platform",
+      "owner": "commands::system::load_bootstrap_state@0x1004e8940 → Repository::load_bootstrap_state@0x1002900b0",
+      "grade": "A-",
+      "ref": "B4 §3.2 L91；B1 §1.5 L86"
+    },
+    "load_custom_instruction_state": {
+      "st": "gap",
+      "fe": "ipc(wrapper-only)",
+      "args": [],
+      "ref": "B4 §21.1；raw backend/custom-instruction-gap.json"
+    },
+    "load_dashboard_analytics": {
+      "st": "closed",
+      "disp": "ras@0x1008c62bd→0x100839a90",
+      "hs": "async",
+      "args": [
+        "force",
+        "range"
+      ],
+      "lane": "sessions-analytics-models",
+      "owner": "core::analytics::load_dashboard@0x1004e3340",
+      "grade": "A",
+      "ref": "B5 §2.1 L60",
+      "r2_wrapper_ea": "0x1001c9fa0",
+      "r2_blocking_body_ea": [
+        "0x1009c5030"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "_$LT$codexmate_lib..platform..paths..CodexPaths$u20$as$u20$core..clone..Clone$GT$::clone → core::analytics::load_dashboard"
+    },
+    "load_installed_skills": {
+      "st": "closed",
+      "disp": "arsd@0x1008c24cf→0x1006157d0",
+      "hs": "async",
+      "lane": "skills",
+      "owner": "async 0x1001a28d0 → BlockingTask::poll 0x1009c0a20 → core::skills::inventory::load_inventory@0x100316760",
+      "ref": "dim4-gap §A1；supp.md §4.1"
+    },
+    "load_mcp_servers": {
+      "st": "closed",
+      "disp": "dc@0x1008c49a8→0x1008cce10",
+      "hs": "sync",
+      "lane": "mcp",
+      "owner": "dispatcher 闭包 0x1008cce10 → commands::mcp::load_mcp_servers@0x100a1cbd0 → core::mcp::load_mcp_servers@0x100653160",
+      "ref": "dim4-gap §B1；supp.md §5.1"
+    },
+    "load_pending_auto_switch": {
+      "st": "closed",
+      "disp": "dc@0x1008c61e6→0x1008d2e30",
+      "hs": "sync",
+      "lane": "system-run-platform",
+      "owner": "commands::system::load_pending_auto_switch@0x1004e8fa0 → Repository::load_pending_auto_switch@0x100295700",
+      "grade": "A-",
+      "ref": "B4 §3.2 L92；B1 §1.5 L80"
+    },
+    "load_quota_history": {
+      "st": "closed",
+      "disp": "ras@0x1008c6cf4→0x100838100",
+      "hs": "async",
+      "args": [
+        "accountKey",
+        "range"
+      ],
+      "lane": "accounts",
+      "owner": "core::quota_history::load_history_range@0x1006d44c0",
+      "grade": "A-",
+      "ref": "B1 §1.4 L72",
+      "r2_wrapper_ea": "0x1001a4280",
+      "r2_blocking_body_ea": [
+        "0x1009b9fd0"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "_$LT$codexmate_lib..platform..paths..CodexPaths$u20$as$u20$core..clone..Clone$GT$::clone → core::quota_history::load_history_range"
+    },
+    "load_relay_state": {
+      "st": "closed",
+      "disp": "dc@0x1008c70b2→0x1008c8010",
+      "hs": "sync",
+      "lane": "relay",
+      "owner": "RelayManager::snapshot / list_state；DTO RelayState",
+      "grade": "structural",
+      "ref": "B4 §3.3 L143；B2 §1.1 L35",
+      "wrapper": "commands::relay::load_relay_state@0x1005a7c40"
+    },
+    "load_runtime_display_snapshot": {
+      "st": "closed",
+      "disp": "dc@0x1008c25e6→0x1008c8df0",
+      "hs": "sync",
+      "lane": "accounts",
+      "owner": "commands::accounts::get_cached_display_snapshot@0x1003a3b90 → CoreEnvelope::ok",
+      "grade": "A",
+      "ref": "B4 §3.3 L145；B1 §1.4 L66"
+    },
+    "load_session_messages": {
+      "st": "closed",
+      "disp": "ras@0x1008c3c0d→0x10083b930",
+      "hs": "async",
+      "args": [
+        "cursor",
+        "sessionId"
+      ],
+      "lane": "sessions-analytics-models",
+      "owner": "core::sessions::detail::load_session_messages@0x100736e90",
+      "grade": "A",
+      "ref": "B5 §2.1 L48",
+      "r2_wrapper_ea": "0x1001aca00",
+      "r2_blocking_body_ea": null,
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "_$LT$codexmate_lib..platform..paths..CodexPaths$u20$as$u20$core..clone..Clone$GT$::clone"
+    },
+    "load_sessions": {
+      "st": "closed",
+      "disp": "ras@0x1008c3987→0x100838050",
+      "hs": "async",
+      "lane": "sessions-analytics-models",
+      "owner": "core::sessions::load_sessions@0x1007254d0",
+      "grade": "A",
+      "ref": "B5 §2.1 L46",
+      "r2_wrapper_ea": "0x1001ce090",
+      "r2_blocking_body_ea": [
+        "0x1009c13a0"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "_$LT$codexmate_lib..platform..paths..CodexPaths$u20$as$u20$core..clone..Clone$GT$::clone → core::sessions::load_sessions"
+    },
+    "load_skill_backups": {
+      "st": "closed",
+      "disp": "ras@0x1008c234a→0x100837af0",
+      "hs": "async",
+      "lane": "skills",
+      "owner": "async 0x100209e70 → BlockingTask::poll 0x1009bc470 → core::skills::load_skill_backups@0x100669940",
+      "ref": "dim4-gap §A4；supp.md §4.4"
+    },
+    "load_snapshot": {
+      "st": "closed",
+      "disp": "arsd@0x1008c16be→0x10061cc80(+rd×1)",
+      "hs": "async",
+      "args": [
+        "forceMetadata",
+        "localOnly"
+      ],
+      "lane": "accounts",
+      "owner": "commands::accounts::load_full_runtime_snapshot_with_policy@0x1003af210 / Repository::load_snapshot_local@0x10028f4c0",
+      "grade": "A-",
+      "ref": "B1 §1.4 L65",
+      "r2_wrapper_ea": "0x10022a5e0",
+      "r2_blocking_body_ea": [
+        "0x1009b92b0",
+        "0x1009c93e0"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "commands::accounts::broadcast_runtime_snapshot_with_account → commands::accounts::load_full_runtime_snapshot_with_policy → core::repository::Repository::load_snapshot_local"
+    },
+    "load_thread_analytics": {
+      "st": "closed",
+      "disp": "ras@0x1008c69ca→0x100836d50",
+      "hs": "async",
+      "args": [
+        "force"
+      ],
+      "lane": "sessions-analytics-models",
+      "owner": "core::analytics::threads::load_summaries@0x100760c10",
+      "grade": "B",
+      "ref": "B5 §2.1 L62",
+      "r2_wrapper_ea": "0x1001e4450",
+      "r2_blocking_body_ea": [
+        "0x1009ca260"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "_$LT$codexmate_lib..platform..paths..CodexPaths$u20$as$u20$core..clone..Clone$GT$::clone → core::analytics::threads::load_summaries"
+    },
+    "load_thread_analytics_detail": {
+      "st": "closed",
+      "disp": "ras@0x1008c6b2c→0x10083a9f0",
+      "hs": "async",
+      "args": [
+        "sessionId",
+        "snapshotId"
+      ],
+      "lane": "sessions-analytics-models",
+      "owner": "core::analytics::threads::load_detail@0x10075f600",
+      "grade": "B",
+      "ref": "B5 §2.1 L63",
+      "r2_wrapper_ea": "0x10022bbd0",
+      "r2_blocking_body_ea": [
+        "0x1009c3960"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "_$LT$codexmate_lib..platform..paths..CodexPaths$u20$as$u20$core..clone..Clone$GT$::clone → core::analytics::threads::load_detail"
+    },
+    "logout": {
+      "st": "closed",
+      "disp": "ras@0x1008c32b0→0x1008393f0",
+      "hs": "async",
+      "lane": "accounts",
+      "owner": "Repository::logout@0x1002ab370 ⚠",
+      "grade": "A-",
+      "ref": "B1 §1.3 L55",
+      "warn": true,
+      "r2_wrapper_ea": "0x1001826e0",
+      "r2_blocking_body_ea": [
+        "0x1009c98c0"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "commands::accounts::refresh_local_runtime_snapshot_after_mutation_async::{{closure}} → commands::accounts::merge_post_commit_refresh_result → core::relay::codex_mutation::CodexMutationGate::lock → core::repository::Repository::logout"
+    },
+    "merge_mystery_unlock_grants": {
+      "st": "closed",
+      "disp": "dc@0x1008c0b84→0x1008ca960",
+      "hs": "sync",
+      "args": [
+        "grants"
+      ],
+      "lane": "system-run-platform",
+      "owner": "commands::system::merge_mystery_unlock_grants@0x1004ec000 →@0x1002a06f0",
+      "grade": "A-",
+      "ref": "B4 §3.2 L95；B1 §1.6 L98"
+    },
+    "migrate_session_worktree": {
+      "st": "closed",
+      "disp": "ras@0x1008c3cf9→0x100839ca0",
+      "hs": "async",
+      "args": [
+        "sessionId"
+      ],
+      "lane": "sessions-analytics-models",
+      "owner": "core::sessions::worktree::create_session_main_repository_copy@0x10044b630",
+      "grade": "B",
+      "ref": "B5 §2.1 L54",
+      "warn": true,
+      "r2_wrapper_ea": "0x10020d850",
+      "r2_blocking_body_ea": [
+        "0x1009c3c20"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "_$LT$codexmate_lib..platform..paths..CodexPaths$u20$as$u20$core..clone..Clone$GT$::clone → core::relay::codex_mutation::CodexMutationGate::lock → platform::process::is_codex_app_running → platform::process::collect_external_codex_writers → platform::process::reject_external_codex_writers → core::sessions::worktree::create_session_main_repository_copy"
+    },
+    "mutate_antigravity_accounts": {
+      "st": "closed",
+      "disp": "ras@0x1008c2580→0x100838d60",
+      "hs": "async",
+      "fe": "supp(beautified L146)",
+      "lane": "antigravity",
+      "owner": "async 体 0x100214b20 → BlockingTask::poll 0x1009b84c0 → core::antigravity::execute@0x100555a50 → snapshot@0x10055bb70 → publish_hotspot_quota@0x100a1c7c0",
+      "ref": "B3 §2.1 L44；antigravity-ui-chain evidence.md",
+      "args": [
+        "action"
+      ],
+      "warn": true
+    },
+    "open_path": {
+      "st": "closed",
+      "disp": "dc@0x1008c643a→0x1008d5510",
+      "hs": "sync",
+      "args": [
+        "path"
+      ],
+      "lane": "system-run-platform",
+      "owner": "commands::system::open_path@0x1004ee710",
+      "ref": "B4 §3.2 L105",
+      "warn": true
+    },
+    "parse_aimami_deeplink": {
+      "st": "closed",
+      "disp": "dc@0x1008c119d→0x1008d01a0",
+      "hs": "sync",
+      "args": [
+        "url"
+      ],
+      "lane": "deeplink",
+      "owner": "dispatcher 闭包 0x1008d01a0 → commands::deeplink::parse_aimami_deeplink@0x100a1fd20（parse_inner）",
+      "ref": "dim4-gap §E1；supp.md §8"
+    },
+    "preview_account_import": {
+      "st": "closed",
+      "disp": "ras@0x1008c2697→0x10083b6f0",
+      "hs": "async",
+      "args": [
+        "filePath"
+      ],
+      "lane": "accounts",
+      "owner": "core::account_io::preview_import@0x100b797b0",
+      "grade": "A-",
+      "ref": "B1 §1.2 L45",
+      "r2_wrapper_ea": "0x1001d3540",
+      "r2_blocking_body_ea": [
+        "0x1009c1a60"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "core::account_io::preview_import"
+    },
+    "preview_account_token_import": {
+      "st": "closed",
+      "disp": "ras@0x1008c23fb→0x10083a940",
+      "hs": "async",
+      "fe": "ccf",
+      "args": [
+        "content"
+      ],
+      "lane": "accounts",
+      "owner": "core::account_token_import::parse@0x100c74ed0",
+      "grade": "A-",
+      "ref": "B1 §1.2 L47",
+      "r2_wrapper_ea": "0x10022d060",
+      "r2_blocking_body_ea": null,
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "core::relay::proxy_server::upstream_error_with_reason → core::relay::proxy_server::forward_with_failover::{{closure}}"
+    },
+    "preview_custom_instruction_apply": {
+      "st": "gap",
+      "fe": "ipc(wrapper-only)",
+      "args": [
+        "content"
+      ],
+      "ref": "B4 §21.1；raw backend/custom-instruction-gap.json"
+    },
+    "quit_after_closing_router": {
+      "st": "closed",
+      "disp": "ras@0x1008c504a→0x1008386e0",
+      "hs": "async",
+      "fe": "ccf",
+      "lane": "relay",
+      "owner": "包装层未定位；body 仅见 platform::debug_log::app_event + RelayManager::router_transition_in_progress@0x100a05770",
+      "ref": "B2 §1.2 L64",
+      "warn": true,
+      "r2_wrapper_ea": "0x100207460",
+      "r2_blocking_body_ea": [
+        "0x1009c2300"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "core::relay::manager::RelayManager::router_transition_in_progress → platform::debug_log::app_event → core::relay::manager::RelayManager::set_codex_router_enabled"
+    },
+    "quit_keeping_router": {
+      "st": "closed",
+      "disp": "dc@0x1008c54d8→0x1008d0580",
+      "hs": "sync",
+      "fe": "ccf",
+      "lane": "relay",
+      "owner": "commands::relay::quit_keeping_router@0x1005a8410 (430 B)",
+      "ref": "B2 §1.2 L63",
+      "wrapper": "commands::relay::quit_keeping_router@0x1005a8410",
+      "warn": true
+    },
+    "rebuild_registry": {
+      "st": "closed",
+      "disp": "dc@0x1008c50e9→0x1008cfdc0(+rd×2)",
+      "hs": "sync",
+      "lane": "system-run-platform",
+      "owner": "commands::system::rebuild_registry@0x1004e81b0 → Repository::rebuild_registry_with_policy@0x1002a1270",
+      "grade": "A-",
+      "ref": "B4 §3.2 L89；B1 §1.3 L57",
+      "warn": true
+    },
+    "refresh_single_account_usage": {
+      "st": "closed",
+      "disp": "arsd@0x1008c133a→0x100617bd0(+rd×1)",
+      "hs": "async",
+      "args": [
+        "accountKey"
+      ],
+      "lane": "accounts",
+      "owner": "core::repository::enrich_single_account_usage@0x1002b7ae0 → persist_progressive_state → make_status_payload_with_service_state → CoreEnvelope::ok_with_warnings",
+      "grade": "A-",
+      "ref": "B1 §1.4 L68",
+      "r2_wrapper_ea": "0x1001e0d40",
+      "r2_blocking_body_ea": [
+        "0x1009c8260"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "commands::accounts::resolve_cached_auto_switch_service_state → commands::accounts::broadcast_runtime_snapshot_with_account → core::repository::Repository::load_local_state_synced → core::repository::enrich_single_account_usage → core::repository::Repository::persist_progressive_state → core::repository::Repository::make_status_payload_with_service_state → commands::accounts::store_bootstrap_snapshot_best_effort"
+    },
+    "refresh_usage_snapshot": {
+      "st": "closed",
+      "disp": "arsd@0x1008c1c11→0x100617a00",
+      "hs": "async",
+      "lane": "accounts",
+      "owner": "commands::accounts::load_usage_only_runtime_snapshot@0x1003a82d0 → usage_refresh::enrich_account_usage_via_api@0x1002ad0d0",
+      "grade": "A-",
+      "ref": "B1 §1.4 L67",
+      "r2_wrapper_ea": "0x1001d4f10",
+      "r2_blocking_body_ea": [
+        "0x1009c0b00"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "commands::accounts::resolve_cached_auto_switch_service_state → commands::accounts::broadcast_runtime_snapshot_with_account → commands::accounts::load_usage_only_runtime_snapshot"
+    },
+    "remove_accounts": {
+      "st": "closed",
+      "disp": "ras@0x1008c31ff→0x100838be0",
+      "hs": "async",
+      "args": [
+        "accountKeys"
+      ],
+      "lane": "accounts",
+      "owner": "Repository::remove_accounts@0x10028b540 ⚠",
+      "grade": "A-",
+      "ref": "B1 §1.3 L54",
+      "warn": true,
+      "r2_wrapper_ea": "0x1001fd210",
+      "r2_blocking_body_ea": [
+        "0x1009c3240"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "commands::accounts::refresh_local_runtime_snapshot_after_mutation_async::{{closure}} → commands::accounts::merge_post_commit_refresh_result → core::repository::Repository::remove_accounts"
+    },
+    "remove_mcp_server": {
+      "st": "closed",
+      "disp": "dc@0x1008c4abf→0x1008ce940",
+      "hs": "sync",
+      "args": [
+        "name"
+      ],
+      "lane": "mcp",
+      "owner": "dispatcher 闭包 0x1008ce940 → commands::mcp::remove_mcp_server@0x100a1d230 → core::mcp::remove_mcp_server@0x100655140",
+      "ref": "dim4-gap §B4；supp.md §5.4",
+      "warn": true
+    },
+    "remove_skill": {
+      "st": "closed",
+      "disp": "ras@0x1008c28c4→0x100837460",
+      "hs": "async",
+      "args": [
+        "id"
+      ],
+      "lane": "skills",
+      "owner": "async 0x100186a80 → BlockingTask::poll 0x1009c4430 → core::skills::remove_skill@0x1006690a0",
+      "ref": "dim4-gap §A3；supp.md §4.3",
+      "warn": true
+    },
+    "rename_session": {
+      "st": "closed",
+      "disp": "ras@0x1008c4ee8→0x100839bf0",
+      "hs": "async",
+      "args": [
+        "id",
+        "name"
+      ],
+      "lane": "sessions-analytics-models",
+      "owner": "core::codex_app_server::mutation::rename_thread@0x1007eed60",
+      "grade": "A",
+      "ref": "B5 §2.1 L52",
+      "warn": true,
+      "r2_wrapper_ea": "0x1001ab560",
+      "r2_blocking_body_ea": [
+        "0x1009bb430"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "_$LT$codexmate_lib..platform..paths..CodexPaths$u20$as$u20$core..clone..Clone$GT$::clone → core::relay::codex_mutation::CodexMutationGate::lock → core::codex_app_server::mutation::rename_thread"
+    },
+    "reorder_relay_providers": {
+      "st": "closed",
+      "disp": "dc@0x1008c7506→0x1008d10c0",
+      "hs": "sync",
+      "args": [
+        "orderedIds"
+      ],
+      "lane": "relay",
+      "owner": "RelayManager::reorder@0x100a176c0",
+      "grade": "deep_read",
+      "ref": "B2 §1.1 L41",
+      "wrapper": "commands::relay::reorder_relay_providers@0x1005aa240",
+      "warn": true
+    },
+    "restart_codex": {
+      "st": "closed",
+      "disp": "ras@0x1008c5fbb→0x1008373b0",
+      "hs": "async",
+      "lane": "system-run-platform",
+      "owner": "StateManager::try_get → CodexMutationGate::lock → platform::process::CodexProcessLifecycle::prepare_transition(5) → launch(5)",
+      "ref": "B4 §21.3 + supplementary/async-wrappers（R2 W2：wrapper 0x1001d8610 + BlockingTask::poll 0x1009c7d00）",
+      "r2_wrapper_ea": "0x1001d8610",
+      "r2_blocking_body_ea": [
+        "0x1009c7d00"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "StateManager::try_get(state) → core::relay::codex_mutation::CodexMutationGate::lock(\"restarting the ChatGPT desktop app\") → platform::process::CodexProcessLifecycle::prepare_transition(5) → CodexProcessLifecycle::launch(5)",
+      "warn": "⚠⚠ kills/relaunches the ChatGPT desktop app（transition flavor 5）under CodexMutationGate；⚠ process control",
+      "grade": "A-"
+    },
+    "restore_skill_backup": {
+      "st": "closed",
+      "disp": "ras@0x1008c426d→0x100837d40",
+      "hs": "async",
+      "args": [
+        "id"
+      ],
+      "lane": "skills",
+      "owner": "async 0x100204790 → BlockingTask::poll 0x1009c46d0 → core::skills::restore_skill_backup@0x10066c940",
+      "ref": "dim4-gap §A5；supp.md §4.5",
+      "warn": true
+    },
+    "reveal_relay_api_key": {
+      "st": "closed",
+      "disp": "dc@0x1008c762a→0x1008cb510",
+      "hs": "sync",
+      "args": [
+        "providerId"
+      ],
+      "lane": "relay",
+      "owner": "RelayManager::reveal_api_key@0x1009fa760",
+      "grade": "deep_read",
+      "ref": "B2 §1.1 L45",
+      "wrapper": "commands::relay::reveal_relay_api_key@0x1005a8b40",
+      "warn": true
+    },
+    "rollback_custom_instruction": {
+      "st": "gap",
+      "fe": "ipc(wrapper-only)",
+      "args": [
+        "historyId"
+      ],
+      "ref": "B4 §21.1；raw backend/custom-instruction-gap.json"
+    },
+    "<审计会话>odex_router_diagnostics": {
+      "st": "closed",
+      "disp": "ras@0x1008c597c→0x10083b360",
+      "hs": "async",
+      "lane": "relay",
+      "owner": "RelayManager::<审计会话>iagnostics@0x1009faad0 → codex_diagnostic::<审计会话>iagnostics_with_mode@0x1006e9b30",
+      "grade": "deep_read(core)/structural(man",
+      "ref": "B2 §1.1 L51",
+      "r2_wrapper_ea": "0x1001dd970",
+      "r2_blocking_body_ea": [
+        "0x1009bd7e0"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "core::relay::manager::RelayManager::<审计会话>iagnostics"
+    },
+    "<审计会话>mon_once": {
+      "st": "closed",
+      "disp": "ras@0x1008c5df3→0x100837300",
+      "hs": "async",
+      "lane": "system-run-platform",
+      "owner": "阻塞真体：<审计会话>mon_once_blocking @0x1004e91d0",
+      "ref": "B4 §3.2 L131",
+      "warn": true,
+      "r2_wrapper_ea": "0x100197980",
+      "r2_blocking_body_ea": [
+        "0x1009c5150"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "commands::system::<审计会话>mon_once_blocking"
+    },
+    "search_sessions": {
+      "st": "closed",
+      "disp": "ras@0x1008c3ea2→0x100839920",
+      "hs": "async",
+      "args": [
+        "includeArchived",
+        "query"
+      ],
+      "lane": "sessions-analytics-models",
+      "owner": "core::codex_app_server::search_threads@0x1004ac6a0",
+      "grade": "A",
+      "ref": "B5 §2.1 L47",
+      "r2_wrapper_ea": "0x100189630",
+      "r2_blocking_body_ea": [
+        "0x1009b9510"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "_$LT$codexmate_lib..platform..paths..CodexPaths$u20$as$u20$core..clone..Clone$GT$::clone → core::codex_app_server::search_threads"
+    },
+    "set_account_alias": {
+      "st": "closed",
+      "disp": "ras@0x1008c3361→0x10083bf10",
+      "hs": "async",
+      "args": [
+        "accountKey",
+        "alias"
+      ],
+      "lane": "accounts",
+      "owner": "Repository::set_account_alias@0x1002ac7f0",
+      "grade": "A-",
+      "ref": "B1 §1.3 L56",
+      "warn": true,
+      "r2_wrapper_ea": "0x10017d970",
+      "r2_blocking_body_ea": [
+        "0x1009c0c50"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "core::relay::proxy_server::prepare_codex_relay_body → commands::accounts::broadcast_runtime_snapshot_with_account → commands::accounts::get_cached_display_snapshot → core::repository::account_alias::_$LT$impl$u20$codexmate_lib..core..repository..Repository$GT$::set_account_alias → core::repository::Repository::store_bootstrap_snapshot_progressive"
+    },
+    "set_api_proxy_config": {
+      "st": "closed",
+      "disp": "dc@0x1008c58cb→0x1008d5c50",
+      "hs": "sync",
+      "args": [
+        "mode",
+        "url"
+      ],
+      "lane": "system-run-platform",
+      "owner": "commands::system::set_api_proxy_config@0x1004e8ba0 → Repository::set_api_proxy_config@0x1002903e0",
+      "grade": "A-",
+      "ref": "B4 §3.2 L100；B1 §1.6 L92",
+      "warn": true
+    },
+    "set_auto_switch": {
+      "st": "closed",
+      "disp": "ras@0x1008c5586→0x100837bb0",
+      "hs": "async",
+      "args": [
+        "enabled"
+      ],
+      "lane": "accounts",
+      "owner": "Repository::update_auto_switch_config@0x10029cc90",
+      "grade": "A-",
+      "ref": "B1 §1.5 L78",
+      "warn": true,
+      "r2_wrapper_ea": "0x1001928f0",
+      "r2_blocking_body_ea": null,
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "commands::accounts::refresh_committed_account_mutation_async::{{closure}}"
+    },
+    "set_autostart_enabled": {
+      "st": "closed",
+      "disp": "dcf@0x1008c2a25→0x1004eeff0",
+      "hs": "sync",
+      "args": [
+        "enabled"
+      ],
+      "lane": "autostart",
+      "owner": "direct_command_fn → commands::autostart::set_autostart_enabled@0x1004eeff0 → AutoLaunchManager::enable/disable → Repository::save_settings",
+      "ref": "dim4-gap §D2；supp.md §7.2",
+      "warn": true
+    },
+    "set_claude_web_search_compat": {
+      "st": "registered",
+      "disp": "ras@0x1008c574e→0x1008383f0",
+      "hs": "async",
+      "fe": "none",
+      "lane": "relay",
+      "owner": "包装层未定位（dispatcher body 仅见 CoreEnvelope::ok）；core 侧 RelayManager::set_claude_web_search_compat@0x100a04730（structural）",
+      "ref": "B2 §1.2 L62",
+      "r2_wrapper_ea": "0x1001fc1b0",
+      "r2_blocking_body_ea": [
+        "0x1009c8150"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "core::relay::manager::RelayManager::set_claude_web_search_compat"
+    },
+    "set_codex_router_enabled": {
+      "st": "closed",
+      "disp": "ras@0x1008c74a0→0x10083b130",
+      "hs": "async",
+      "args": [
+        "enabled",
+        "relaunch"
+      ],
+      "lane": "relay",
+      "owner": "RelayManager::set_codex_router_enabled@0x1009feac0；包装后置：commands::tray_menu::refresh_tray_menu + commands::autostart::apply_default_autostart_on_router_enable",
+      "grade": "deep_read",
+      "ref": "B2 §1.1 L47",
+      "warn": true,
+      "r2_wrapper_ea": "0x10018d840",
+      "r2_blocking_body_ea": [
+        "0x1009bccc0"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "commands::autostart::apply_default_autostart_on_router_enable → commands::tray_menu::refresh_tray_menu → core::relay::manager::RelayManager::set_codex_router_enabled"
+    },
+    "set_codex_router_no_account_mode": {
+      "st": "closed",
+      "disp": "ras@0x1008c5637→0x1008384a0",
+      "hs": "async",
+      "args": [
+        "enabled",
+        "relaunch"
+      ],
+      "lane": "relay",
+      "owner": "RelayManager::set_codex_router_no_account_mode@0x100a0b140；后置 refresh_tray_menu",
+      "grade": "structural",
+      "ref": "B2 §1.1 L48",
+      "wrapper": "commands::relay::set_codex_router_no_account_mode@0x100a1f5a0",
+      "warn": true
+    },
+    "set_dashboard_analytics_active": {
+      "st": "closed",
+      "disp": "dc@0x1008c6b92→0x1008d6870",
+      "hs": "sync",
+      "args": [
+        "active"
+      ],
+      "lane": "analytics",
+      "owner": "dispatcher 闭包 0x1008d6870 → commands::analytics::set_dashboard_analytics_active@0x100d3cf80 → core::analytics::index::set_active@0x10074ed00",
+      "ref": "dim4-gap §F1；supp.md §9"
+    },
+    "set_hotspot_source": {
+      "st": "closed",
+      "disp": "ras@0x1008c6f22→0x10083ace0",
+      "hs": "async",
+      "args": [
+        "enabled",
+        "source"
+      ],
+      "lane": "system-run-platform",
+      "owner": "阻塞真体：最内层闭包 @0x100a1f630",
+      "ref": "B4 §3.2 L130",
+      "warn": true,
+      "r2_wrapper_ea": "0x1001ee220",
+      "r2_blocking_body_ea": [
+        "0x1009c4830"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "commands"
+    },
+    "set_image_compat": {
+      "st": "closed",
+      "disp": "dc@0x1008c59e2→0x1008c9390",
+      "hs": "sync",
+      "args": [
+        "enabled"
+      ],
+      "lane": "system-run-platform",
+      "owner": "commands::system::set_image_compat@0x1004e8530",
+      "ref": "B4 §3.2 L86",
+      "warn": true
+    },
+    "set_mcp_server_enabled": {
+      "st": "closed",
+      "disp": "dc@0x1008c2d8c→0x1008d3730",
+      "hs": "sync",
+      "args": [
+        "enabled",
+        "name"
+      ],
+      "lane": "mcp",
+      "owner": "dispatcher 闭包 0x1008d3730 → commands::mcp::set_mcp_server_enabled@0x100a1eb60 → core::mcp::set_mcp_server_enabled@0x100659080",
+      "ref": "dim4-gap §B3；supp.md §5.3",
+      "warn": true
+    },
+    "set_relay_provider_network": {
+      "st": "closed",
+      "disp": "dc@0x1008c724a→0x1008cf370",
+      "hs": "sync",
+      "args": [
+        "network",
+        "providerId"
+      ],
+      "lane": "relay",
+      "owner": "RelayManager::set_provider_network@0x1009fcda0",
+      "grade": "deep_read",
+      "ref": "B2 §1.1 L40",
+      "wrapper": "commands::relay::set_relay_provider_network@0x1005aa640",
+      "warn": true
+    },
+    "set_session_archived": {
+      "st": "closed",
+      "disp": "ras@0x1008c3df1→0x100837820",
+      "hs": "async",
+      "args": [
+        "archived",
+        "id"
+      ],
+      "lane": "sessions-analytics-models",
+      "owner": "mutation::set_thread_archived@0x1007ef680",
+      "grade": "B",
+      "ref": "B5 §2.1 L53",
+      "warn": true,
+      "r2_wrapper_ea": "0x1001c0540",
+      "r2_blocking_body_ea": [
+        "0x1009c0590"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "_$LT$codexmate_lib..platform..paths..CodexPaths$u20$as$u20$core..clone..Clone$GT$::clone → core::relay::codex_mutation::CodexMutationGate::lock → core::codex_app_server::mutation::set_thread_archived"
+    },
+    "set_update_relaunch_reveal": {
+      "st": "closed",
+      "disp": "dc@0x1008c6021→0x1008cc5a0",
+      "hs": "sync",
+      "fe": "ccf",
+      "args": [
+        "pending"
+      ],
+      "lane": "system-run-platform",
+      "owner": "platform::update::set_update_relaunch_reveal@0x100b2ba50",
+      "ref": "B4 §3.2 L122",
+      "warn": true
+    },
+    "set_usage_refresh_all_accounts": {
+      "st": "closed",
+      "disp": "dc@0x1008c5e59→0x1008d6d50",
+      "hs": "sync",
+      "args": [
+        "enabled"
+      ],
+      "lane": "system-run-platform",
+      "owner": "commands::system::set_usage_refresh_all_accounts@0x1004ed270 → Repository::set_usage_refresh_all_accounts@0x1002a3850",
+      "grade": "A-",
+      "ref": "B4 §3.2 L104；B1 §1.5 L85",
+      "warn": true
+    },
+    "set_usage_refresh_interval": {
+      "st": "closed",
+      "disp": "dc@0x1008c5d42→0x1008d15f0",
+      "hs": "sync",
+      "args": [
+        "interval"
+      ],
+      "lane": "system-run-platform",
+      "owner": "commands::system::set_usage_refresh_interval@0x1004eb500 → Repository::set_usage_refresh_interval@0x10029e6b0",
+      "grade": "A-",
+      "ref": "B4 §3.2 L102；B1 §1.5 L83",
+      "warn": true
+    },
+    "switch_account": {
+      "st": "closed",
+      "disp": "ras@0x1008c2fec→0x10083ab60",
+      "hs": "async",
+      "args": [
+        "accountKey"
+      ],
+      "lane": "accounts",
+      "owner": "commands::accounts::switch_account_and_restart_sync@0x1003a6420（source=manual）",
+      "grade": "A-",
+      "ref": "B1 §1.1 L35",
+      "warn": true,
+      "r2_wrapper_ea": "0x1001d0fe0",
+      "r2_blocking_body_ea": null,
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "commands::accounts::switch_account_and_restart_codex::{{closure}}"
+    },
+    "switch_account_and_restart_codex": {
+      "st": "closed",
+      "disp": "ras@0x1008c314e→0x10083c7f0",
+      "hs": "async",
+      "args": [
+        "accountKey"
+      ],
+      "lane": "accounts",
+      "owner": "commands::accounts::switch_account_and_restart_sync@0x1003a6420",
+      "grade": "A-",
+      "ref": "B1 §1.1 L34",
+      "warn": true,
+      "r2_wrapper_ea": "0x1001e2c40",
+      "r2_blocking_body_ea": null,
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "commands::accounts::switch_account_and_restart_codex::{{closure}}"
+    },
+    "test_api_proxy_config": {
+      "st": "closed",
+      "disp": "ras@0x1008c5a93→0x100839e00",
+      "hs": "async",
+      "args": [
+        "mode",
+        "url"
+      ],
+      "lane": "accounts",
+      "owner": "commands::system::load_api_request_context_from_repo → core::api_client::test_api_connectivity@0x100d26d70(ctx, Option<url>) → CoreEnvelope::ok；context None → returns None",
+      "grade": "A-",
+      "ref": "B1 §1.6 L93 + supplementary/async-wrappers（R2 W2：wrapper 0x10018ad30 + BlockingTask::poll 0x1009c1690）",
+      "r2_wrapper_ea": "0x10018ad30",
+      "r2_blocking_body_ea": [
+        "0x1009c1690"
+      ],
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "commands::system::load_api_request_context_from_repo → core::api_client::test_api_connectivity(ctx, Option<url>) → CoreEnvelope::ok(result)",
+      "warn": "⚠ outbound HTTP probe to the configured/overridden proxy URL；read-only on repo"
+    },
+    "test_relay_draft_stream": {
+      "st": "closed",
+      "disp": "ras@0x1008c76db→0x10083a1b0",
+      "hs": "async",
+      "fe": "ccf",
+      "args": [
+        "input",
+        "onEvent"
+      ],
+      "lane": "relay",
+      "owner": "health_check::test_provider_staged@0x100100660（async 状态机）+ RelayManager::resolve_draft_credentials@0x100a01040",
+      "grade": "deep_read(core)/structural(man",
+      "ref": "B2 §1.1 L42",
+      "wrapper": "commands::relay::test_relay_draft_stream@0x10011bf20"
+    },
+    "test_relay_provider_stream": {
+      "st": "closed",
+      "disp": "ras@0x1008c75c4→0x100838f70",
+      "hs": "async",
+      "fe": "ccf",
+      "args": [
+        "model",
+        "onEvent",
+        "providerId"
+      ],
+      "lane": "relay",
+      "owner": "test_provider_staged + result::apply_if_current@0x1008d7240 + state_commit::persist@0x100a1b570 + RelayProvider::exposed_models",
+      "grade": "deep_read",
+      "ref": "B2 §1.1 L43",
+      "warn": true,
+      "r2_wrapper_ea": "0x1001f0970",
+      "r2_blocking_body_ea": null,
+      "r2_leaf": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/async-wrappers/",
+      "r2_handler_call": "RelayManager::ensure_provider_loaded → RelayProvider::exposed_models → relay::health_check::test_provider_staged::{{closure}} (stream test) → health_check::result::apply_if_current → RelayManager::persist (state_commit) → CoreEnvelope::ok"
+    },
+    "upload_debug_report": {
+      "st": "closed",
+      "disp": "ras@0x1008c6919→0x100837520",
+      "hs": "async",
+      "args": [
+        "input"
+      ],
+      "lane": "debug-report-upload",
+      "owner": "async 0x1001c79b0 → commands::debug_report::upload_debug_report::{{closure}}@0x1001140e0（validate_input@0x1007efec0）→ export_debug_bundle（spawn_blocking）→ multipart POST",
+      "ref": "dim4-gap §C3；supp.md §6.3",
+      "warn": true
+    },
+    "upsert_mcp_server": {
+      "st": "closed",
+      "disp": "dc@0x1008c449b→0x1008d4210",
+      "hs": "sync",
+      "args": [
+        "args",
+        "environment",
+        "headers"
+      ],
+      "lane": "mcp",
+      "owner": "dispatcher 闭包 0x1008d4210 → commands::mcp::upsert_mcp_server@0x100a1dc00 → core::mcp::upsert_mcp_server@0x100656330",
+      "ref": "dim4-gap §B2；supp.md §5.2",
+      "warn": true
+    },
+    "upsert_relay_provider": {
+      "st": "closed",
+      "disp": "dc@0x1008c7118→0x1008cd1f0",
+      "hs": "sync",
+      "args": [
+        "input"
+      ],
+      "lane": "relay",
+      "owner": "RelayManager::upsert@0x100a15540",
+      "grade": "deep_read",
+      "ref": "B2 §1.1 L36",
+      "wrapper": "commands::relay::upsert_relay_provider@0x1005a9dc0",
+      "warn": true
+    },
+    "write_client_debug_log": {
+      "st": "closed",
+      "disp": "dc@0x1008c3501→0x1008d3f60",
+      "hs": "sync",
+      "args": [
+        "event"
+      ],
+      "lane": "debug-bundle",
+      "owner": "dispatcher 闭包 0x1008d3f60 → commands::debug_bundle::write_client_debug_log@0x100a1c9f0 → platform::debug_log::write_client_event@0x1005bfa9a",
+      "ref": "dim4-gap §C2；supp.md §6.2"
+    }
+  },
+  "r2_note": "hs 字段 R1 时点取自 four-angle-cd-adjudication.json#angle_d.command_level_diff（56 条 async_body_wrapper_not_on_disk）；R2 W2 supplementary/async-wrappers 已把 56 个 wrapper 体 + 43 个 BlockingTask::poll 体反编译落盘，故 hs 全部转为 async（70/70）。st=closed 仅表示 owner 链有盘上证据，不等于可开工；三档 ready 队列仍全空（data/task-plan.json）。"
+}

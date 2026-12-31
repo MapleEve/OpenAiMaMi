@@ -63,3 +63,9 @@
 | 00 | PARITY-AUDIT（8 链路对照块）+ parity-gap（逐命令 join 矩阵） | 链路级（我方 vs 上游对齐 diff） | ide 用途 / stream retry 词表 / fix_codex_router 来源标待确认 |
 | 01 | WIN-PLATFORM-LOGIC 5module + symbolization | WinAPI 分支级 | Rust 名 inferred（无 PDB）；Mac 对照符号级非逐行；autostart Run-field inferred；Win call-tree 无 WinAPI 叶 |
 | 02 | FULL-CHAIN-101（44 退役逐条 body+call-tree）+ _delta-chain-v2/101-104（6 added + 92 modified 分类，98 行实测）+ FULL-CHAIN-104 §5（FE-forward） | 退役 44 逐条 high；新增 6 逐条 high；§D 存活命令 body 改动＝delta 分类（无 DELTA-104） | §D 1.0.4 存活命令逐函数分支级未做（无 DELTA-LOGIC-104，要回 1.0.4 重 ghidra）；3 口径伪影无 101 附录单独地址（medium-high，演进表 §3 裁定） |
+
+## 1.2.8 非 Relay 基线入口
+
+| 文件 | hop | 方向 | 主证据源 |
+| --- | --- | --- | --- |
+| [10-target-1.2.8.md](10-target-1.2.8.md) | 1.2.7 → 1.2.8 | 双平台非 Relay 95 命令静态基线；Relay 排除；custom_instructions×5 true gap；live_reference=false；not-full-app | BASELINE / COVERAGE-FINAL-1.2.8、双平台 SYSTEM-DIFF 与 NONRELAY-95-ACCEPTANCE-AND-GATE-CLOSURE |

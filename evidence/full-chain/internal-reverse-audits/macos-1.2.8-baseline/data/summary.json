@@ -1,0 +1,3278 @@
+{
+  "schema": "OpenAiMami.consumer.nonrelay_summary.v1",
+  "platform": "macos-arm64",
+  "version": "1.2.8",
+  "lanes": {
+    "accounts": {
+      "schema": "OpenAiMami.internal-reverse.lane_summary.v1",
+      "bundle": "audits/macos-1.2.8-baseline",
+      "lane": "accounts (B1)",
+      "product": "aimami",
+      "version": "1.2.8",
+      "platform": "macos-arm64",
+      "source_binary_sha256": "88e6a2ef236f654751bc3379b0784c436e83c5bd9a33ec28d8980995ab5e598f",
+      "evidence_root": "raw/aimami/1.2.8/macos-arm64/backend/accounts/",
+      "logic_path": "audits/macos-1.2.8-baseline/logic/FULL-CHAIN-1.2.8-accounts.md",
+      "status": "PENDING_REVIEW",
+      "status_updated": "〔历史记录，已闭合〕本字段为 reduce 时点（2026-12-07）的 lane 摘要状态，原值保留不改；复审已完成：R2 复审确认 overall=approve（2026-12-07T11:39Z，reviews/CLAUDE.md §4 / reviews/AGENT.md §4），bundle 已收口 DONE_STATIC_FULL_BASELINE_MAC（2026-12-07T14:36:10Z）；门控六旗仍全 false",
+      "counts": {
+        "leafs": 17,
+        "functions": 341,
+        "functions_decompiled": 341,
+        "functions_truncated": 0,
+        "destructive_marked": 27,
+        "blocking_task_sync_bodies_dumped": 15,
+        "thread_bodies_dumped": 4,
+        "pseudo_files_total": 801,
+        "canonical_pseudo_files": 341,
+        "accepted_unknown": 0,
+        "genuine_ceiling": 0
+      },
+      "leafs": [
+        {
+          "leaf": "api-client",
+          "functions": 9,
+          "destructive": 0
+        },
+        {
+          "leaf": "auth-observer",
+          "functions": 8,
+          "destructive": 1
+        },
+        {
+          "leaf": "auth-snapshot-and-identity",
+          "functions": 28,
+          "destructive": 0
+        },
+        {
+          "leaf": "bootstrap-cache",
+          "functions": 2,
+          "destructive": 0
+        },
+        {
+          "leaf": "export-import-persist",
+          "functions": 24,
+          "destructive": 4
+        },
+        {
+          "leaf": "file-locks-and-coordination",
+          "functions": 11,
+          "destructive": 0
+        },
+        {
+          "leaf": "oauth-refresh-and-login",
+          "functions": 32,
+          "destructive": 2
+        },
+        {
+          "leaf": "official-usage",
+          "functions": 6,
+          "destructive": 0
+        },
+        {
+          "leaf": "plan-mapping",
+          "functions": 10,
+          "destructive": 0
+        },
+        {
+          "leaf": "quota-history",
+          "functions": 4,
+          "destructive": 0
+        },
+        {
+          "leaf": "quota-store",
+          "functions": 7,
+          "destructive": 1
+        },
+        {
+          "leaf": "registry-and-local-state",
+          "functions": 120,
+          "destructive": 15
+        },
+        {
+          "leaf": "reset-credits",
+          "functions": 9,
+          "destructive": 0
+        },
+        {
+          "leaf": "subscription-metadata",
+          "functions": 7,
+          "destructive": 0
+        },
+        {
+          "leaf": "switch-and-runtime-snapshot",
+          "functions": 47,
+          "destructive": 1
+        },
+        {
+          "leaf": "token-import",
+          "functions": 8,
+          "destructive": 0
+        },
+        {
+          "leaf": "usage-refresh-and-auto-switch-watchers",
+          "functions": 9,
+          "destructive": 3
+        }
+      ],
+      "module_histogram": {
+        "core::repository": 120,
+        "commands::accounts": 41,
+        "core::auth": 28,
+        "core::account_io": 24,
+        "core::oauth_refresh": 17,
+        "core::account_coordination": 11,
+        "core::plan_mapping": 10,
+        "core::oauth_login": 9,
+        "commands::system": 9,
+        "core::api_client": 9,
+        "core::account_reset_credits": 8,
+        "core::quota_store": 7,
+        "core::account_observation": 7,
+        "core::account_metadata": 7,
+        "commands::account_oauth": 6,
+        "core::official_account_usage": 6,
+        "commands::account_transition": 6,
+        "core::account_token_import": 6,
+        "core::quota_history": 4,
+        "core::bootstrap_cache": 2,
+        "commands::account_token_import": 2,
+        "commands::account_observer": 1,
+        "commands::account_reset_credits": 1
+      },
+      "commands_covered": 43,
+      "commands": [
+        {
+          "command": "switch_account_and_restart_codex",
+          "frontend": {
+            "wrapper": "Ve.switchAccountAndRestartCodex",
+            "argKeys": [
+              "accountKey"
+            ],
+            "observed": true,
+            "page": "accounts"
+          },
+          "dispatcher_kind": "respond_async_serialized",
+          "handler_ea": "0x10083c7f0",
+          "async_body_ea": "0x10011c2e0",
+          "sync_body_ea": "0x1009bb2f0",
+          "owner": "commands::accounts::switch_account_and_restart_sync",
+          "owner_ea": "0x1003a6420",
+          "evidence_level": "A-",
+          "destructive": true,
+          "returns": "CoreEnvelope<SwitchPayload> + event runtime-state-updated"
+        },
+        {
+          "command": "switch_account",
+          "frontend": {
+            "wrapper": "Ve.switchAccount",
+            "argKeys": [
+              "accountKey"
+            ],
+            "observed": true,
+            "page": "index"
+          },
+          "dispatcher_kind": "respond_async_serialized",
+          "handler_ea": "0x10083ab60",
+          "sync_body_ea": "0x1009b98f0",
+          "owner": "commands::accounts::switch_account_and_restart_sync",
+          "owner_ea": "0x1003a6420",
+          "evidence_level": "A-",
+          "destructive": true,
+          "returns": "CoreEnvelope<SwitchPayload>"
+        },
+        {
+          "command": "confirm_pending_auto_switch_and_restart_codex",
+          "frontend": {
+            "wrapper": "Ve.confirmPendingAutoSwitchAndRestartCodex",
+            "argKeys": [],
+            "observed": true,
+            "page": "accounts/settings"
+          },
+          "dispatcher_kind": "respond_async_serialized",
+          "handler_ea": "0x10083b4c0",
+          "sync_body_ea": "0x1009bf6e0",
+          "owner": "commands::accounts::perform_switch_payload_with_restart",
+          "owner_ea": "0x1003ad460",
+          "evidence_level": "A-",
+          "destructive": true
+        },
+        {
+          "command": "begin_chatgpt_oauth_login",
+          "frontend": {
+            "wrapper": "Ve.beginChatgptOauthLogin",
+            "argKeys": [],
+            "observed": true,
+            "page": "accounts add-account dialog (official tab)"
+          },
+          "dispatcher_kind": "async_runtime_spawn_direct",
+          "handler_ea": "0x1006159a0",
+          "async_body_ea": "0x1001181c0",
+          "sync_body_ea": "0x1009ca010/0x1009bd5f0",
+          "owner": "commands::account_oauth::begin_chatgpt_oauth_login::{{closure}}",
+          "owner_ea": "0x1001181c0",
+          "leaves": [
+            "core::oauth_login::exchange_code_for_tokens 0x10055db40",
+            "commands::account_oauth::persist_oauth_account 0x100d3ade0"
+          ],
+          "evidence_level": "A",
+          "destructive": true
+        },
+        {
+          "command": "cancel_chatgpt_oauth_login",
+          "frontend": {
+            "wrapper": "Ve.cancelChatgptOauthLogin",
+            "argKeys": [],
+            "observed": true
+          },
+          "dispatcher_kind": "direct_closure",
+          "handler_ea": "0x1008c8b90",
+          "owner": "commands::account_oauth::cancel_chatgpt_oauth_login",
+          "owner_ea": "0x100d3c800",
+          "evidence_level": "A"
+        },
+        {
+          "command": "export_accounts_to_file",
+          "frontend": {
+            "wrapper": "Te.exportAccountsToFile",
+            "argKeys": [
+              "targetPath",
+              "accountKeys"
+            ],
+            "observed": true,
+            "page": "accounts export dialogs"
+          },
+          "dispatcher_kind": "respond_async_serialized",
+          "handler_ea": "0x100838ec0",
+          "sync_body_ea": "0x1009ba4a0",
+          "owner": "core::account_io::export_accounts",
+          "owner_ea": "0x100b7a490",
+          "evidence_level": "A-",
+          "destructive": true,
+          "returns": "CoreEnvelope::ok"
+        },
+        {
+          "command": "preview_account_import",
+          "frontend": {
+            "wrapper": "Te.previewAccountImport",
+            "argKeys": [
+              "filePath"
+            ],
+            "observed": true,
+            "page": "accounts import preview dialog"
+          },
+          "dispatcher_kind": "respond_async_serialized",
+          "handler_ea": "0x10083b6f0",
+          "sync_body_ea": "0x1009c1a60",
+          "owner": "core::account_io::preview_import",
+          "owner_ea": "0x100b797b0",
+          "evidence_level": "A-"
+        },
+        {
+          "command": "import_accounts_from_file",
+          "frontend": {
+            "wrapper": "Te.importAccountsFromFile",
+            "argKeys": [
+              "filePath",
+              "expectedContentSha256",
+              "overwriteExisting",
+              "selectedKeys"
+            ],
+            "observed": true
+          },
+          "dispatcher_kind": "async_runtime_spawn_direct",
+          "handler_ea": "0x10061a330",
+          "sync_body_ea": "0x1009c5a30",
+          "owner": "core::account_io::import_accounts",
+          "owner_ea": "0x100b7db00",
+          "evidence_level": "A",
+          "destructive": true
+        },
+        {
+          "command": "preview_account_token_import",
+          "frontend": {
+            "wrapper": "_a.preview",
+            "argKeys": [
+              "content"
+            ],
+            "observed": true,
+            "page": "accounts token-import preview dialog"
+          },
+          "dispatcher_kind": "respond_async_serialized",
+          "handler_ea": "0x10083a940",
+          "sync_body_ea": "0x1009c2430",
+          "owner": "core::account_token_import::parse",
+          "owner_ea": "0x100c74ed0",
+          "evidence_level": "A-"
+        },
+        {
+          "command": "import_account_token",
+          "frontend": {
+            "wrapper": "_a.import",
+            "argKeys": [
+              "content",
+              "fingerprint"
+            ],
+            "observed": true
+          },
+          "dispatcher_kind": "async_runtime_spawn_direct",
+          "handler_ea": "0x10060f700",
+          "sync_body_ea": "0x1009b9a20",
+          "owner": "core::account_token_import::import",
+          "owner_ea": "0x100c778e0",
+          "evidence_level": "A-",
+          "destructive": true,
+          "returns": "TokenImportResult{updated}"
+        },
+        {
+          "command": "remove_accounts",
+          "frontend": {
+            "wrapper": "Te.removeAccounts",
+            "argKeys": [
+              "accountKeys"
+            ],
+            "observed": true,
+            "page": "accounts remove confirm"
+          },
+          "dispatcher_kind": "respond_async_serialized",
+          "handler_ea": "0x100838be0",
+          "sync_body_ea": "0x1009c3240",
+          "owner": "core::repository::Repository::remove_accounts",
+          "owner_ea": "0x10028b540",
+          "evidence_level": "A-",
+          "destructive": true
+        },
+        {
+          "command": "logout",
+          "frontend": {
+            "wrapper": "index logout()",
+            "argKeys": [],
+            "observed": true
+          },
+          "dispatcher_kind": "respond_async_serialized",
+          "handler_ea": "0x1008393f0",
+          "sync_body_ea": "0x1009c98c0",
+          "owner": "core::repository::Repository::logout",
+          "owner_ea": "0x1002ab370",
+          "evidence_level": "A-",
+          "destructive": true
+        },
+        {
+          "command": "set_account_alias",
+          "frontend": {
+            "wrapper": "Te.setAccountAlias",
+            "argKeys": [
+              "accountKey",
+              "alias"
+            ],
+            "observed": true,
+            "page": "accounts remark editor"
+          },
+          "dispatcher_kind": "respond_async_serialized",
+          "handler_ea": "0x10083bf10",
+          "sync_body_ea": "0x1009c0c50",
+          "owner": "core::repository::Repository::set_account_alias",
+          "owner_ea": "0x1002ac7f0",
+          "evidence_level": "A-"
+        },
+        {
+          "command": "rebuild_registry",
+          "frontend": {
+            "wrapper": "Ve.rebuildRegistry",
+            "argKeys": [],
+            "observed": true
+          },
+          "dispatcher_kind": "direct_closure",
+          "handler_ea": "0x1008cfdc0",
+          "owner": "commands::system::rebuild_registry (B4) -> Repository::rebuild_registry_with_policy",
+          "owner_ea": "0x1002a1270",
+          "evidence_level": "A-",
+          "destructive": true
+        },
+        {
+          "command": "clean",
+          "frontend": {
+            "wrapper": "index clean()",
+            "argKeys": [],
+            "observed": true
+          },
+          "dispatcher_kind": "direct_closure",
+          "handler_ea": "0x1008cc1c0",
+          "owner": "commands::system::clean (B4) -> Repository::clean",
+          "owner_ea": "0x1002aa590",
+          "evidence_level": "A-",
+          "destructive": true
+        },
+        {
+          "command": "diagnose",
+          "frontend": {
+            "wrapper": "index diagnose()",
+            "argKeys": [],
+            "observed": true
+          },
+          "dispatcher_kind": "respond_async_serialized",
+          "handler_ea": "0x10083afc0",
+          "sync_body_ea": "0x1009c61a0",
+          "owner": "core::repository::Repository::diagnose",
+          "owner_ea": "0x1002ac020",
+          "evidence_level": "A-"
+        },
+        {
+          "command": "load_snapshot",
+          "frontend": {
+            "wrapper": "Ve.loadSnapshot",
+            "argKeys": [
+              "localOnly",
+              "forceMetadata"
+            ],
+            "observed": true
+          },
+          "dispatcher_kind": "async_runtime_spawn_direct",
+          "handler_ea": "0x10061cc80",
+          "sync_body_ea": "0x1009b92b0/0x1009c93e0",
+          "owner": "commands::accounts::load_full_runtime_snapshot_with_policy | Repository::load_snapshot_local",
+          "owner_ea": "0x1003af210/0x10028f4c0",
+          "evidence_level": "A-"
+        },
+        {
+          "command": "load_runtime_display_snapshot",
+          "frontend": {
+            "wrapper": "Ve.loadRuntimeDisplaySnapshot",
+            "argKeys": [],
+            "observed": true
+          },
+          "dispatcher_kind": "direct_closure",
+          "handler_ea": "0x1008c8df0",
+          "owner": "commands::accounts::get_cached_display_snapshot",
+          "owner_ea": "0x1003a3b90",
+          "evidence_level": "A"
+        },
+        {
+          "command": "refresh_usage_snapshot",
+          "frontend": {
+            "wrapper": "Ve.refreshUsageSnapshot",
+            "argKeys": [],
+            "observed": true
+          },
+          "dispatcher_kind": "async_runtime_spawn_direct",
+          "handler_ea": "0x100617a00",
+          "sync_body_ea": "0x1009c0b00",
+          "owner": "commands::accounts::load_usage_only_runtime_snapshot",
+          "owner_ea": "0x1003a82d0",
+          "evidence_level": "A-",
+          "returns": "CoreEnvelope::ok_with_warnings"
+        },
+        {
+          "command": "refresh_single_account_usage",
+          "frontend": {
+            "wrapper": "Ve.refreshSingleAccountUsage",
+            "argKeys": [
+              "accountKey"
+            ],
+            "observed": true,
+            "page": "accounts card refresh quota"
+          },
+          "dispatcher_kind": "async_runtime_spawn_direct",
+          "handler_ea": "0x100617bd0",
+          "sync_body_ea": "0x1009c8260",
+          "owner": "core::repository::enrich_single_account_usage",
+          "owner_ea": "0x1002b7ae0",
+          "evidence_level": "A-",
+          "returns": "CoreEnvelope::ok_with_warnings"
+        },
+        {
+          "command": "get_official_account_usage",
+          "frontend": {
+            "observed": false,
+            "note": "backend-only registered; no 1.2.8 frontend caller"
+          },
+          "dispatcher_kind": "respond_async_serialized",
+          "handler_ea": "0x10083ad90",
+          "sync_body_ea": "0x1009c52a0",
+          "owner": "core::official_account_usage::fetch",
+          "owner_ea": "0x1004c0e50",
+          "evidence_level": "A-"
+        },
+        {
+          "command": "get_account_reset_credits",
+          "frontend": {
+            "wrapper": "Te.getAccountResetCredits",
+            "argKeys": [
+              "accountKey"
+            ],
+            "observed": true
+          },
+          "dispatcher_kind": "async_runtime_spawn_direct",
+          "handler_ea": "0x1006194b0",
+          "sync_body_ea": "0x1009bba30",
+          "owner": "core::account_reset_credits::fetch_credits",
+          "owner_ea": "0x10055f9a0",
+          "evidence_level": "A-"
+        },
+        {
+          "command": "get_account_reset_credit_history",
+          "frontend": {
+            "wrapper": "Te.getAccountResetCreditHistory",
+            "argKeys": [
+              "accountKey",
+              "cursor"
+            ],
+            "observed": true
+          },
+          "dispatcher_kind": "respond_async_serialized",
+          "handler_ea": "0x10083b410",
+          "sync_body_ea": "0x1009c6680",
+          "owner": "core::account_reset_credits::fetch_history",
+          "owner_ea": "0x1005600b0",
+          "evidence_level": "A-"
+        },
+        {
+          "command": "load_quota_history",
+          "frontend": {
+            "wrapper": "ge.loadQuotaHistory",
+            "argKeys": [
+              "accountKey",
+              "range"
+            ],
+            "observed": true,
+            "page": "AnalyticsPanel quota tab"
+          },
+          "dispatcher_kind": "respond_async_serialized",
+          "handler_ea": "0x100838100",
+          "sync_body_ea": "0x1009b9fd0",
+          "owner": "core::quota_history::load_history_range",
+          "owner_ea": "0x1006d44c0",
+          "evidence_level": "A-"
+        },
+        {
+          "command": "set_auto_switch",
+          "frontend": {
+            "wrapper": "Te/P.setAutoSwitch",
+            "argKeys": [
+              "enabled"
+            ],
+            "observed": true,
+            "page": "accounts/settings"
+          },
+          "dispatcher_kind": "respond_async_serialized",
+          "handler_ea": "0x100837bb0",
+          "sync_body_ea": "0x1009be0f0",
+          "owner": "core::repository::Repository::update_auto_switch_config",
+          "owner_ea": "0x10029cc90",
+          "evidence_level": "A-",
+          "destructive": true
+        },
+        {
+          "command": "configure_auto_switch",
+          "frontend": {
+            "wrapper": "x.configureAutoSwitch",
+            "argKeys": [
+              "threshold5hPercent",
+              "thresholdWeeklyPercent",
+              "enabled"
+            ],
+            "observed": true,
+            "page": "thresholds dialog"
+          },
+          "dispatcher_kind": "respond_async_serialized",
+          "handler_ea": "0x100837f80",
+          "sync_body_ea": "0x1009bd0f0",
+          "owner": "core::repository::Repository::update_auto_switch_config",
+          "owner_ea": "0x10029cc90",
+          "evidence_level": "A-",
+          "destructive": true
+        },
+        {
+          "command": "load_pending_auto_switch",
+          "frontend": {
+            "wrapper": "Ve.loadPendingAutoSwitch",
+            "argKeys": [],
+            "observed": true
+          },
+          "dispatcher_kind": "direct_closure",
+          "handler_ea": "0x1008d2e30",
+          "owner": "commands::system::load_pending_auto_switch (B4) -> Repository::load_pending_auto_switch",
+          "owner_ea": "0x100295700",
+          "evidence_level": "A-"
+        },
+        {
+          "command": "dismiss_pending_auto_switch",
+          "frontend": {
+            "wrapper": "Ve.dismissPendingAutoSwitch",
+            "argKeys": [],
+            "observed": true
+          },
+          "dispatcher_kind": "direct_closure",
+          "handler_ea": "0x1008cefd0",
+          "owner": "commands::system::dismiss_pending_auto_switch -> Repository::dismiss_pending_auto_switch",
+          "owner_ea": "0x1004ebca0/0x10029f820",
+          "evidence_level": "A",
+          "destructive": true
+        },
+        {
+          "command": "get_usage_refresh_interval",
+          "frontend": {
+            "wrapper": "Ve.getUsageRefreshInterval",
+            "argKeys": [],
+            "observed": true,
+            "page": "settings data"
+          },
+          "dispatcher_kind": "direct_closure",
+          "handler_ea": "0x1008cd8d0",
+          "owner": "commands::system::get_usage_refresh_interval (B4) -> Repository::get_usage_refresh_interval",
+          "owner_ea": "0x10029d690",
+          "evidence_level": "A-"
+        },
+        {
+          "command": "set_usage_refresh_interval",
+          "frontend": {
+            "wrapper": "Ve.setUsageRefreshInterval",
+            "argKeys": [
+              "interval"
+            ],
+            "observed": true
+          },
+          "dispatcher_kind": "direct_closure",
+          "handler_ea": "0x1008d15f0",
+          "owner": "commands::system::set_usage_refresh_interval (B4) -> Repository::set_usage_refresh_interval",
+          "owner_ea": "0x10029e6b0",
+          "evidence_level": "A-",
+          "destructive": true
+        },
+        {
+          "command": "get_usage_refresh_all_accounts",
+          "frontend": {
+            "wrapper": "Ve.getUsageRefreshAllAccounts",
+            "argKeys": [],
+            "observed": true
+          },
+          "dispatcher_kind": "direct_closure",
+          "handler_ea": "0x1008d1c50",
+          "owner": "commands::system::get_usage_refresh_all_accounts (B4)",
+          "owner_ea": null,
+          "evidence_level": "A-"
+        },
+        {
+          "command": "set_usage_refresh_all_accounts",
+          "frontend": {
+            "wrapper": "Ve.setUsageRefreshAllAccounts",
+            "argKeys": [
+              "enabled"
+            ],
+            "observed": true
+          },
+          "dispatcher_kind": "direct_closure",
+          "handler_ea": "0x1008d6d50",
+          "owner": "commands::system::set_usage_refresh_all_accounts (B4) -> Repository::set_usage_refresh_all_accounts",
+          "owner_ea": "0x1002a3850",
+          "evidence_level": "A-",
+          "destructive": true
+        },
+        {
+          "command": "load_bootstrap_state",
+          "frontend": {
+            "wrapper": "Ve.loadBootstrapState",
+            "argKeys": [],
+            "observed": true
+          },
+          "dispatcher_kind": "direct_closure",
+          "handler_ea": "0x1008c9f30",
+          "owner": "commands::system::load_bootstrap_state (B4) -> Repository::load_bootstrap_state",
+          "owner_ea": "0x1002900b0",
+          "evidence_level": "A-"
+        },
+        {
+          "command": "set_api_proxy_config",
+          "frontend": {
+            "wrapper": "Ve.setApiProxyConfig",
+            "argKeys": [
+              "mode",
+              "url"
+            ],
+            "observed": true,
+            "page": "proxy dialog Z8 (overview/settings)"
+          },
+          "dispatcher_kind": "direct_closure",
+          "handler_ea": "0x1008d5c50",
+          "owner": "commands::system::set_api_proxy_config (B4) -> Repository::set_api_proxy_config",
+          "owner_ea": "0x1002903e0",
+          "evidence_level": "A-",
+          "destructive": true
+        },
+        {
+          "command": "test_api_proxy_config",
+          "frontend": {
+            "wrapper": "Ve.testApiProxyConfig",
+            "argKeys": [
+              "mode",
+              "url"
+            ],
+            "observed": true
+          },
+          "dispatcher_kind": "respond_async_serialized",
+          "handler_ea": "0x100839e00",
+          "sync_body_ea": "0x1009c1690",
+          "owner": "core::api_client::test_api_connectivity",
+          "owner_ea": "0x100d26d70",
+          "evidence_level": "A-"
+        },
+        {
+          "command": "detect_api_proxy_config",
+          "frontend": {
+            "wrapper": "Ve.detectApiProxyConfig",
+            "argKeys": [],
+            "observed": true
+          },
+          "dispatcher_kind": "respond_async_serialized",
+          "handler_ea": "0x1008371a0",
+          "sync_body_ea": "0x1009c6c40",
+          "owner": "core::api_client::detect_api_proxy_config",
+          "owner_ea": "0x100d27550",
+          "evidence_level": "A"
+        },
+        {
+          "command": "get_device_id",
+          "frontend": {
+            "wrapper": "Ve.getDeviceId",
+            "argKeys": [],
+            "observed": true
+          },
+          "dispatcher_kind": "direct_closure",
+          "handler_ea": "0x1008cfa20",
+          "owner": "commands::system::get_device_id -> Repository::get_or_create_device_id",
+          "owner_ea": "0x1004e7400/0x100294e20",
+          "evidence_level": "A"
+        },
+        {
+          "command": "get_system_info",
+          "frontend": {
+            "wrapper": "Ve.getSystemInfo",
+            "argKeys": [],
+            "observed": true
+          },
+          "dispatcher_kind": "direct_closure",
+          "handler_ea": "0x1008d0a80",
+          "owner": "commands::system::get_system_info",
+          "owner_ea": "0x1004e7780",
+          "evidence_level": "A",
+          "destructive": true
+        },
+        {
+          "command": "get_mystery_unlock_grants",
+          "frontend": {
+            "wrapper": "Ve.getMysteryUnlockGrants",
+            "argKeys": [],
+            "observed": true
+          },
+          "dispatcher_kind": "direct_closure",
+          "handler_ea": "0x1008d0d20",
+          "owner": "commands::system::get_mystery_unlock_grants -> Repository::get_mystery_unlock_grants",
+          "owner_ea": "0x1004eaf60/0x1002988a0",
+          "evidence_level": "A"
+        },
+        {
+          "command": "merge_mystery_unlock_grants",
+          "frontend": {
+            "wrapper": "Ve.mergeMysteryUnlockGrants",
+            "argKeys": [
+              "grants"
+            ],
+            "observed": true
+          },
+          "dispatcher_kind": "direct_closure",
+          "handler_ea": "0x1008ca960",
+          "owner": "commands::system::merge_mystery_unlock_grants (B4) -> Repository::merge_mystery_unlock_grants",
+          "owner_ea": "0x1002a06f0",
+          "evidence_level": "A-",
+          "destructive": true
+        },
+        {
+          "command": "get_notification_client_state",
+          "frontend": {
+            "wrapper": "Ve.getNotificationClientState",
+            "argKeys": [],
+            "observed": true
+          },
+          "dispatcher_kind": "direct_closure",
+          "handler_ea": "0x1008c87c0",
+          "owner": "commands::system::get_notification_client_state -> Repository::get_or_create_notification_client_state",
+          "owner_ea": "0x1004eca90/0x1002a9e50",
+          "evidence_level": "A"
+        },
+        {
+          "command": "get_or_create_remote_device_secret",
+          "frontend": {
+            "wrapper": "direct invoke (CCF only)",
+            "argKeys": [],
+            "observed": true
+          },
+          "dispatcher_kind": "direct_closure",
+          "handler_ea": "0x1008d58b0",
+          "owner": "commands::system::get_or_create_remote_device_secret -> Repository::get_or_create_remote_device_secret",
+          "owner_ea": "0x1004ed720/0x1002a5720",
+          "evidence_level": "A"
+        },
+        {
+          "command": "import_remote_device_secret_if_empty",
+          "frontend": {
+            "wrapper": "direct invoke (CCF only)",
+            "argKeys": [
+              "secret"
+            ],
+            "observed": true
+          },
+          "dispatcher_kind": "direct_closure",
+          "handler_ea": "0x1008cc910",
+          "owner": "commands::system::import_remote_device_secret_if_empty (B4) -> Repository::import_remote_device_secret_if_empty",
+          "owner_ea": "0x1002a8090",
+          "evidence_level": "A-",
+          "destructive": true
+        }
+      ],
+      "commands_cross_lane": [
+        {
+          "command": "confirm_pending_auto_switch",
+          "dispatcher_kind": "respond_async_serialized",
+          "handler_ea": "0x100839b40",
+          "owner": "commands::system::confirm_pending_auto_switch_async::{{closure}} (B4 0x10011bff0)",
+          "sync_body": "NOT_LOCATED",
+          "status": "no B1 owner chain; B4 册核"
+        },
+        {
+          "command": "<审计会话>",
+          "dispatcher_kind": "respond_async_serialized",
+          "handler_ea": "0x100837300",
+          "sync_body_ea": "0x1009c5150",
+          "owner": "commands::system::<审计会话> (B4 0x1004e91d0)",
+          "b1_leaves": [
+            "enrich_accounts_via_api_with_subscription_policy 0x1002bda00",
+            "persist_progressive_state 0x100298bf0",
+            "sync_auto_switch_request 0x100295a90",
+            "reconcile_auto_switch_request 0x1002a2770",
+            "load_local_state_synced 0x1002950f0"
+          ],
+          "status": "B4 wrapper, B1 leaves"
+        }
+      ],
+      "commands_true_gap_do_not_implement": [
+        "load_custom_instruction_state",
+        "preview_custom_instruction_apply",
+        "apply_custom_instruction",
+        "clear_custom_instruction_block",
+        "rollback_custom_instruction"
+      ],
+      "interfaces": {
+        "commands_observed_frontend": 42,
+        "commands_backend_only_registered": 1,
+        "dto_structs_documented": 31,
+        "http_paths": [
+          "GET https://chatgpt.com/backend-api/wham/usage",
+          "GET https://chatgpt.com/backend-api/accounts/check/v4-2023-04-27",
+          "GET https://chatgpt.com/backend-api/subscriptions",
+          "GET https://chatgpt.com/backend-api/wham/profiles/merole",
+          "GET https://chatgpt.com/backend-api/wham/rate-limit-reset-credits",
+          "GET https://chatgpt.com/backend-api/wham/rate-limit-reset-credits/history",
+          "POST https://auth.openai.com/oauth/token",
+          "GET https://auth.openai.com/oauth/authorize"
+        ],
+        "tauri_events": [
+          "runtime-state-updated"
+        ],
+        "lock_files": [
+          ".account-domain.lock",
+          ".live-auth.lock",
+          "<snapshot>.oauth-refresh.lock",
+          ".account-transition.lock"
+        ],
+        "native_threads": [
+          "aimami-account-observer 0x1003babc0",
+          "usage refresh watcher 0x1003bd440",
+          "auto-switch pending watcher 0x1003bc9a0",
+          "scoped full_enrich 0x1003bbee0",
+          "scoped all_usage/active_usage 0x1003c0af0"
+        ]
+      },
+      "key_constants": {
+        "backup_max_bytes": 10485760,
+        "backup_max_accounts": 500,
+        "http_body_max_bytes": 262144,
+        "wham_usage_body_max_bytes": 524288,
+        "auth_observation_max_bytes": 262144,
+        "token_import_max_bytes": 262144,
+        "file_lock_timeout_s": 20,
+        "file_lock_retry_sleep_ms": 25,
+        "local_proxy_connect_timeout_ms": 200,
+        "oauth_callback_listen": "127.0.0.1:1455",
+        "oauth_callback_timeout_s": 300,
+        "oauth_client_id": "app_EMoamEEZ73f0CkXaXp7hrann",
+        "user_agent": "AiMaMi/1.2.8",
+        "usage_refresh_interval_canonical": [
+          "30s",
+          "1m",
+          "3m",
+          "5m",
+          "manual"
+        ],
+        "usage_refresh_interval_seconds": {
+          "30s": 30,
+          "1m": 60,
+          "3m": 180,
+          "5m": 300,
+          "manual": 0,
+          "invalid_default": 60
+        },
+        "token_skip_refresh_remaining_seconds_gte": 301,
+        "auto_switch_threshold_range": "0-100",
+        "live_verify_samples_ms": [
+          100,
+          250,
+          500
+        ],
+        "verify_after_launch_error": "SWITCH_LIVE_VERIFY_FAILED"
+      },
+      "unknowns": [
+        {
+          "id": "U1",
+          "class": "cross_lane",
+          "item": "confirm_pending_auto_switch 同步体未定位（async 体属 B4 0x10011bff0；spawn_blocking 体不在 B1 15 + B3 68 份 BlockingTask 中）",
+          "blocks_start": false
+        },
+        {
+          "id": "U2",
+          "class": "evidence_level",
+          "item": "24 条 async 命令中仅 3 条有静态 BFS（OAuth 登录/文件导入/代理探测），其余 21 条同步体对应为 A- 级；另 11 条 direct_closure 命令的 commands::system 包装层证据在 B4（记 A-）"
+        },
+        {
+          "id": "U3",
+          "class": "cross_lane",
+          "item": "dispatcher 全表与 generate_handler! 分发逻辑归 B4 册"
+        },
+        {
+          "id": "U4",
+          "class": "cross_lane_leaf",
+          "item": "atomic_write / CodexMutationGate / router_unlock_auth::live_auth_state / storage::no_account_router_active（B2）；platform::process|daemon|proxy|debug_log、tray_menu、commands::system 包装（B4）；core::project_view_handoff::handoff_after_switch（未覆盖 128 之一）"
+        },
+        {
+          "id": "U5",
+          "class": "dto_not_enumerated",
+          "item": "RegistryItem(424B)/AccountSummary/CoreSnapshotPayload(0x370B)/SwitchPayload(0x208B)/CodexMateSettings/QuotaStoreItem(192B)/ApiConfig 完整 serde 键表未逐字段展开，需读 Serialize/Deserialize 伪代码"
+        },
+        {
+          "id": "U6",
+          "class": "semantic_unverified",
+          "item": "classify_windows_by_duration 361/8640 与 quota_store::load 时效常量单位未交叉验证；PlanType 判别值 3/4 标签取自字符串序"
+        },
+        {
+          "id": "U7",
+          "class": "not_reduced",
+          "item": "AuthObservationTracker::poll 节流间隔值未归约"
+        },
+        {
+          "id": "U8",
+          "class": "not_reduced",
+          "item": "enrich_* std::thread::scope 并发上限与 EnrichmentPermit 限流细节未归约"
+        },
+        {
+          "id": "U9",
+          "class": "product_decision",
+          "item": "后端直接返回中文用户可见错误串（OAuth/落盘），移植需决定 i18n 归属"
+        },
+        {
+          "id": "U10",
+          "class": "not_decoded",
+          "item": "validate_backup 中 8 字符名 auth 字段（anon_…_89）未解码"
+        },
+        {
+          "id": "U11",
+          "class": "gate",
+          "item": "lane 根无 gate-report.json，lane manifest.gate 自评 strict=true 不作 bundle 初值"
+        },
+        {
+          "id": "U12",
+          "class": "idb_writeback",
+          "item": "341 函数 IDB 注释+dirtree 归目录未持久化（PENDING_RESTART）",
+          "item_updated": "〔历史记录，已闭合〕B1 341/341 已写回：注释 tag 341/341、归树 341/341、at_root 0（写回窗 2026-12-07T04:47:32Z–04:47:58Z；回执 intermediate/aimami/1.2.8/macos-arm64/idb-writeback-completion.json）；bundle 级注释欠账已清偿（exact 2594 + norm_exact 8 / 截断 0 / stranded 0 / vibe 0；回执 intermediate/aimami/1.2.8/macos-arm64/idb-writeback-debt/idb-debt-writeback-completion.json）；本条为 reduce 时点记录，原值保留不改",
+          "blocks_start": false
+        },
+        {
+          "id": "U13",
+          "class": "platform_scope",
+          "item": "Windows-x64 零证据；dim6/真机对照留空（LIVE_REFERENCE_NOT_RUN）",
+          "blocks_start": false
+        }
+      ],
+      "unknowns_count": 13,
+      "excluded_modules": [
+        "voice",
+        "audio",
+        "capture",
+        "runtime-settings",
+        "trigger-listener"
+      ],
+      "gate_initial_strict": {
+        "consumerStartReady": false,
+        "strictImplementationUse": false,
+        "readyToImplement": false,
+        "implementation_use": false,
+        "gate_accepted": false,
+        "full_leaf_100": false
+      },
+      "platformScopeDeclared": "macOS confirmed (lane scope 341 fns / 44 commands); Windows Unknown — deferred_until_mac_closure",
+      "platform_scope_declared_updated": "〔收口更新〕windows-x64 状态 ready_for_start（Windows-x64 零证据——mac 已收口 DONE_STATIC_FULL_BASELINE_MAC、win 未认领未开工）；platformScopeDeclared 为 reduce 时点原文，保留不改"
+    },
+    "antigravity": {
+      "schema": "OpenAiMami.internal-reverse.lane_summary.v1",
+      "bundle": "macos-1.2.8-baseline",
+      "lane": "antigravity",
+      "product": "aimami",
+      "version": "1.2.8",
+      "platform": "macos-arm64",
+      "source_binary_sha256": "88e6a2ef236f654751bc3379b0784c436e83c5bd9a33ec28d8980995ab5e598f",
+      "source_binary_size": 76645312,
+      "logic_path": "logic/FULL-CHAIN-1.2.8-antigravity.md",
+      "counts": {
+        "leaf_clusters": 17,
+        "dirtree_folders": 16,
+        "functions_in_lane": 216,
+        "functions_app_dirtree": 208,
+        "functions_glue_comment_only": 8,
+        "pseudocode_files_total": 284,
+        "pseudocode_in_lane": 216,
+        "pseudocode_out_of_lane_glue": 68,
+        "pseudocode_total_chars": 2150025,
+        "truncated": 0,
+        "failed": 0,
+        "accepted_unknown": 0,
+        "genuine_ceiling": 0,
+        "serde_impl_with_fields": 30,
+        "destructive_side_effects": 33,
+        "interfaces_recorded": 216
+      },
+      "clusters": [
+        {
+          "module": "core::antigravity::oauth",
+          "fn_count": 2,
+          "dirtree": "/codexmate_lib/core/antigravity/oauth"
+        },
+        {
+          "module": "tauri::ipc / tokio::BlockingTask glue",
+          "fn_count": 8,
+          "dirtree": "(root: tauri/tokio glue, 注释不归树)"
+        },
+        {
+          "module": "core::antigravity",
+          "fn_count": 89,
+          "dirtree": "/codexmate_lib/core/antigravity"
+        },
+        {
+          "module": "core::antigravity::enhancements",
+          "fn_count": 18,
+          "dirtree": "/codexmate_lib/core/antigravity/enhancements"
+        },
+        {
+          "module": "commands::hotspot",
+          "fn_count": 1,
+          "dirtree": "/codexmate_lib/commands/hotspot"
+        },
+        {
+          "module": "core::antigravity::usage",
+          "fn_count": 33,
+          "dirtree": "/codexmate_lib/core/antigravity/usage"
+        },
+        {
+          "module": "core::antigravity::client",
+          "fn_count": 6,
+          "dirtree": "/codexmate_lib/core/antigravity/client"
+        },
+        {
+          "module": "core::antigravity::refresh",
+          "fn_count": 2,
+          "dirtree": "/codexmate_lib/core/antigravity/refresh"
+        },
+        {
+          "module": "core::oauth_login",
+          "fn_count": 2,
+          "dirtree": "/codexmate_lib/core/oauth_login"
+        },
+        {
+          "module": "core::antigravity::usage::wire",
+          "fn_count": 7,
+          "dirtree": "/codexmate_lib/core/antigravity/usage/wire"
+        },
+        {
+          "module": "platform::antigravity",
+          "fn_count": 26,
+          "dirtree": "/codexmate_lib/platform/antigravity"
+        },
+        {
+          "module": "core::antigravity::storage",
+          "fn_count": 2,
+          "dirtree": "/codexmate_lib/core/antigravity/storage"
+        },
+        {
+          "module": "commands::antigravity",
+          "fn_count": 3,
+          "dirtree": "/codexmate_lib/commands/antigravity"
+        },
+        {
+          "module": "core::antigravity::usage::wal",
+          "fn_count": 3,
+          "dirtree": "/codexmate_lib/core/antigravity/usage/wal"
+        },
+        {
+          "module": "core::antigravity::switch",
+          "fn_count": 6,
+          "dirtree": "/codexmate_lib/core/antigravity/switch"
+        },
+        {
+          "module": "core::antigravity::usage::wal::native",
+          "fn_count": 4,
+          "dirtree": "/codexmate_lib/core/antigravity/usage/wal/native"
+        },
+        {
+          "module": "core::antigravity::enhancements::cdp",
+          "fn_count": 4,
+          "dirtree": "/codexmate_lib/core/antigravity/enhancements/cdp"
+        }
+      ],
+      "commands": {
+        "frontend_observed_antigravity": 6,
+        "fully_covered": 5,
+        "covered_with_wrapper_gap": 1,
+        "list": [
+          {
+            "command": "get_antigravity_applied_enhancements",
+            "dispatcher_kind": "direct_command_fn",
+            "handler_ea": "0x100a1c990",
+            "argKeys": [],
+            "ipc_contracts": true,
+            "status": "covered"
+          },
+          {
+            "command": "load_antigravity_accounts",
+            "dispatcher_kind": "async_runtime_spawn_direct",
+            "async_body": "0x10021ed70",
+            "blocking_body": "0x1009bbf00",
+            "core": "core::antigravity::snapshot@0x10055bb70",
+            "argKeys": [],
+            "ipc_contracts": true,
+            "status": "covered"
+          },
+          {
+            "command": "mutate_antigravity_accounts",
+            "dispatcher_kind": "respond_async_serialized",
+            "async_body": "0x100214b20",
+            "async_body_decompiled": false,
+            "async_body_decompiled_updated": "〔历史记录，已闭合〕false 为 reduce 时点记录，原值保留不改：async 体 0x100214b20 已由 S3 supplementary/antigravity-ui-chain 反编译（569 行伪代码在盘）",
+            "blocking_body": "0x1009b84c0",
+            "core": "core::antigravity::execute@0x100555a50",
+            "argKeys": [
+              "action"
+            ],
+            "ipc_contracts": false,
+            "status": "covered_wrapper_gap",
+            "unknown_ref": "U1"
+          },
+          {
+            "command": "begin_antigravity_oauth_login",
+            "dispatcher_kind": "respond_async_serialized",
+            "async_body": "0x1001aff90",
+            "blocking_body": "0x1009c6eb0",
+            "core": "complete_oauth@0x100546540",
+            "argKeys": [
+              "onEvent"
+            ],
+            "ipc_contracts": false,
+            "status": "covered"
+          },
+          {
+            "command": "cancel_antigravity_oauth_login",
+            "dispatcher_kind": "direct_command_fn",
+            "handler_ea": "0x1007eeb50",
+            "argKeys": [
+              "id"
+            ],
+            "ipc_contracts": false,
+            "ccf_only": true,
+            "status": "covered"
+          },
+          {
+            "command": "get_antigravity_local_usage",
+            "dispatcher_kind": "async_runtime_spawn_direct",
+            "async_body": "0x10019daa0",
+            "blocking_body": "0x1009b9040",
+            "core": "usage::daily::Reports::read_page@0x100646b70",
+            "argKeys": [],
+            "ipc_contracts": false,
+            "status": "covered"
+          }
+        ],
+        "frontend_action_kinds": [
+          "import",
+          "syncCurrent",
+          "refresh",
+          "autoRefresh",
+          "recover",
+          "keepCurrent",
+          "switch",
+          "remove",
+          "alias",
+          "interval",
+          "refreshScope",
+          "enhancements",
+          "setDesktopMode",
+          "resolveDesktopRestart",
+          "oauth",
+          "reload",
+          "open"
+        ],
+        "backend_action_variants": [
+          "Import",
+          "Sync",
+          "Current",
+          "AutoRefresh",
+          "Recover",
+          "KeepCurrent",
+          "Switch"
+        ],
+        "oauth_events": [
+          "OAUTH_BROWSER",
+          "OAUTH_CALLBACK",
+          "OAUTH_CANCELLED",
+          "OAUTH_TIMEOUT",
+          "OAUTH_DENIED"
+        ],
+        "extractor_missed": [
+          "mutate_antigravity_accounts",
+          "begin_antigravity_oauth_login",
+          "cancel_antigravity_oauth_login",
+          "get_antigravity_local_usage"
+        ],
+        "non_command_entries": [
+          "commands::antigravity::acquire_operation@0x100a1c5c0",
+          "commands::antigravity::publish_hotspot_quota@0x100a1c7c0",
+          "commands::hotspot::cached_antigravity_quota@0x10039f7f0",
+          "agy-desktop thread body",
+          "oauth::capture async poll@0x1000ffe30"
+        ]
+      },
+      "unknowns": [
+        {
+          "id": "U1",
+          "class": "blocks_strict_not_start",
+          "item": "mutate_antigravity_accounts async body 0x100214b20 never decompiled (cls=lib tauri wrapper); B3 manifest mis-recorded as 0x10019daa0/0x10021ed70",
+          "item_updated": "〔历史记录，已闭合〕mutate_antigravity_accounts 的 async 体 0x100214b20 已由 S3 supplementary/antigravity-ui-chain 反编译（569 行伪代码在盘；owner 链 handler 0x100214b20 → BlockingTask::poll 0x1009b84c0 → core::antigravity::execute 0x100555a50）；本条为 reduce 时点记录，原值保留不改",
+          "impact": "generic tauri wrapper only; blocking body + core chain fully covered; behavior contract unaffected",
+          "close": "one decompile after IDA restart"
+        },
+        {
+          "id": "U2",
+          "class": "accepted_unknown_candidate",
+          "item": "frontend action.kind -> backend Action branch mapping not verified case-by-case from pseudocode",
+          "impact": "dispatch detail; all behavior functions decompiled with execute as caller",
+          "close": "read execute pseudocode per case"
+        },
+        {
+          "id": "U3",
+          "class": "accepted_unknown_candidate",
+          "item": "EligibilityCode / ComposerPopoverStyle enum variant names not recovered from string pool",
+          "impact": "low",
+          "close": "read Deserialize impl bodies"
+        },
+        {
+          "id": "U4",
+          "class": "accepted_unknown_candidate",
+          "item": "Installation::supported() version allowlist contents not extracted",
+          "impact": "medium for strict parity",
+          "close": "read 0x10076aa50 immediates"
+        },
+        {
+          "id": "U5",
+          "class": "accepted_unknown_candidate",
+          "item": "AiMaMi self-stored credential Keychain service name: com.google.antigravity vs dev.aimami.antigravity.accounts unresolved",
+          "impact": "medium for storage parity",
+          "close": "read put_secret pseudocode args"
+        },
+        {
+          "id": "U6",
+          "class": "pm_decision",
+          "item": "68 out-of-lane BlockingTask<T>::poll .c files remain in ida/pseudocode/",
+          "impact": "none on conclusions",
+          "close": "deletion is PM reserved decision item 3"
+        }
+      ],
+      "cross_lane_notes": [
+        "dispatcher kind/async body EA taken from B4 system-run-platform/ida/dispatcher-table.json (authoritative)",
+        "cached_antigravity_quota canonical owner = B4; platform::antigravity 26 fns canonical owner = B3 (overlap 26 with B4 resolved)",
+        "core::oauth_login::exchange_code_for_tokens canonical owner = B1 (Codex ChatGPT OAuth, not antigravity)"
+      ],
+      "true_gap_registered": {
+        "commands": [
+          "load_custom_instruction_state",
+          "preview_custom_instruction_apply",
+          "apply_custom_instruction",
+          "clear_custom_instruction_block",
+          "rollback_custom_instruction"
+        ],
+        "classification": "true_gap (vendor dead code) -> do_not_implement / product_decision",
+        "evidence": "raw/aimami/1.2.8/macos-arm64/backend/custom-instruction-gap.json"
+      },
+      "excluded_modules": [
+        "voice",
+        "audio",
+        "capture",
+        "runtime-settings",
+        "trigger-listener"
+      ],
+      "excluded_hits_in_lane": 0,
+      "gate_initial_strict": {
+        "consumerStartReady": false,
+        "strictImplementationUse": false,
+        "readyToImplement": false,
+        "implementation_use": false,
+        "gate_accepted": false,
+        "full_leaf_100": false,
+        "dim1": "PASS (scoped: 6 antigravity commands, 4 extractor-missed corrected in logic)",
+        "dim2": "PASS (scoped 216/216)",
+        "dim3": "PASS (scoped)",
+        "dim4": "PASS (scoped: 36 serde impl + error table + 33 destructive)",
+        "dim5": "FAIL (macOS only; Windows zero evidence)",
+        "dim6": "BLANK (PM decision)",
+        "live_reference": "LIVE_REFERENCE_NOT_RUN"
+      },
+      "sources_sha256": {
+        "raw/aimami/1.2.8/macos-arm64/backend/antigravity/evidence.md": {
+          "sha256": "d0e3701365ddfc21f56f512ed594cea05dafd80764bf75fe053b712cd31d46cc",
+          "bytes": 32328
+        },
+        "raw/aimami/1.2.8/macos-arm64/backend/antigravity/manifest.json": {
+          "sha256": "410a6ba0ff76ad6e85422cd856db2328feabd8d91f21c5cedded1ff6b9dd3394",
+          "bytes": 41719
+        },
+        "raw/aimami/1.2.8/macos-arm64/backend/antigravity/interface-report.json": {
+          "sha256": "8421ade29a740448a46bde072c8c38584b09f6f121405b85f9f7ee1d2e06a03f",
+          "bytes": 574682
+        },
+        "raw/aimami/1.2.8/macos-arm64/backend/antigravity/gate-report.json": {
+          "sha256": "12d98bf30e1cdedfadbbace622e762ab026a8470c1070c63effc881b6308f24e",
+          "bytes": 7760
+        },
+        "raw/aimami/1.2.8/macos-arm64/backend/antigravity/validation.json": {
+          "sha256": "e6d2ae82b338ecad3664f1c6c3e05ccdd00cb64b17cfae945f74be4dd65937c9",
+          "bytes": 2417
+        },
+        "raw/aimami/1.2.8/macos-arm64/backend/antigravity/ida/pseudocode-manifest.jsonl": {
+          "sha256": "87240ad16f67b6273c1b13e81951bb8332a72cf31163c0ad383c85a9e3f31b05",
+          "bytes": 684377
+        },
+        "raw/aimami/1.2.8/macos-arm64/backend/antigravity/ida/tools/idb_writeback.py": {
+          "sha256": "43c1be7c078ca178794261551c5641da6cdd4689800a2e53255d82dc24e437f1",
+          "bytes": 5102
+        },
+        "raw/aimami/1.2.8/macos-arm64/backend/antigravity/ida/tools/comments_all.json": {
+          "sha256": "d4a52c583dc1bd0af72d5fe10b9c5e923296fbebdca5a3e9c72effdfd1dbe903",
+          "bytes": 86105
+        },
+        "raw/aimami/1.2.8/macos-arm64/backend/antigravity/ida/tools/dirtree_plan.json": {
+          "sha256": "4e0225b03b688106c5bc20a2a16505621dc8bc6b0299d01296a2f2a9fbe7822d",
+          "bytes": 11113
+        }
+      }
+    },
+    "sessions-analytics-models": {
+      "schema": "OpenAiMami.internal-reverse.lane_summary.v1",
+      "bundle": "macos-1.2.8-baseline",
+      "lane": "sessions-analytics-models",
+      "lane_code": "B5",
+      "product": "aimami",
+      "version": "1.2.8",
+      "platform": "macos-arm64",
+      "source_binary_sha256": "88e6a2ef236f654751bc3379b0784c436e83c5bd9a33ec28d8980995ab5e598f",
+      "source_binary_size": 76645312,
+      "review_state": "PENDING_REVIEW",
+      "review_state_updated": "〔历史记录，已闭合〕本字段为 reduce 时点（2026-12-07）的 lane 摘要状态，原值保留不改；复审已完成：R2 复审确认 overall=approve（2026-12-07T11:39Z，reviews/CLAUDE.md §4 / reviews/AGENT.md §4），bundle 已收口 DONE_STATIC_FULL_BASELINE_MAC（2026-12-07T14:36:10Z）；门控六旗仍全 false",
+      "logic_path": "logic/FULL-CHAIN-1.2.8-sessions-analytics-models.md",
+      "counts": {
+        "leaf_clusters": 20,
+        "dirtree_folders": 20,
+        "functions_in_lane": 390,
+        "functions_sessions": 62,
+        "functions_analytics": 125,
+        "functions_codex_app_server": 35,
+        "functions_models": 168,
+        "pseudocode_files_total": 390,
+        "pseudocode_in_lane": 390,
+        "pseudocode_total_chars": 2784187,
+        "pseudocode_total_bytes_on_disk": 2838588,
+        "pseudocode_max_chars_single_fn": 98063,
+        "truncated": 0,
+        "failed": 0,
+        "accepted_unknown": 0,
+        "genuine_ceiling": 0,
+        "interfaces_recorded": 390,
+        "serde_field_tables": 111,
+        "serde_field_tables_underrecorded": 22,
+        "destructive_side_effects": 13,
+        "spawn_blocking_wrappers_registered": 9,
+        "leaf_cluster_note": "B5 为 20 个 cluster（manifest.cluster）/ 20 个 dirtree 目录；lane 无物理 leaf 子目录",
+        "serde_field_tables_models": 85,
+        "serde_field_tables_analytics": 26
+      },
+      "clusters": [
+        {
+          "module": "core::sessions",
+          "fn_count": 31,
+          "dirtree": "/codexmate_lib/core/sessions"
+        },
+        {
+          "module": "core::sessions::detail",
+          "fn_count": 3,
+          "dirtree": "/codexmate_lib/core/sessions/detail"
+        },
+        {
+          "module": "core::sessions::health",
+          "fn_count": 13,
+          "dirtree": "/codexmate_lib/core/sessions/health"
+        },
+        {
+          "module": "core::sessions::history",
+          "fn_count": 9,
+          "dirtree": "/codexmate_lib/core/sessions/history"
+        },
+        {
+          "module": "core::sessions::worktree",
+          "fn_count": 6,
+          "dirtree": "/codexmate_lib/core/sessions/worktree"
+        },
+        {
+          "module": "core::analytics",
+          "fn_count": 11,
+          "dirtree": "/codexmate_lib/core/analytics"
+        },
+        {
+          "module": "core::analytics::aggregate",
+          "fn_count": 7,
+          "dirtree": "/codexmate_lib/core/analytics/aggregate"
+        },
+        {
+          "module": "core::analytics::index",
+          "fn_count": 18,
+          "dirtree": "/codexmate_lib/core/analytics/index"
+        },
+        {
+          "module": "core::analytics::local_usage",
+          "fn_count": 21,
+          "dirtree": "/codexmate_lib/core/analytics/local_usage"
+        },
+        {
+          "module": "core::analytics::parser",
+          "fn_count": 18,
+          "dirtree": "/codexmate_lib/core/analytics/parser"
+        },
+        {
+          "module": "core::analytics::parser::paths",
+          "fn_count": 3,
+          "dirtree": "/codexmate_lib/core/analytics/parser/paths"
+        },
+        {
+          "module": "core::analytics::parser::tokens",
+          "fn_count": 9,
+          "dirtree": "/codexmate_lib/core/analytics/parser/tokens"
+        },
+        {
+          "module": "core::analytics::parser::tools",
+          "fn_count": 14,
+          "dirtree": "/codexmate_lib/core/analytics/parser/tools"
+        },
+        {
+          "module": "core::analytics::reader",
+          "fn_count": 9,
+          "dirtree": "/codexmate_lib/core/analytics/reader"
+        },
+        {
+          "module": "core::analytics::threads",
+          "fn_count": 15,
+          "dirtree": "/codexmate_lib/core/analytics/threads"
+        },
+        {
+          "module": "core::codex_app_server",
+          "fn_count": 29,
+          "dirtree": "/codexmate_lib/core/codex_app_server"
+        },
+        {
+          "module": "core::codex_app_server::deletion",
+          "fn_count": 2,
+          "dirtree": "/codexmate_lib/core/codex_app_server/deletion"
+        },
+        {
+          "module": "core::codex_app_server::lineage",
+          "fn_count": 1,
+          "dirtree": "/codexmate_lib/core/codex_app_server/lineage"
+        },
+        {
+          "module": "core::codex_app_server::skills",
+          "fn_count": 3,
+          "dirtree": "/codexmate_lib/core/codex_app_server/skills"
+        },
+        {
+          "module": "core::models",
+          "fn_count": 168,
+          "dirtree": "/codexmate_lib/core/models"
+        }
+      ],
+      "commands": {
+        "frontend_real_commands_total": 125,
+        "canonical_in_lane": 20,
+        "sessions": 14,
+        "analytics": 6,
+        "covered_core_chain": 19,
+        "covered_with_uncovered_command_fn": 1,
+        "registered_frontend_wrapper_dead": 1,
+        "ccf_only_not_in_ipc_contracts": [
+          "get_codex_local_usage"
+        ],
+        "extractor_or_ledger_corrections": [
+          "get_codex_local_usage 仅见于 CCF（accounts-workspace L3943 直接 invoke），未入 ipc-contracts",
+          "export_thread_statistics 仅有 wrapper 定义（index L13245），41 个 beautified chunk 内 0 调用点；后端 handler 在册，非 true_gap",
+          "B5 ida/tools/cmd_presence.json 的 in_dispatcher=false 与 cancel_chatgpt_oauth_login/check_update_installability/load_runtime_display_snapshot 0 命中为假阴性，以 B4 dispatcher-table.json 为准"
+        ],
+        "list": [
+          {
+            "command": "load_sessions",
+            "dispatcher_kind": "respond_async_serialized",
+            "call_site": "0x1008c3987",
+            "async_body": "0x1001ce090",
+            "async_body_decompiled": false,
+            "blocking_body": "0x1009c13a0",
+            "core": "core::sessions::load_sessions@0x1007254d0",
+            "argKeys": [],
+            "frontend_trigger": "index L42544 Q8() query ['sessions']",
+            "ipc_contracts": true,
+            "envelope": "ok_with_warnings@0x100bf3520 + ok@0x100bf8070",
+            "evidence_level": "A",
+            "status": "covered_wrapper_gap",
+            "unknown_ref": [
+              "U1"
+            ]
+          },
+          {
+            "command": "search_sessions",
+            "dispatcher_kind": "respond_async_serialized",
+            "call_site": "0x1008c3ea2",
+            "async_body": "0x100189630",
+            "async_body_decompiled": false,
+            "blocking_body": "0x1009b9510",
+            "core": "core::codex_app_server::search_threads@0x1004ac6a0",
+            "argKeys": [
+              "query",
+              "includeArchived"
+            ],
+            "frontend_trigger": "sessions-page L930",
+            "ipc_contracts": true,
+            "envelope": "ok@0x100bf71a0",
+            "evidence_level": "A",
+            "status": "covered_wrapper_gap",
+            "unknown_ref": [
+              "U1"
+            ],
+            "note": "includeArchived 在 core 签名与 thread/search 参数中无对应，消费点未核实"
+          },
+          {
+            "command": "load_session_messages",
+            "dispatcher_kind": "respond_async_serialized",
+            "call_site": "0x1008c3c0d",
+            "async_body": "0x1001aca00",
+            "async_body_decompiled": false,
+            "blocking_body": "0x1009bb8d0",
+            "core": "core::sessions::detail::load_session_messages@0x100736e90",
+            "argKeys": [
+              "sessionId",
+              "cursor"
+            ],
+            "frontend_trigger": "sessions-page L26274 / L26317 (mq dialog)",
+            "ipc_contracts": true,
+            "envelope": "ok@0x100bf6cb0",
+            "evidence_level": "A",
+            "status": "covered_wrapper_gap",
+            "unknown_ref": [
+              "U1",
+              "U5"
+            ]
+          },
+          {
+            "command": "delete_sessions",
+            "dispatcher_kind": "respond_async_serialized",
+            "call_site": "0x1008c3b5c",
+            "async_body": "0x1001ece30",
+            "async_body_decompiled": false,
+            "blocking_body": null,
+            "core": "core::sessions::delete_sessions@0x100726040 -> deletion::delete_threads@0x100bc20e0",
+            "argKeys": [
+              "ids"
+            ],
+            "frontend_trigger": "sessions-page L639 useMutation + dialog gq",
+            "ipc_contracts": true,
+            "envelope": "ok_with_warnings@0x100bf37b0",
+            "evidence_level": "B",
+            "status": "covered_wrapper_gap",
+            "destructive": true,
+            "unknown_ref": [
+              "U1"
+            ]
+          },
+          {
+            "command": "export_session_markdown",
+            "dispatcher_kind": "respond_async_serialized",
+            "call_site": "0x1008c4e37",
+            "async_body": "0x1001b4ad0",
+            "async_body_decompiled": false,
+            "blocking_body": null,
+            "core": "core::sessions::export::export_session_markdown@0x10073bc80",
+            "argKeys": [
+              "sessionId",
+              "targetPath"
+            ],
+            "frontend_trigger": "sessions-page L758 (native save sO)",
+            "ipc_contracts": true,
+            "envelope": "ok@0x100bf5e60",
+            "evidence_level": "B",
+            "status": "covered_wrapper_gap",
+            "destructive": true,
+            "unknown_ref": [
+              "U1"
+            ]
+          },
+          {
+            "command": "export_sessions_batch",
+            "dispatcher_kind": "respond_async_serialized",
+            "call_site": "0x1008c431e",
+            "async_body": "0x1001704e0",
+            "async_body_decompiled": false,
+            "blocking_body": "0x1009c1480",
+            "core": "core::sessions::export::export_sessions_batch@0x100739430",
+            "argKeys": [
+              "ids",
+              "targetDir",
+              "format"
+            ],
+            "frontend_trigger": "sessions-page L784",
+            "ipc_contracts": true,
+            "envelope": "ok@0x100bf6090",
+            "evidence_level": "A",
+            "status": "covered_wrapper_gap",
+            "destructive": true,
+            "unknown_ref": [
+              "U1"
+            ]
+          },
+          {
+            "command": "rename_session",
+            "dispatcher_kind": "respond_async_serialized",
+            "call_site": "0x1008c4ee8",
+            "async_body": "0x1001ab560",
+            "async_body_decompiled": false,
+            "blocking_body": "0x1009bb430",
+            "core": "core::codex_app_server::mutation::rename_thread@0x1007eed60",
+            "argKeys": [
+              "id",
+              "name"
+            ],
+            "frontend_trigger": "sessions-page L863 (dialog pq)",
+            "ipc_contracts": true,
+            "envelope": "ok@0x100bf72d0",
+            "evidence_level": "A",
+            "status": "covered_wrapper_gap",
+            "destructive": true,
+            "unknown_ref": [
+              "U1"
+            ]
+          },
+          {
+            "command": "set_session_archived",
+            "dispatcher_kind": "respond_async_serialized",
+            "call_site": "0x1008c3df1",
+            "async_body": "0x1001c0540",
+            "async_body_decompiled": false,
+            "blocking_body": null,
+            "core": "core::codex_app_server::mutation::set_thread_archived@0x1007ef680",
+            "argKeys": [
+              "id",
+              "archived"
+            ],
+            "frontend_trigger": "sessions-page L893 (confirm pO)",
+            "ipc_contracts": true,
+            "envelope": "ok@0x100bf61c0",
+            "evidence_level": "B",
+            "status": "covered_wrapper_gap",
+            "destructive": true,
+            "unknown_ref": [
+              "U1"
+            ]
+          },
+          {
+            "command": "migrate_session_worktree",
+            "dispatcher_kind": "respond_async_serialized",
+            "call_site": "0x1008c3cf9",
+            "async_body": "0x10020d850",
+            "async_body_decompiled": false,
+            "blocking_body": null,
+            "core": "core::sessions::worktree::create_session_main_repository_copy@0x10044b630 -> fork_thread_to_cwd@0x1004b7f00",
+            "argKeys": [
+              "sessionId"
+            ],
+            "frontend_trigger": "sessions-page L816 (side panel vq)",
+            "ipc_contracts": true,
+            "envelope": "ok@0x100bf4640",
+            "evidence_level": "B",
+            "status": "covered_wrapper_gap",
+            "destructive": true,
+            "unknown_ref": [
+              "U1"
+            ]
+          },
+          {
+            "command": "inspect_session_index_health",
+            "dispatcher_kind": "respond_async_serialized",
+            "call_site": "0x1008c3aab",
+            "async_body": "0x1001c3490",
+            "async_body_decompiled": false,
+            "blocking_body": "0x1009badf0",
+            "core": "core::sessions::health::inspect_session_index_health@0x100b22290",
+            "argKeys": [],
+            "frontend_trigger": "sessions-page L26695 queryFn (dialog bq)",
+            "ipc_contracts": true,
+            "envelope": "ok@0x100bf8aa0",
+            "evidence_level": "A",
+            "status": "covered_wrapper_gap",
+            "unknown_ref": [
+              "U1"
+            ]
+          },
+          {
+            "command": "clean_orphan_rollouts",
+            "dispatcher_kind": "respond_async_serialized",
+            "call_site": "0x1008c4942",
+            "async_body": "0x1001a6270",
+            "async_body_decompiled": false,
+            "blocking_body": null,
+            "core": "core::sessions::health::clean_orphan_rollouts@0x100b1b1b0 -> delete_sessions",
+            "argKeys": [],
+            "frontend_trigger": "sessions-page L26745 useMutation",
+            "ipc_contracts": true,
+            "envelope": "ok@0x100bf4fc0",
+            "evidence_level": "B",
+            "status": "covered_wrapper_gap",
+            "destructive": true,
+            "unknown_ref": [
+              "U1"
+            ],
+            "cross_lane_note": "B4 dispatcher body_callees 记 relay::router_transition::<审计会话>(0x1009e93a7 中段地址)，未采纳"
+          },
+          {
+            "command": "clean_missing_rollout_rows",
+            "dispatcher_kind": "respond_async_serialized",
+            "call_site": "0x1008c4a59",
+            "async_body": "0x10019b820",
+            "async_body_decompiled": false,
+            "blocking_body": null,
+            "core": "core::sessions::health::clean_missing_rollout_rows@0x100b1e4c0 -> delete_sessions",
+            "argKeys": [],
+            "frontend_trigger": "sessions-page L26752 useMutation",
+            "ipc_contracts": true,
+            "envelope": "ok@0x100bf4fc0",
+            "evidence_level": "B",
+            "status": "covered_wrapper_gap",
+            "destructive": true,
+            "unknown_ref": [
+              "U1"
+            ]
+          },
+          {
+            "command": "clean_catalog_ghost_threads",
+            "dispatcher_kind": "respond_async_serialized",
+            "call_site": "0x1008c2d26",
+            "async_body": "0x1001bf300",
+            "async_body_decompiled": false,
+            "blocking_body": null,
+            "core": "core::sessions::health::clean_catalog_ghost_threads@0x100b1fe80 -> apply_catalog_missing_mark@0x100b1dc50",
+            "argKeys": [],
+            "frontend_trigger": "sessions-page L26759 useMutation",
+            "ipc_contracts": true,
+            "envelope": "ok@0x100bf4fc0",
+            "evidence_level": "B",
+            "status": "covered_wrapper_gap",
+            "destructive": true,
+            "unknown_ref": [
+              "U1"
+            ],
+            "cross_lane_note": "B4 dispatcher body_callees 记 RelayManager::fix_diagnostic_issue_audited(0x100a02437 中段地址)，未采纳"
+          },
+          {
+            "command": "clean_global_state_tmp_files",
+            "dispatcher_kind": "respond_async_serialized",
+            "call_site": "0x1008c3825",
+            "async_body": "0x1001d9c70",
+            "async_body_decompiled": false,
+            "blocking_body": "0x1009bf7d0",
+            "core": "core::sessions::health::clean_global_state_tmp_files@0x100b20ab0",
+            "argKeys": [],
+            "frontend_trigger": "sessions-page L26738 useMutation",
+            "ipc_contracts": true,
+            "envelope": "ok@0x100bf4fc0",
+            "evidence_level": "A",
+            "status": "covered_wrapper_gap",
+            "destructive": true,
+            "unknown_ref": [
+              "U1"
+            ],
+            "note": "core 入参为目录 &Path，目录来源在包装层未核实"
+          },
+          {
+            "command": "load_dashboard_analytics",
+            "dispatcher_kind": "respond_async_serialized",
+            "call_site": "0x1008c62bd",
+            "async_body": "0x1001c9fa0",
+            "async_body_decompiled": false,
+            "blocking_body": "0x1009c5030",
+            "core": "core::analytics::load_dashboard@0x1004e3340",
+            "argKeys": [
+              "range",
+              "force"
+            ],
+            "frontend_trigger": "index L37085 (hook C$) + setDashboardAnalyticsActive gate L36995",
+            "ipc_contracts": true,
+            "envelope": "ok@0x100bf7050",
+            "evidence_level": "A",
+            "status": "covered_wrapper_gap",
+            "unknown_ref": [
+              "U1",
+              "U3",
+              "U4"
+            ],
+            "note": "后端 range 仅接受 today/week/month"
+          },
+          {
+            "command": "set_dashboard_analytics_active",
+            "dispatcher_kind": "direct_closure",
+            "call_site": "0x1008c6b92",
+            "handler_closure": "0x1008d6870 (B4 covered)",
+            "handler_fn": "commands::analytics::set_dashboard_analytics_active@0x100d3cf80 (NOT decompiled; bundle uncovered 128)",
+            "core": "core::analytics::index::set_active@0x10074ed00",
+            "argKeys": [
+              "active"
+            ],
+            "frontend_trigger": "index L36995 b$ serializer",
+            "ipc_contracts": true,
+            "envelope": "direct",
+            "evidence_level": "B",
+            "status": "covered_wrapper_gap_uncovered_command_fn",
+            "unknown_ref": [
+              "U2"
+            ]
+          },
+          {
+            "command": "load_thread_analytics",
+            "dispatcher_kind": "respond_async_serialized",
+            "call_site": "0x1008c69ca",
+            "async_body": "0x1001e4450",
+            "async_body_decompiled": false,
+            "blocking_body": null,
+            "core": "core::analytics::threads::load_summaries@0x100760c10",
+            "argKeys": [
+              "force"
+            ],
+            "frontend_trigger": "sessions-page L503",
+            "ipc_contracts": true,
+            "envelope": "ok@0x100bf68e0",
+            "evidence_level": "B",
+            "status": "covered_wrapper_gap",
+            "unknown_ref": [
+              "U1",
+              "U3"
+            ]
+          },
+          {
+            "command": "load_thread_analytics_detail",
+            "dispatcher_kind": "respond_async_serialized",
+            "call_site": "0x1008c6b2c",
+            "async_body": "0x10022bbd0",
+            "async_body_decompiled": false,
+            "blocking_body": null,
+            "core": "core::analytics::threads::load_detail@0x10075f600",
+            "argKeys": [
+              "sessionId",
+              "snapshotId"
+            ],
+            "frontend_trigger": "sessions-page L532",
+            "ipc_contracts": true,
+            "envelope": "ok@0x100bf86a0",
+            "evidence_level": "B",
+            "status": "covered_wrapper_gap",
+            "unknown_ref": [
+              "U1",
+              "U3"
+            ]
+          },
+          {
+            "command": "export_thread_statistics",
+            "dispatcher_kind": "respond_async_serialized",
+            "call_site": "0x1008c6a7b",
+            "async_body": "0x1001f39a0",
+            "async_body_decompiled": false,
+            "blocking_body": null,
+            "core": "core::analytics::threads::write_export@0x1007605c0",
+            "argKeys": [
+              "content",
+              "format"
+            ],
+            "frontend_trigger": "NONE (wrapper definition only, index L13245; 0 call sites in 41 chunks)",
+            "ipc_contracts": true,
+            "envelope": "body_callees empty",
+            "evidence_level": "B",
+            "status": "registered_frontend_wrapper_dead",
+            "destructive": true,
+            "unknown_ref": [
+              "U1",
+              "U7"
+            ]
+          },
+          {
+            "command": "get_codex_local_usage",
+            "dispatcher_kind": "respond_async_serialized",
+            "call_site": "0x1008c6c43",
+            "async_body": "0x1001d5ea0",
+            "async_body_decompiled": false,
+            "blocking_body": "0x1009bce00",
+            "core": "core::analytics::local_usage::load@0x10074b910",
+            "argKeys": [],
+            "frontend_trigger": "accounts-workspace L3943 go() direct invoke",
+            "ipc_contracts": false,
+            "ccf_only": true,
+            "envelope": "body_callees empty",
+            "evidence_level": "A",
+            "status": "covered_wrapper_gap",
+            "destructive": true,
+            "unknown_ref": [
+              "U1",
+              "U3"
+            ]
+          }
+        ],
+        "non_command_entries": [
+          "core::codex_app_server::AppServerClient::{connect@0x1004b0580,send@0x1004b0080,receive_message@0x1004ae4e0,handle_notification@0x1004ae780,request_with_timeout@0x1004af2c0,request_rpc_with_timeout@0x1004af4f0}",
+          "analytics index worker thread: request_scan@0x10074f920 -> worker@0x100753fb0 / Worker::keep_running@0x100752f30 / scan@0x1007517f0 / scan_file@0x1007542e0",
+          "app-server stdout reader thread (spawn_unchecked @0x1003e2b20 inside connect)",
+          "worktree scoped-thread fan-out: detect_worktree_copies@0x10044af80/@0x10044a860 -> detect_worktree_copy@0x1004484f0 (git status subprocess)",
+          "codex_app_server::skills::read_skills@0x1006502d0 / models::read_model_list@0x10064e9e0 (shared official-RPC readers)",
+          "core::models 168 serde/enum/CoreEnvelope constructors"
+        ]
+      },
+      "dto_corrections": {
+        "method": "serialize 调用计数(serialize_entry + SerializeStruct::serialize_field) vs lane dto_fields.json 条数；键名以同函数池内字面量顺序 + 前端 mock/消费面为据",
+        "tables_checked": 111,
+        "underrecorded": 22,
+        "lane_relevant": [
+          {
+            "struct": "DashboardAnalyticsPayload",
+            "ea": "0x1004e4a70",
+            "lane": 4,
+            "actual": 7,
+            "added": [
+              "tools",
+              "changes",
+              "status"
+            ]
+          },
+          {
+            "struct": "CodexSession",
+            "ea": "0x100bf28b0",
+            "lane": 25,
+            "actual": 26,
+            "added": [
+              "worktreeMigration"
+            ]
+          },
+          {
+            "struct": "CodexLocalUsageSnapshot",
+            "ea": "0x1007468b0",
+            "lane": 14,
+            "actual": 17,
+            "added": [
+              "<unresolved x3> (frontend reads .threads/.projects)"
+            ]
+          },
+          {
+            "struct": "CodexUsageBucket",
+            "ea": "0x1007466c0",
+            "lane": 7,
+            "actual": 8,
+            "added": [
+              "cache"
+            ]
+          },
+          {
+            "struct": "ThreadUsage",
+            "ea": "0x1007622f0",
+            "lane": 11,
+            "actual": 13,
+            "added": [
+              "<unresolved x2> (frontend reads .title)"
+            ]
+          },
+          {
+            "struct": "ThreadDetailPayload",
+            "ea": "0x100762910",
+            "lane": 4,
+            "actual": 5,
+            "added": [
+              "<unresolved x1>"
+            ]
+          },
+          {
+            "struct": "ToolUsage",
+            "ea": "0x1007620d0",
+            "lane": 1,
+            "actual": 2,
+            "added": [
+              "name"
+            ]
+          },
+          {
+            "struct": "ToolRankItem",
+            "ea": "0x100bf2de0",
+            "lane": 1,
+            "actual": 2,
+            "added": [
+              "count"
+            ]
+          },
+          {
+            "struct": "SessionDaySeries",
+            "ea": "0x100bec290",
+            "lane": 1,
+            "actual": 2,
+            "added": [
+              "count"
+            ]
+          },
+          {
+            "struct": "SessionAnalyticsPayload",
+            "ea": "0x100bf0200",
+            "lane": 4,
+            "actual": 5,
+            "added": [
+              "series"
+            ]
+          },
+          {
+            "struct": "TokenAnalyticsPayload",
+            "ea": "0x100bef250",
+            "lane": 8,
+            "actual": 9,
+            "added": [
+              "series"
+            ]
+          },
+          {
+            "struct": "ToolAnalyticsPayload",
+            "ea": "0x100bee6c0",
+            "lane": 7,
+            "actual": 8,
+            "added": [
+              "topTools"
+            ]
+          },
+          {
+            "struct": "ChangeAnalyticsPayload",
+            "ea": "0x100bef690",
+            "lane": 4,
+            "actual": 5,
+            "added": [
+              "series"
+            ]
+          },
+          {
+            "struct": "CleanPayload",
+            "ea": "0x100bf2790",
+            "lane": 2,
+            "actual": 3,
+            "added": [
+              "staleEntriesRemoved"
+            ]
+          },
+          {
+            "struct": "PendingCall",
+            "ea": "0x10075e680",
+            "lane": 4,
+            "actual": 7
+          },
+          {
+            "struct": "ParserState",
+            "ea": "0x100bfb6f0",
+            "lane": 13,
+            "actual": 24
+          }
+        ],
+        "other_lane": [
+          {
+            "struct": "AccountSummary x2",
+            "ea": "0x100bea310/0x100bea770",
+            "lane": 17,
+            "actual": 25
+          },
+          {
+            "struct": "AppStatusPayload",
+            "ea": "0x100beba30",
+            "lane": 4,
+            "actual": 10
+          },
+          {
+            "struct": "AccountImportPreviewPayload",
+            "ea": "0x100bf14f0",
+            "lane": 10,
+            "actual": 11
+          },
+          {
+            "struct": "DiagnosePayload",
+            "ea": "0x100beb0e0",
+            "lane": 4,
+            "actual": 6
+          },
+          {
+            "struct": "InstalledSkillSummary",
+            "ea": "0x100beeed0",
+            "lane": 10,
+            "actual": 11
+          }
+        ]
+      },
+      "unknowns": [
+        {
+          "id": "U1",
+          "class": "blocks_strict_not_start",
+          "item": "19 条 respond_async_serialized 命令的 handler 闭包体（tauri::ipc 命名空间，function-universe cls=lib，不在 app 2302 宇宙）与 10 个未登记 BlockingTask::poll 包装未反编译；参数换算（limit 默认、global_state 目录来源、includeArchived 消费点、export_thread_statistics target 构造、信封键序）无伪代码",
+          "item_updated": "〔历史记录，已闭合〕（R2 W2 `supplementary/async-wrappers` 已反编译本 lane 19 条 async 命令的 handler 闭包体——bundle `interface-report.json` 本 lane 19 条 hs=async / st=closed；其中 17 条另有 `BlockingTask::poll` 体在盘，`get_codex_local_usage` / `load_session_messages` 两条 W2 记为 inline async；本条为 reduce 时点记录，原值保留不改）",
+          "impact": "dim4 与 dim3 不到包装层；bundle 未覆盖 128 未含此类（全 app respond_async_serialized 59 条同构）",
+          "close": "IDA 恢复后一条补充 deep lane"
+        },
+        {
+          "id": "U2",
+          "class": "blocks_strict_not_start",
+          "item": "commands::analytics::set_dashboard_analytics_active@0x100d3cf80 未反编译（bundle 未覆盖 128）",
+          "item_updated": "〔历史记录，已闭合〕（已由 S2 `supplementary/analytics` 反编译 `commands::analytics::set_dashboard_analytics_active`@0x100d3cf80，伪代码 3,703 B / 103 行在盘；见 logic 分册 §10.1 U2 行 R2 指针订正；本条为 reduce 时点记录，原值保留不改）",
+          "impact": "set_dashboard_analytics_active 的 dim2/dim3 不闭合；core 叶 set_active 已证",
+          "close": "并入 128 补充 lane"
+        },
+        {
+          "id": "U3",
+          "class": "blocks_strict_not_start",
+          "item": "lane DTO 字段表 22/111 欠记（池切片键 + serialize_field 省略键）；本册按计数+前端消费补记，后端键名多为未解析",
+          "impact": "dim4 scoped 应为 PARTIAL；core::models 影响全 App",
+          "close": "重读 22 个 serialize impl 键参数"
+        },
+        {
+          "id": "U4",
+          "class": "accepted_unknown_candidate",
+          "item": "load_dashboard_analytics.range 后端仅接受 today/week/month；前端面板含 year，是否原样下发未核实",
+          "impact": "若下发则 Err unsupported analytics range",
+          "close": "前端 lane 核实 C$ range 取值"
+        },
+        {
+          "id": "U5",
+          "class": "accepted_unknown_candidate",
+          "item": "越界/迁移错误串（66B @unk_1019B770C、74B @unk_1019B60BB）未解码；页常量 0x10000/0x200000/300 含义按上下文推断",
+          "impact": "错误文案细节",
+          "close": "读常量"
+        },
+        {
+          "id": "U6",
+          "class": "accepted_unknown_candidate",
+          "item": "后端 CoreEnvelope/CoreError 线上键序未在后端定位（universe 无 CoreEnvelope Serialize 符号）",
+          "impact": "以前端 mock/消费为据",
+          "close": "随 U1 关闭"
+        },
+        {
+          "id": "U7",
+          "class": "accepted_unknown_candidate",
+          "item": "export_thread_statistics 前端无页面调用；target 路径构造点未知",
+          "impact": "无 UI 入口，低",
+          "close": "随 U1 关闭"
+        },
+        {
+          "id": "U8",
+          "class": "accepted_unknown_candidate",
+          "item": "request_scan 内恒真的 75s 窗口比较语义未定",
+          "impact": "外显行为无影响（keep_running 75s 已证）",
+          "close": "读伪代码分支"
+        },
+        {
+          "id": "U9",
+          "class": "product_decision",
+          "item": "custom_instructions x5 true_gap（前端 wrapper 死代码 + 后端零注册）",
+          "impact": "禁实现",
+          "close": "PM 裁决"
+        }
+      ],
+      "cross_lane_notes": [
+        "dispatcher kind / call_site / async body EA 取自 B4 system-run-platform/ida/dispatcher-table.json（权威）",
+        "B4 dispatcher 表 clean_orphan_rollouts / clean_catalog_ghost_threads 的 body_callees 指向 relay 函数中段地址（0x1009e93a7 / 0x100a02437），归属可疑未采纳，待 B4 核清",
+        "relay 分册将 clean_catalog_ghost_threads 列入跨界调用链；canonical owner = B5 core::sessions::health",
+        "platform::paths::CodexPaths::catalog_db_path 等跨 lane 被调叶不在 B5 390 内；local_thread_catalog 以读写打开（readonly=0）",
+        "lane 注释 create_session_main_repository_copy(session_id, target_cwd) 与伪代码 (codex_home, session_id) 不符，已按伪代码更正",
+        "lane 注释 open_codex_db 调用均 readonly 与 clean_catalog_ghost_threads/sync_deleted_catalog 的 readonly=0 不符，已更正"
+      ],
+      "true_gap_registered": {
+        "commands": [
+          "load_custom_instruction_state",
+          "preview_custom_instruction_apply",
+          "apply_custom_instruction",
+          "clear_custom_instruction_block",
+          "rollback_custom_instruction"
+        ],
+        "classification": "true_gap (frontend wrapper dead code + backend zero registration) -> do_not_implement / product_decision",
+        "evidence": "raw/aimami/1.2.8/macos-arm64/backend/custom-instruction-gap.json"
+      },
+      "excluded_modules": [
+        "voice",
+        "audio",
+        "capture",
+        "runtime-settings",
+        "trigger-listener"
+      ],
+      "excluded_hits_in_lane": 0,
+      "gate_initial_strict": {
+        "consumerStartReady": false,
+        "strictImplementationUse": false,
+        "readyToImplement": false,
+        "implementation_use": false,
+        "gate_accepted": false,
+        "full_leaf_100": false,
+        "dim1": "PASS (scoped: 20 commands; export_thread_statistics wrapper-only)",
+        "dim2": "PASS (scoped 390/390)",
+        "dim3": "PASS (scoped core->leaves; wrapper layer not reached, U1/U2)",
+        "dim4": "PARTIAL (scoped: DTO undercount corrected with unresolved keys + wrapper-layer params unknown)",
+        "dim5": "FAIL (macOS only; Windows zero evidence)",
+        "dim6": "BLANK (PM decision)",
+        "live_reference": "LIVE_REFERENCE_NOT_RUN"
+      },
+      "sources_sha256": {
+        "raw/aimami/1.2.8/macos-arm64/backend/sessions-analytics-models/evidence.md": {
+          "sha256": "d0074043306b8677e4e763b2d61978d36226afc91822b846cf2fe55bc135c3e8",
+          "bytes": 64980
+        },
+        "raw/aimami/1.2.8/macos-arm64/backend/sessions-analytics-models/manifest.json": {
+          "sha256": "c7780a085216905be649e90acbceacf33aecdd675ba4d8b09e40d864583e8881",
+          "bytes": 14362
+        },
+        "raw/aimami/1.2.8/macos-arm64/backend/sessions-analytics-models/interface-report.json": {
+          "sha256": "76961c84db010e9c5c7a581d48a0024969ec6a7ae297e171011eca5703f98a75",
+          "bytes": 319007
+        },
+        "raw/aimami/1.2.8/macos-arm64/backend/sessions-analytics-models/gate-report.json": {
+          "sha256": "a6c11791908183afec4a246daf8781146988c2ba5ff597dda54e86754cee90e6",
+          "bytes": 3892
+        },
+        "raw/aimami/1.2.8/macos-arm64/backend/sessions-analytics-models/validation.json": {
+          "sha256": "306f69d458fdd3a547e37c345743f6b5045a770e2ed3dc08239cbe58d45f1967",
+          "bytes": 2093
+        },
+        "raw/aimami/1.2.8/macos-arm64/backend/sessions-analytics-models/ida/idb_writeback_stats.json": {
+          "sha256": "4a79d1d2dd58feefe05133609984ffdfc888fe53cadb70e8dd6a1118fa27dc97",
+          "bytes": 199
+        },
+        "raw/aimami/1.2.8/macos-arm64/backend/sessions-analytics-models/ida/idb_writeback.log.jsonl": {
+          "sha256": "90dbd76491b486d7177e20f7ce661c321b1987d8cae38be61177d27a449d69e6",
+          "bytes": 147104
+        },
+        "raw/aimami/1.2.8/macos-arm64/backend/sessions-analytics-models/ida/tools/idb_writeback.py": {
+          "sha256": "23c800868533d12f235af44d3f3a2c57c9f8fcfd57e6fa801c6c674aece683f2",
+          "bytes": 4750
+        },
+        "raw/aimami/1.2.8/macos-arm64/backend/sessions-analytics-models/ida/tools/batch_decompile.py": {
+          "sha256": "9747352670a27ded0289ce6f310b115e886cfbb83db38c12e4dab0269544477f",
+          "bytes": 3718
+        },
+        "raw/aimami/1.2.8/macos-arm64/backend/sessions-analytics-models/ida/tools/comments_all.json": {
+          "sha256": "a3451efb8df6d1b0b248c88324eb027ed623585fde108a339ace896b3fd69251",
+          "bytes": 95317
+        },
+        "raw/aimami/1.2.8/macos-arm64/backend/sessions-analytics-models/ida/tools/dto_fields.json": {
+          "sha256": "785decc0ec7880e189681933e1938fc4815a553c6bfbdd98cbe4bdbee581887e",
+          "bytes": 17373
+        },
+        "raw/aimami/1.2.8/macos-arm64/backend/sessions-analytics-models/ida/tools/pseudocode_features.json": {
+          "sha256": "b6607cc6b9fda205a8ca923862d28967007ad85ce478365a398151cf8d3ed65a",
+          "bytes": 285297
+        },
+        "raw/aimami/1.2.8/macos-arm64/backend/sessions-analytics-models/ida/tools/cmd_presence.json": {
+          "sha256": "f2fbb9240624b7d957ac558fc5ce50e43c5c11a59de69dfc8f2ad78e2818f13e",
+          "bytes": 14566
+        },
+        "raw/aimami/1.2.8/macos-arm64/backend/sessions-analytics-models/ida/pseudocode-manifest-sessions.jsonl": {
+          "sha256": "f55b3db8d21e61244e2db0845d2b11c1b58531fdfc7b716b6023f4fcbda3c3dd",
+          "bytes": 15532
+        },
+        "raw/aimami/1.2.8/macos-arm64/backend/sessions-analytics-models/ida/pseudocode-manifest-analytics.jsonl": {
+          "sha256": "ed4aacfa47caa3b188a22f68f93434d394360d2f67c49667552c0e4b86bde7b3",
+          "bytes": 34789
+        },
+        "raw/aimami/1.2.8/macos-arm64/backend/sessions-analytics-models/ida/pseudocode-manifest-appserver.jsonl": {
+          "sha256": "fc4ed9894dbb9b29bb1fef9ec5eec36993d4927dcad33186d6576545236e0d51",
+          "bytes": 9293
+        },
+        "raw/aimami/1.2.8/macos-arm64/backend/sessions-analytics-models/ida/pseudocode-manifest-models.jsonl": {
+          "sha256": "5f97987b2edaefabbc4b9f263866abf649225be6d5d46beb8bc8bb9010968b72",
+          "bytes": 51724
+        },
+        "raw/aimami/1.2.8/macos-arm64/backend/custom-instruction-gap.json": {
+          "sha256": "1fb881fe80d9b0eebee6d66be378734425421da3459685b58fab8ae10f5dc12d",
+          "bytes": 3594
+        },
+        "raw/aimami/1.2.8/macos-arm64/backend/threadmodel.json": {
+          "sha256": "6f3ec0c58aedf341ba71973e9ce2687973c6e7745e04ac84f3b8316f32ea1736",
+          "bytes": 40329
+        },
+        "raw/aimami/1.2.8/macos-arm64/frontend/ipc-contracts.jsonl": {
+          "sha256": "a3c2c6f5c11e00d1b27efc394cfe4cd6898261167db7d5a0c64892c3e57396eb",
+          "bytes": 78888
+        },
+        "raw/aimami/1.2.8/macos-arm64/frontend/frontend-control-flow.jsonl": {
+          "sha256": "985aecc0bec621e146719a665f08048d8d2441e0b12aa7a20915997d3c61d1f0",
+          "bytes": 196501
+        },
+        "raw/aimami/1.2.8/macos-arm64/frontend/ui-pages.json": {
+          "sha256": "2e380d904e83ef59c56cbf4094d33a9a6839d4a44f18106d2d7a82d44ff05898",
+          "bytes": 55811
+        },
+        "raw/aimami/1.2.8/macos-arm64/frontend/frontend-vs-1.2.7.json": {
+          "sha256": "75dfa604cac8cd8e5de4b609cd6424f6b90fd1a1564cd0021963263e253ec15d",
+          "bytes": 44286
+        },
+        "raw/aimami/1.2.8/macos-arm64/backend/system-run-platform/ida/dispatcher-table.json": {
+          "sha256": "70391d42264c87d4f80451e7de3ec23e37471b5c4a60e1fd67285ebc7e986fc6",
+          "bytes": 136933
+        }
+      }
+    },
+    "system-run-platform": {
+      "schema": "OpenAiMami.reverse.lane_summary.v1",
+      "lane": "B4 system/platform/run",
+      "product": "aimami",
+      "version": "1.2.8",
+      "platform": "macos-arm64",
+      "source_binary_sha256": "88e6a2ef236f654751bc3379b0784c436e83c5bd9a33ec28d8980995ab5e598f",
+      "source_binary_size": 76645312,
+      "ida_input_slice": "Fat Mach-O, X86_64 slice loaded（通用二进制各 slice 证据等价=已决事项 红线36）",
+      "status": "PENDING_REVIEW",
+      "status_updated": "〔历史记录，已闭合〕本字段为 reduce 时点（2026-12-07）的 lane 摘要状态，原值保留不改；复审已完成：R2 复审确认 overall=approve（2026-12-07T11:39Z，reviews/CLAUDE.md §4 / reviews/AGENT.md §4），bundle 已收口 DONE_STATIC_FULL_BASELINE_MAC（2026-12-07T14:36:10Z）；门控六旗仍全 false",
+      "bundle": "internal-reverse/audits/macos-1.2.8-baseline",
+      "logic_path": "logic/FULL-CHAIN-1.2.8-system-run-platform.md",
+      "evidence_root": "<内部存储>/raw/aimami/1.2.8/macos-arm64/backend/system-run-platform/",
+      "excluded_modules": {
+        "names": [
+          "voice",
+          "audio",
+          "capture",
+          "runtime-settings",
+          "trigger-listener"
+        ],
+        "hits_in_lane": 0,
+        "decision": "PM 拍板"
+      },
+      "leaf_count": 1,
+      "leaf_kind": "non_command_backend_cluster_bundle",
+      "cluster_count": 15,
+      "clusters": [
+        {
+          "module": "codexmate_lib",
+          "dirtree": "/codexmate_lib",
+          "fn_count": 4,
+          "decompiled": 4,
+          "role": "crate root(6)：request_user_quit(退出守卫：路由过渡中→emit codex-router-exit-guard 让前端确认)、router_exit_guard_state、macOS shouldTerminate 钩子、<审计会话>(LaunchAgent 分支)、daemon inner 闭包、RouterExitGuardPayload serde"
+        },
+        {
+          "module": "codexmate_lib/commands/hotspot",
+          "dirtree": "/codexmate_lib/commands/hotspot",
+          "fn_count": 17,
+          "decompiled": 17,
+          "role": "刘海/热点窗口层(17)：创建/销毁 hotspot webview 窗口(NSWindow level/transparent/frame)、hotspot_ready、source 设置(settings)、has_notch(mpmc 回传)、系统通知观察者(屏幕参数/唤醒/会话)、延迟重排线程(0/300/1200ms)、主窗口置前/聚焦/reveal、antigravity 配额缓存"
+        },
+        {
+          "module": "codexmate_lib/commands/system",
+          "dirtree": "/codexmate_lib/commands/system",
+          "fn_count": 30,
+          "decompiled": 30,
+          "role": "系统/设置/daemon 命令层(30)：设备id/系统信息(sw_vers)/强杀 Codex/图片兼容(config.toml [features] image_generation)/注册表重建/自动切换 pending load/dismiss/用量刷新 interval+all_accounts+watcher 线程/daemon 单次执行(阻塞池)/mystery grants/remote device secret/open_path(open)/通知客户端状态/Claude web search 兼容/API 代理配置/api request context"
+        },
+        {
+          "module": "codexmate_lib/commands/tray_menu",
+          "dirtree": "/codexmate_lib/commands/tray_menu",
+          "fn_count": 9,
+          "decompiled": 9,
+          "role": "托盘菜单(9)：bootstrap/快照两种菜单构建、Codex 路由段(智能路由 未启用/已启用 · N 个中转模型)、配额文本、菜单事件分发(tray_quit→request_user_quit；tray_open_main 等→激活主窗口；tray_account:<key>→确认对话框 切换并重启 Codex)、刷新 set_menu"
+        },
+        {
+          "module": "codexmate_lib/platform/antigravity",
+          "dirtree": "/codexmate_lib/platform/antigravity",
+          "fn_count": 26,
+          "decompiled": 26,
+          "role": "Antigravity 桌面应用治理(26)：安装发现/版本(app.asar package.json)/打开(open)/关闭(osascript quit,10s)/ owns_service(lsof LISTEN)/以远程调试参数启动(NSWorkspace)/桌面重启 terminate/相关进程枚举(ps)/原生 Keychain(/usr/bin/security find/add/delete-generic-password -s gemini -a antigravity, 50ms 轮询超时 kill)"
+        },
+        {
+          "module": "codexmate_lib/platform/codex_catalog",
+          "dirtree": "/codexmate_lib/platform/codex_catalog",
+          "fn_count": 2,
+          "decompiled": 2,
+          "role": "目录库(2)：codex.db/codex-dev.db 归属解析(多库歧义拒绝) + local_thread_catalog 表结构校验"
+        },
+        {
+          "module": "codexmate_lib/platform/daemon",
+          "dirtree": "/codexmate_lib/platform/daemon",
+          "fn_count": 6,
+          "decompiled": 6,
+          "role": "LaunchAgent daemon(6)：plist 安装(XML 转义,原子私有写 0o600, launchctl load -w)/卸载(unload -w/remove/删 plist)/状态检查(list label)/旧 label dev.aionsale.auto-switch 清理 Once"
+        },
+        {
+          "module": "codexmate_lib/platform/debug_log",
+          "dirtree": "/codexmate_lib/platform/debug_log",
+          "fn_count": 14,
+          "decompiled": 14,
+          "role": "调试日志(14)：init(轮转 log.1~/0o600/全局 logger/panic hook→crash log)、append_line(时间戳+线程名)、脱敏(Bearer/token/路径/ACCOUNT 标签→[REDACTED]/sha256)、前端事件([frontend][level] msg stack)、health/bounded/level 规范化"
+        },
+        {
+          "module": "codexmate_lib/platform/paths",
+          "dirtree": "/codexmate_lib/platform/paths",
+          "fn_count": 16,
+          "decompiled": 16,
+          "role": "路径层(16)：CODEX_HOME/CODEX_SQLITE_HOME/config.toml sqlite_home 解析、CodexPaths 全量路径字段、state db 候选/版本/最高分(SQLite PRAGMA 语义探测)、目录创建、私有权限加固(0o600/0o700)"
+        },
+        {
+          "module": "codexmate_lib/platform/process",
+          "dirtree": "/codexmate_lib/platform/process",
+          "fn_count": 38,
+          "decompiled": 38,
+          "role": "Codex 进程治理(38)：bundle 发现(mdfind/plutil)/主进程 pid(ps)/kill 目标收集/分类(桌面/IDE 扩展/npm CLI/Computer Use)/SIGKILL(force_kill_targets, until_clear 3s)/静默窗口(80ms 轮询)/过渡围栏(OS 线程)/优雅退出(osascript)→强杀→启动(/usr/bin open, 10s)/state db 持有者(lsof)"
+        },
+        {
+          "module": "codexmate_lib/platform/proxy",
+          "dirtree": "/codexmate_lib/platform/proxy",
+          "fn_count": 3,
+          "decompiled": 3,
+          "role": "系统代理探测(3)：env HTTP(S)_PROXY/ALL_PROXY + `scutil --proxy` 字段解析 + reqwest::blocking 逐个探测可达 + 去重"
+        },
+        {
+          "module": "codexmate_lib/platform/screen",
+          "dirtree": "/codexmate_lib/platform/screen",
+          "fn_count": 2,
+          "decompiled": 2,
+          "role": "屏幕(2)：刘海检测(NSScreen auxiliary 区域 vs frame)、hotspot frame 计算"
+        },
+        {
+          "module": "codexmate_lib/platform/single_instance",
+          "dirtree": "/codexmate_lib/platform/single_instance",
+          "fn_count": 6,
+          "decompiled": 6,
+          "role": "单实例(6)：flock 锁文件(0o600,pid)、第二实例激活请求(原子 rename JSON {token,url})、激活 watcher 线程(120ms 轮询→deeplink-activate)"
+        },
+        {
+          "module": "codexmate_lib/platform/update",
+          "dirtree": "/codexmate_lib/platform/update",
+          "fn_count": 3,
+          "decompiled": 3,
+          "role": "更新(3)：update-relaunch-reveal.json 读写(15 分钟新鲜窗口 + --hidden 参数→隐藏启动)、安装可行性(AppTranslocation/只读卷/xattr quarantine)"
+        },
+        {
+          "module": "codexmate_lib/run",
+          "dirtree": "/codexmate_lib/run",
+          "fn_count": 60,
+          "decompiled": 60,
+          "role": "Tauri 引导与 IPC 路由(58)：run() 主流程(单实例 flock/激活请求/插件注册/Context 8MiB 线程/退出守卫 CFRunLoopSource/EventLoop)、generate_context! Context+ACL 构建(316KB, 16 manifest/364 permission/108 resolved command)、generate_handler! dispatcher(139 调用点/127 命令)、53 个同步命令闭包、RunEvent 处理器(ExitRequested 守卫/Exit 停代理/Reopen reveal)"
+        }
+      ],
+      "functions": {
+        "total": 236,
+        "by_module": {
+          "commands::hotspot": 17,
+          "commands::system": 30,
+          "commands::tray_menu": 9,
+          "crate_root": 6,
+          "platform::antigravity": 26,
+          "platform::codex_catalog": 2,
+          "platform::daemon": 6,
+          "platform::debug_log": 14,
+          "platform::paths": 16,
+          "platform::process": 38,
+          "platform::proxy": 3,
+          "platform::screen": 2,
+          "platform::single_instance": 6,
+          "platform::update": 3,
+          "run": 58
+        },
+        "decompiled_direct": 235,
+        "decompiled_blockwise": 1,
+        "blockwise_fn": "0x1003433c0 run::inner::{{closure}} (316832 B / 6226 blocks; HexRays None → blocks.jsonl + disasm 32 批)",
+        "truncation_markers": 0,
+        "accepted_unknown": 0,
+        "genuine_ceiling": 0,
+        "pseudocode_files": 235,
+        "pseudocode_bytes": 1757976,
+        "pseudocode_concat_sha256": "99424c27035915f14e6bcf7c51b0a79c89b91e1350395883ba787d5f77260820",
+        "thread_body_files": 21,
+        "thread_body_app_eas": [
+          "0x1003bd440",
+          "0x1003bc9a0",
+          "0x1003bf9b0",
+          "0x1003bef90",
+          "0x1003c1240",
+          "0x1003c09b0",
+          "0x1003bc560",
+          "0x1003c0a20"
+        ],
+        "thread_body_inline": [
+          "0x1004a2e70 FilterMap::next (kill pid,9)"
+        ],
+        "destructive_side_effect_functions": 52
+      },
+      "commands": {
+        "dispatcher_distinct": 127,
+        "dispatcher_call_sites": 139,
+        "dispatcher_kinds": {
+          "direct_command_fn": 4,
+          "async_runtime_spawn_direct": 11,
+          "direct_closure": 53,
+          "respond_async_serialized": 59,
+          "respond_direct": 12
+        },
+        "frontend_ipc_contracts": 111,
+        "frontend_real_commands_bundle": 125,
+        "owner_in_lane_count": 33,
+        "owner_in_lane": [
+          {
+            "command": "get_device_id",
+            "dispatcher_kinds": [
+              "direct_closure"
+            ],
+            "handler_ea": "0x1004e7400"
+          },
+          {
+            "command": "get_system_info",
+            "dispatcher_kinds": [
+              "direct_closure"
+            ],
+            "handler_ea": "0x1004e7780"
+          },
+          {
+            "command": "get_image_compat",
+            "dispatcher_kinds": [
+              "direct_closure"
+            ],
+            "handler_ea": "0x1004e8120"
+          },
+          {
+            "command": "set_image_compat",
+            "dispatcher_kinds": [
+              "direct_closure"
+            ],
+            "handler_ea": "0x1004e8530"
+          },
+          {
+            "command": "force_kill_codex",
+            "dispatcher_kinds": [
+              "direct_closure"
+            ],
+            "handler_ea": "0x1004e7d90"
+          },
+          {
+            "command": "rebuild_registry",
+            "dispatcher_kinds": [
+              "direct_closure",
+              "respond_direct"
+            ],
+            "handler_ea": "0x1004e81b0"
+          },
+          {
+            "command": "clean",
+            "dispatcher_kinds": [
+              "direct_closure"
+            ],
+            "handler_ea": "0x1004ee3a0"
+          },
+          {
+            "command": "load_bootstrap_state",
+            "dispatcher_kinds": [
+              "direct_closure"
+            ],
+            "handler_ea": "0x1004e8940"
+          },
+          {
+            "command": "load_pending_auto_switch",
+            "dispatcher_kinds": [
+              "direct_closure"
+            ],
+            "handler_ea": "0x1004e8fa0"
+          },
+          {
+            "command": "dismiss_pending_auto_switch",
+            "dispatcher_kinds": [
+              "direct_closure"
+            ],
+            "handler_ea": "0x1004ebca0"
+          },
+          {
+            "command": "get_mystery_unlock_grants",
+            "dispatcher_kinds": [
+              "direct_closure"
+            ],
+            "handler_ea": "0x1004eaf60"
+          },
+          {
+            "command": "merge_mystery_unlock_grants",
+            "dispatcher_kinds": [
+              "direct_closure"
+            ],
+            "handler_ea": "0x1004ec000"
+          },
+          {
+            "command": "get_notification_client_state",
+            "dispatcher_kinds": [
+              "direct_closure"
+            ],
+            "handler_ea": "0x1004eca90"
+          },
+          {
+            "command": "get_or_create_remote_device_secret",
+            "dispatcher_kinds": [
+              "direct_closure"
+            ],
+            "handler_ea": "0x1004ed720"
+          },
+          {
+            "command": "import_remote_device_secret_if_empty",
+            "dispatcher_kinds": [
+              "direct_closure"
+            ],
+            "handler_ea": "0x1004ee010"
+          },
+          {
+            "command": "get_claude_web_search_compat",
+            "dispatcher_kinds": [
+              "direct_closure",
+              "respond_direct"
+            ],
+            "handler_ea": "0x1004ec890"
+          },
+          {
+            "command": "set_api_proxy_config",
+            "dispatcher_kinds": [
+              "direct_closure"
+            ],
+            "handler_ea": "0x1004e8ba0"
+          },
+          {
+            "command": "get_usage_refresh_interval",
+            "dispatcher_kinds": [
+              "direct_closure"
+            ],
+            "handler_ea": "0x1004eb2e0"
+          },
+          {
+            "command": "set_usage_refresh_interval",
+            "dispatcher_kinds": [
+              "direct_closure"
+            ],
+            "handler_ea": "0x1004eb500"
+          },
+          {
+            "command": "get_usage_refresh_all_accounts",
+            "dispatcher_kinds": [
+              "direct_closure"
+            ],
+            "handler_ea": "0x1004ecf80"
+          },
+          {
+            "command": "set_usage_refresh_all_accounts",
+            "dispatcher_kinds": [
+              "direct_closure"
+            ],
+            "handler_ea": "0x1004ed270"
+          },
+          {
+            "command": "open_path",
+            "dispatcher_kinds": [
+              "direct_closure"
+            ],
+            "handler_ea": "0x1004ee710"
+          },
+          {
+            "command": "has_notch",
+            "dispatcher_kinds": [
+              "direct_closure"
+            ],
+            "handler_ea": "0x1003a1120"
+          },
+          {
+            "command": "get_hotspot_source",
+            "dispatcher_kinds": [
+              "direct_closure"
+            ],
+            "handler_ea": "0x10039e700"
+          },
+          {
+            "command": "focus_main_window",
+            "dispatcher_kinds": [
+              "direct_closure"
+            ],
+            "handler_ea": "0x10039e580"
+          },
+          {
+            "command": "hotspot_ready",
+            "dispatcher_kinds": [
+              "direct_closure"
+            ],
+            "handler_ea": "0x10039e310"
+          },
+          {
+            "command": "set_update_relaunch_reveal",
+            "dispatcher_kinds": [
+              "direct_closure"
+            ],
+            "handler_ea": "0x100b2ba50"
+          },
+          {
+            "command": "check_update_installability",
+            "dispatcher_kinds": [
+              "direct_closure"
+            ],
+            "handler_ea": "0x100b2c9b0"
+          },
+          {
+            "command": "graceful_restart_for_update",
+            "dispatcher_kinds": [
+              "direct_closure"
+            ],
+            "handler_ea": "0x1008d62c0 (dispatcher closure inline)"
+          },
+          {
+            "command": "set_hotspot_source",
+            "dispatcher_kinds": [
+              "respond_async_serialized"
+            ],
+            "handler_ea": "0x100a1f630 (blocking body)"
+          },
+          {
+            "command": "<审计会话>",
+            "dispatcher_kinds": [
+              "respond_async_serialized"
+            ],
+            "handler_ea": "0x1004e91d0 (blocking body)"
+          },
+          {
+            "command": "confirm_pending_auto_switch",
+            "dispatcher_kinds": [
+              "respond_async_serialized"
+            ],
+            "handler_ea": "0x10011bff0 (async state machine)"
+          },
+          {
+            "command": "confirm_pending_auto_switch_and_restart_codex",
+            "dispatcher_kinds": [
+              "respond_async_serialized"
+            ],
+            "handler_ea": "0x10011bff0 (async state machine)"
+          }
+        ],
+        "routed_by_lane_closure_to_other_lane": [
+          {
+            "command": "get_relay_proxy_status",
+            "closure_ea": "0x1008c7c20",
+            "owner": "core::relay::manager::RelayManager::compose_proxy_status",
+            "owner_lane": "B2"
+          },
+          {
+            "command": "get_relay_active",
+            "closure_ea": "0x1008c8fa0",
+            "owner": "core::relay::manager::RelayManager::get_active",
+            "owner_lane": "B2"
+          },
+          {
+            "command": "load_relay_state",
+            "closure_ea": "0x1008c8010",
+            "owner": "commands::relay::load_relay_state",
+            "owner_lane": "NONE (commands::relay uncovered)"
+          },
+          {
+            "command": "cancel_chatgpt_oauth_login",
+            "closure_ea": "0x1008c8b90",
+            "owner": "commands::account_oauth::cancel_chatgpt_oauth_login",
+            "owner_lane": "B1"
+          },
+          {
+            "command": "load_runtime_display_snapshot",
+            "closure_ea": "0x1008c8df0",
+            "owner": "commands::accounts::get_cached_display_snapshot",
+            "owner_lane": "NONE (uncovered)"
+          }
+        ],
+        "registered_not_observed_count": 6,
+        "registered_not_observed": [
+          "get_claude_web_search_compat",
+          "set_claude_web_search_compat",
+          "get_relay_active",
+          "get_relay_proxy_status",
+          "diagnose_codex_router",
+          "get_official_account_usage"
+        ],
+        "true_gap_custom_instructions": [
+          "apply_custom_instruction",
+          "clear_custom_instruction_block",
+          "load_custom_instruction_state",
+          "preview_custom_instruction_apply",
+          "rollback_custom_instruction"
+        ],
+        "unresolved_async_body": [
+          {
+            "command": "get_hotspot_display",
+            "tauri_closure_ea": "0x1002132c0",
+            "frontend_wrapper": "index L13270 getDisplay"
+          },
+          {
+            "command": "restart_codex",
+            "tauri_closure_ea": "0x1001d8610",
+            "frontend_trigger": "maintenance-page L27 mutationFn"
+          },
+          {
+            "command": "test_api_proxy_config",
+            "tauri_closure_ea": "0x10018ad30",
+            "frontend_trigger": "index L230 mutationFn",
+            "downstream": "core::api_client::test_api_connectivity @0x100d26d70 (B1)"
+          }
+        ],
+        "partial_async_wrapper": [
+          {
+            "command": "detect_api_proxy_config",
+            "tauri_closure_ea": "0x1002260a0",
+            "downstream": "core::api_client::detect_api_proxy_config @0x100d27550 (B1) → platform::proxy::detect_system_proxy_candidates @0x100775830 (B4)"
+          },
+          {
+            "command": "diagnose",
+            "tauri_closure_ea": "0x1001e7250",
+            "downstream": "core::repository::Repository::diagnose @0x1002ac020 (B1)"
+          },
+          {
+            "command": "set_auto_switch",
+            "tauri_closure_ea": "0x1001928f0",
+            "downstream": "commands::accounts::refresh_committed_account_mutation_async closure @0x10011c700 (B1)"
+          },
+          {
+            "command": "configure_auto_switch",
+            "tauri_closure_ea": "0x100210630",
+            "downstream": "commands::accounts::refresh_committed_account_mutation_async closure @0x10011c700 (B1)"
+          }
+        ],
+        "all_dispatcher_commands": [
+          "activate_relay_provider",
+          "begin_antigravity_oauth_login",
+          "begin_chatgpt_oauth_login",
+          "cancel_antigravity_oauth_login",
+          "cancel_chatgpt_oauth_login",
+          "check_update_installability",
+          "clean",
+          "clean_catalog_ghost_threads",
+          "clean_global_state_tmp_files",
+          "clean_missing_rollout_rows",
+          "clean_orphan_rollouts",
+          "configure_auto_switch",
+          "confirm_pending_auto_switch",
+          "confirm_pending_auto_switch_and_restart_codex",
+          "deactivate_relay_provider",
+          "default_debug_bundle_file_name",
+          "delete_relay_provider",
+          "delete_sessions",
+          "delete_skill_backup",
+          "detect_api_proxy_config",
+          "diagnose",
+          "diagnose_codex_router",
+          "dismiss_pending_auto_switch",
+          "export_accounts_to_file",
+          "export_debug_bundle",
+          "export_relay_config",
+          "export_session_markdown",
+          "export_sessions_batch",
+          "export_thread_statistics",
+          "fetch_relay_models_draft",
+          "fix_codex_router_issue",
+          "focus_main_window",
+          "force_kill_codex",
+          "get_account_reset_credit_history",
+          "get_account_reset_credits",
+          "get_antigravity_applied_enhancements",
+          "get_antigravity_local_usage",
+          "get_autostart_state",
+          "get_claude_web_search_compat",
+          "get_codex_local_usage",
+          "get_device_id",
+          "get_hotspot_display",
+          "get_hotspot_source",
+          "get_image_compat",
+          "get_mystery_unlock_grants",
+          "get_notification_client_state",
+          "get_official_account_usage",
+          "get_or_create_remote_device_secret",
+          "get_relay_active",
+          "get_relay_provider_quota",
+          "get_relay_proxy_status",
+          "get_system_info",
+          "get_usage_refresh_all_accounts",
+          "get_usage_refresh_interval",
+          "graceful_restart_for_update",
+          "has_notch",
+          "hotspot_ready",
+          "import_account_token",
+          "import_accounts_from_file",
+          "import_relay_config",
+          "import_remote_device_secret_if_empty",
+          "import_skill",
+          "inspect_session_index_health",
+          "load_antigravity_accounts",
+          "load_bootstrap_state",
+          "load_dashboard_analytics",
+          "load_installed_skills",
+          "load_mcp_servers",
+          "load_pending_auto_switch",
+          "load_quota_history",
+          "load_relay_state",
+          "load_runtime_display_snapshot",
+          "load_session_messages",
+          "load_sessions",
+          "load_skill_backups",
+          "load_snapshot",
+          "load_thread_analytics",
+          "load_thread_analytics_detail",
+          "logout",
+          "merge_mystery_unlock_grants",
+          "migrate_session_worktree",
+          "mutate_antigravity_accounts",
+          "open_path",
+          "parse_aimami_deeplink",
+          "preview_account_import",
+          "preview_account_token_import",
+          "quit_after_closing_router",
+          "quit_keeping_router",
+          "rebuild_registry",
+          "refresh_single_account_usage",
+          "refresh_usage_snapshot",
+          "remove_accounts",
+          "remove_mcp_server",
+          "remove_skill",
+          "rename_session",
+          "reorder_relay_providers",
+          "restart_codex",
+          "restore_skill_backup",
+          "reveal_relay_api_key",
+          "<审计会话>",
+          "<审计会话>",
+          "search_sessions",
+          "set_account_alias",
+          "set_api_proxy_config",
+          "set_auto_switch",
+          "set_autostart_enabled",
+          "set_claude_web_search_compat",
+          "set_codex_router_enabled",
+          "set_codex_router_no_account_mode",
+          "set_dashboard_analytics_active",
+          "set_hotspot_source",
+          "set_image_compat",
+          "set_mcp_server_enabled",
+          "set_relay_provider_network",
+          "set_session_archived",
+          "set_update_relaunch_reveal",
+          "set_usage_refresh_all_accounts",
+          "set_usage_refresh_interval",
+          "switch_account",
+          "switch_account_and_restart_codex",
+          "test_api_proxy_config",
+          "test_relay_draft_stream",
+          "test_relay_provider_stream",
+          "upload_debug_report",
+          "upsert_mcp_server",
+          "upsert_relay_provider",
+          "write_client_debug_log"
+        ]
+      },
+      "interfaces": {
+        "dispatcher_commands": 127,
+        "owner_in_lane": 33,
+        "routed_only": 5,
+        "native_entry_points": {
+          "tray_menu_ids": [
+            "tray_quit",
+            "tray_open_main",
+            "tray_active_title",
+            "tray_active_subtitle",
+            "tray_bootstrap_title",
+            "tray_bootstrap_subtitle",
+            "tray_codex_router_header",
+            "tray_codex_router_status",
+            "tray_account:<key>"
+          ],
+          "<审计会话>": [
+            "ExitRequested",
+            "Exit",
+            "Reopen"
+          ],
+          "app_delegate": [
+            "applicationShouldTerminate:"
+          ],
+          "system_notifications": [
+            "NSApplicationDidChangeScreenParameters",
+            "NSWorkspaceDidWake",
+            "NSWorkspaceScreensDidWake",
+            "NSWorkspaceSessionDidBecomeActive",
+            "NSWorkspaceActiveSpaceDidChange"
+          ],
+          "plugin_registrations": [
+            "updater(pubkey)",
+            "autostart(--hidden)",
+            "deep-link(new-url)",
+            "dialog",
+            "process",
+            "shell(open 注入)"
+          ],
+          "cli_entry": "<审计会话>"
+        },
+        "events_emitted": [
+          "runtime-notify",
+          "auto-switch-pending",
+          "deeplink-activate",
+          "hotspot-display-changed",
+          "codex-router-exit-guard",
+          "deep-link://new-url"
+        ],
+        "dto_in_lane": [
+          "SystemInfo{os,hostname,osVersion}",
+          "RouterExitGuardPayload{transitionInProgress}",
+          "ActivationRecord{token,url} (file JSON; emit payload = url string|null)",
+          "update-relaunch-reveal.json{createdAtEpochSecs}",
+          "UpdateInstallability{status,bundle_path,exe_path,translocated,quarantined}",
+          "CodexMateSettings fields touched: hotspot_source/usage_refresh_interval/usage_refresh_all_accounts/api_proxy/remote device secret"
+        ],
+        "arg_keys_in_lane": {
+          "grants": "merge_mystery_unlock_grants",
+          "enabled": "set_image_compat/set_usage_refresh_all_accounts/set_hotspot_source",
+          "mode+url": "set_api_proxy_config/test_api_proxy_config",
+          "interval": "set_usage_refresh_interval",
+          "secret": "import_remote_device_secret_if_empty",
+          "path": "open_path",
+          "source+enabled": "set_hotspot_source",
+          "pending(后端形参 reveal)": "set_update_relaunch_reveal"
+        }
+      },
+      "unknowns_count": 16,
+      "unknowns": [
+        {
+          "id": "U01",
+          "class": "product_decision",
+          "item": "custom_instructions ×5 true gap",
+          "detail": "前端仅 index L47 wrapper 定义、无页面调用、customInstructions i18n 无代码引用；后端符号/字符串池/dispatcher 0 命中（backend/custom-instruction-gap.json 带正反控制探针；本 lane dispatcher 127 表独立确认）。厂商死代码。",
+          "unblock": "无（禁实现；不得杜撰 owner）"
+        },
+        {
+          "id": "U02",
+          "class": "blocks_start",
+          "item": "get_hotspot_display owner 行为",
+          "detail": "异步体在 Tauri 库闭包 @0x1002132c0，app 符号面无对应函数，五 lane 均未反编译。",
+          "detail_updated": "〔历史记录，已闭合〕（R2 W2 `supplementary/async-wrappers` 已反编译 wrapper 体 0x1002132c0 + `BlockingTask::poll` 0x1009bafe0，owner 链闭合：`commands::hotspot::get_hotspot_source` →（source==Antigravity）`cached_antigravity_quota`，只读；见 `gate-report.json#command_ledger.blocks_start_resolved_r2`；本条为 reduce 时点记录，原值保留不改）",
+          "unblock": "IDA 恢复后补 decompile 该闭包"
+        },
+        {
+          "id": "U03",
+          "class": "blocks_start",
+          "item": "restart_codex owner 行为",
+          "detail": "异步体 @0x1001d8610，无 app 符号；按命名推测走 CodexProcessLifecycle，未证实。",
+          "detail_updated": "〔历史记录，已闭合〕（R2 W2 `supplementary/async-wrappers` 已反编译 wrapper 体 0x1001d8610 + `BlockingTask::poll` 0x1009c7d00：`StateManager::try_get` → `CodexMutationGate::lock` → `platform::process::CodexProcessLifecycle::prepare_transition(5)` → `launch(5)`，原「按命名推测走 CodexProcessLifecycle」已被伪代码证实；⚠⚠ 杀掉并重启 ChatGPT 桌面 App；见 `gate-report.json#command_ledger.blocks_start_resolved_r2`；本条为 reduce 时点记录，原值保留不改）",
+          "unblock": "同上"
+        },
+        {
+          "id": "U04",
+          "class": "blocks_start",
+          "item": "test_api_proxy_config 包装层",
+          "detail": "异步体 @0x10018ad30 未反编译；core::api_client::test_api_connectivity 在 B1。",
+          "detail_updated": "〔历史记录，已闭合〕（R2 W2 `supplementary/async-wrappers` 已反编译 wrapper 体 0x10018ad30 + `BlockingTask::poll` 0x1009c1690：`commands::system::load_api_request_context_from_repo` → `core::api_client::test_api_connectivity`，⚠ 向配置的代理 URL 发出站 HTTP 探测；见 `gate-report.json#command_ledger.blocks_start_resolved_r2`；本条为 reduce 时点记录，原值保留不改）",
+          "unblock": "补 decompile 该闭包"
+        },
+        {
+          "id": "U05",
+          "class": "blocks_start",
+          "item": "detect_api_proxy_config / diagnose / set_auto_switch / configure_auto_switch 包装层",
+          "detail": "四条 async 包装体未反编译；下游分别在 B1（core::api_client / Repository::diagnose / refresh_committed_account_mutation_async）。",
+          "detail_updated": "〔历史记录，已闭合〕（R2 W2 `supplementary/async-wrappers` 已反编译 `detect_api_proxy_config` 闭包体 0x1002260a0〔+ `BlockingTask::poll` 0x1009c6c40〕、`diagnose` 闭包体 0x1001e7250〔+ `BlockingTask::poll` 0x1009c61a0〕、`set_auto_switch` 闭包体 0x1001928f0、`configure_auto_switch` 闭包体 0x100210630，均 Hex-Rays OK；本条为 reduce 时点记录，原值保留不改）",
+          "unblock": "补 decompile 或由 B1 分册从下游侧闭合"
+        },
+        {
+          "id": "U06",
+          "class": "blocks_start",
+          "item": "128 未覆盖函数中经本 lane dispatcher 路由的命令 + 本 lane 两个未覆盖直接被调方",
+          "detail": "commands::relay 17 / commands::mcp 4 / commands::autostart 5 / commands::deeplink 5 / commands::analytics::set_dashboard_analytics_active 1 / commands::debug_bundle / commands::debug_report；本 lane 只提供路由事实。另：set_image_compat 写盘叶 core::codex_config::update_text @0x1006486a0 与 core::debug_bundle::default_bundle_file_name @0x100bb7ad0 未覆盖。本 lane 其余跨 lane 被调方（Repository::* / core::auth / core::api_client / RelayManager / core::antigravity / image_compat / atomic_write）均在 B1/B2/B3 已覆盖面。",
+          "detail_updated": "〔历史记录，已闭合〕上列 128 未覆盖函数（commands::relay 17 / mcp 4 / autostart 5 / deeplink 5 / analytics 1 / debug_*）已由 supplementary-deep S1/S2/S3 闭环（13 leaf / 128 函数；根 INDEX 行 2200–2212），`update_text`@0x1006486a0 与 `default_bundle_file_name`@0x100bb7ad0 亦已覆盖；见 `logic/FULL-CHAIN-1.2.8-supplementary.md` 与 B4 分册 §21 第 5 条 R2 指针订正；本条为 reduce 时点记录，原值保留不改",
+          "unblock": "IDA 恢复后补一条补充 deep lane"
+        },
+        {
+          "id": "U07",
+          "class": "blocks_start",
+          "item": "load_runtime_display_snapshot handler",
+          "detail": "闭包 @0x1008c8df0 路由到 commands::accounts::get_cached_display_snapshot @0x10069d3ae21c6f3d498，不在任何 lane。",
+          "unblock": "补 decompile"
+        },
+        {
+          "id": "U08",
+          "class": "blocks_start",
+          "item": "daemon plist 文件名",
+          "detail": "dev.aionsale.auto-switch.plist 与 dev.aimami.auto-switch.plist 两串均在池中；install_daemon 路径由调用方传入；本 lane 只证 label dev.aimami.auto-switch 与 launchctl 命令序列。",
+          "unblock": "B1 调用方（Repository::load_local_state_synced / restore_auto_switch_service）核对"
+        },
+        {
+          "id": "U09",
+          "class": "blocks_start",
+          "item": "ACL 细节",
+          "detail": "364 条 Permission 标识符未逐条枚举（127 个前缀片段）；manifest 自报 16 与证据中 21 个名字不一致。",
+          "unblock": "精修节点读 generate_context 闭包 __cstring 池"
+        },
+        {
+          "id": "U10",
+          "class": "blocks_start",
+          "item": "IDB 写回（红线24/39）",
+          "detail": "0/236；IDA(mac:13337) 主线程自 02:31Z 阻塞；脚本已就绪。",
+          "detail_updated": "〔历史记录，已闭合〕B4 236/236 已写回：注释 tag 236/236、归树 236/236、at_root 0（6 批 40×5+36，写回窗 2026-12-07T04:48:09Z–04:49:00Z；回执 intermediate/aimami/1.2.8/macos-arm64/idb-writeback-completion.json）；bundle 级注释欠账已清偿（exact 2594 + norm_exact 8 / 截断 0 / stranded 0 / vibe 0；回执 intermediate/aimami/1.2.8/macos-arm64/idb-writeback-debt/idb-debt-writeback-completion.json）；本条为 reduce 时点记录，原值保留不改",
+          "unblock": "IDA 恢复后精修节点执行 idb_writeback_b4.py ×6 + grounded 复验"
+        },
+        {
+          "id": "U11",
+          "class": "blocks_start",
+          "item": "Windows-x64",
+          "detail": "零证据；platform::* 全为 macOS 原生实现。",
+          "unblock": "Windows 平台独立逆向（红线8/28）"
+        },
+        {
+          "id": "U12",
+          "class": "accepted_unknown",
+          "item": "dim6 留白 + LIVE_REFERENCE_NOT_RUN",
+          "detail": "PM 拍板；未做验收映射、未启动真实 App 对照。",
+          "unblock": "OpenAiMami 实现侧 dim6 + 真机对照"
+        },
+        {
+          "id": "U13",
+          "class": "accepted_unknown",
+          "item": "AppHandle::request_restart 内部",
+          "detail": "Tauri 库，本 lane 未展开；1.2.7 合同描述不自动迁移。",
+          "unblock": "需要时补 Tauri 库 decompile"
+        },
+        {
+          "id": "U14",
+          "class": "accepted_unknown",
+          "item": "mode 枚举字面量 / hotspot source 枚举名",
+          "detail": "mode 归 core::repository::usage_refresh_interval_seconds（B1），本 lane 只证 mode==1 走定时；hotspot source 只证数值 0/1/2 与 2=禁用。",
+          "unblock": "B1 分册 / 前端分册核对"
+        },
+        {
+          "id": "U15",
+          "class": "accepted_unknown",
+          "item": "仅 wrapper 定义、无页面调用行的命令",
+          "detail": "rebuild_registry / clean / <审计会话> / diagnose / has_notch / get_hotspot_source / get_hotspot_display：后端合同已给，UI 触发点未知。",
+          "unblock": "前端分册或真机对照"
+        },
+        {
+          "id": "U16",
+          "class": "informational",
+          "item": "口径核清（已解决，无阻塞）",
+          "detail": "manifest cluster 分桶 run 60/crate root 4 vs 名前缀实算 58/6；threads 目录 21 文件 = 8 线程体 + 1 std ChildSpawnHooks 胶水 + 12 FnOnce vtable shim，interface thread_bodies 9 = 8 + 1 内联；伪代码字节 1,757,976 vs pseudo_chars 1,680,786 = UTF-8 口径差。",
+          "unblock": "无"
+        }
+      ],
+      "gate": {
+        "consumerStartReady": false,
+        "strictImplementationUse": false,
+        "readyToImplement": false,
+        "implementation_use": false,
+        "gate_accepted": false,
+        "full_leaf_100": false,
+        "lane_self_assessment_not_used": "lane manifest 自评 consumerStartReady/strictImplementationUse=true 不作 bundle 初值",
+        "dim1": "scoped PASS（dispatcher 127 路由表 + 角度 B true_gaps 仅 custom_instructions×5；UI 触发点见前端分册）",
+        "dim2": "scoped PASS（236/236 反编译，0 截断）；lane 外 3 条 async 体 + commands::relay 等未覆盖",
+        "dim3": "scoped PASS（叶到 fs/process/Keychain/RunLoop/SQLite/HTTP）；同 dim2 未覆盖面 FAIL",
+        "dim4": "scoped PASS（出入参/默认值/错误信封/⚠ 逐函数）；未覆盖命令缺",
+        "dim5": "macOS 同平台证据在场；Windows Unknown",
+        "dim6": "BLANK（PM 拍板）"
+      },
+      "platform_scope_declared": "macOS confirmed (this lane 236/236); Windows Unknown — deferred_until_mac_closure",
+      "platform_scope_declared_updated": "〔收口更新〕windows-x64 状态 ready_for_start（Windows-x64 零证据——mac 已收口 DONE_STATIC_FULL_BASELINE_MAC、win 未认领未开工）；platform_scope_declared 为 reduce 时点原文，保留不改",
+      "cross_lane_notes": [
+        "platform::antigravity 26 函数物理在 B4，规范归属 antigravity 分册（B3）",
+        "commands::system 9 函数与 B1 重叠，规范归 B4；cached_antigravity_quota 归 B4",
+        "tray_menu::refresh_tray_menu 被 B2 relay 命令与 set_codex_router_enabled/set_codex_router_no_account_mode/fix_codex_router_issue 异步体调用",
+        "CodexTransitionFence / prepare_transition / launch 被 B1 切换链与 B2 router_transition 调用（破坏性副作用在调用方链路上生效）",
+        "debug_log::redact_text 被 B5 export_debug_bundle / upload_debug_report 调用",
+        "paths::* 被 27+ 个跨 lane 调用方使用（ensure_directories 27 调用方）"
+      ],
+      "blockers": [
+        "IDB 写回（红线24/39）PENDING_RESTART：本 lane 0/236（脚本 ida/tools/idb_writeback_b4.py 就绪，IDA mac:13337 主线程自 2026-12-07T02:31Z 阻塞；恢复后精修节点执行 6 批 + grounded 复验）",
+        "get_hotspot_display / restart_codex / test_api_proxy_config 三条异步命令体在 Tauri 库闭包内，五 lane 均未反编译 → owner 行为 Unknown（blocks_start）",
+        "128 未覆盖函数中经本 lane dispatcher 路由的命令（commands::relay 17 / mcp 4 / autostart 5 / deeplink 5 / analytics 1 / debug_*）无行为合同；load_runtime_display_snapshot handler 无 lane 覆盖",
+        "custom_instructions ×5 true gap：前端 invoke、后端零注册 → 禁实现（product_decision）",
+        "Windows-x64 零证据；dim6 留白；LIVE_REFERENCE_NOT_RUN",
+        "ACL 364 条 Permission 标识符与 manifest 确切集合未逐条枚举；daemon plist 文件名归属待 B1 核对",
+        "data/system-run-platform-summary.json 文件名不在 internal-reverse AGENTS.md RULE 8(b) 字面白名单（白名单列 data/task-plan.json；骨架注释允许 data/summary.json 小型机器可读摘要），1.2.7 包无此名先例；本节点按编排层指令写入，是否并入 data/summary.json 留 ack/复审裁定",
+        "本册为 PENDING_REVIEW 草稿，未经双路独立复审；lane 自评 strictImplementationUse=true 不作 bundle 初值",
+        "本册 79KB / 约 6.1 万字符，超过单册约 45KB 的经验值与复审载荷 4-6 万字符门控上限；复审节点应按 §0–§11 / §12–§23 两段 Read，是否拆册由 ack 节点裁定（本节点按编排层指定路径写单文件）"
+      ],
+      "blockers_updated": [
+        "〔历史记录，已闭合〕IDB 写回已完成：本 lane 236/236 注释 tag 在位并归树（6 批 40×5+36，写回窗 2026-12-07T04:48:09Z–04:49:00Z；回执 intermediate/aimami/1.2.8/macos-arm64/idb-writeback-completion.json）；bundle 级注释欠账已清偿（exact 2594 + norm_exact 8 / 截断 0 / stranded 0 / vibe 0；回执 intermediate/aimami/1.2.8/macos-arm64/idb-writeback-debt/idb-debt-writeback-completion.json）；原值保留不改",
+        "〔历史记录，已闭合〕（本条第 2 项：get_hotspot_display / restart_codex / test_api_proxy_config 三条异步命令体的 wrapper 体与 `BlockingTask::poll` 体已由 R2 W2 `supplementary/async-wrappers` 反编译，owner 链闭合，见 `gate-report.json#command_ledger.blocks_start_resolved_r2`；其余条目无更新，原值保留不改）",
+        "〔历史记录，已闭合〕本项所列 128 未覆盖函数中经本 lane dispatcher 路由的命令（commands::relay 17 / mcp 4 / autostart 5 / deeplink 5 / analytics 1 / debug_*）已由 supplementary-deep S1/S2/S3 闭环（13 leaf / 128 函数）；load_runtime_display_snapshot 的 owner 在 B1 分册 §1.4（A 级；入口 0x1003a3b90），dispatcher 闭包路由见 supplementary/async-wrappers interface-report（call_site 0x1008c8df0）；见 B4 分册 §21 第 5–6 条 R2 指针订正；原值保留不改",
+        null,
+        null,
+        null,
+        null,
+        "〔历史记录，已闭合〕复审已完成：R2 复审确认 overall=approve（2026-12-07T11:39Z，reviews/CLAUDE.md §4 / reviews/AGENT.md §4）；bundle 已收口 DONE_STATIC_FULL_BASELINE_MAC（2026-12-07T14:36:10Z）；lane 自评不作 bundle 初值的口径不变（门控六旗全 false）；原值保留不改",
+        null
+      ],
+      "uncovered_direct_callees_from_lane": [
+        {
+          "ea": "0x1006486a0",
+          "name": "core::codex_config::update_text",
+          "called_by": "commands::system::set_image_compat",
+          "group": "core::codex_config (6)"
+        },
+        {
+          "ea": "0x100bb7ad0",
+          "name": "core::debug_bundle::default_bundle_file_name",
+          "called_by": "dispatcher closure default_debug_bundle_file_name",
+          "group": "core::debug_bundle (34)"
+        }
+      ],
+      "logic_size_bytes": 79763,
+      "logic_chars": 61850,
+      "logic_sha256": "d71bd368409ddcdf8ad084af6433d2ae712835bbfc538c5199953d379ae56a99"
+    }
+  },
+  "coverage": {
+    "production_commands": 95,
+    "closed_static": 95,
+    "relay_excluded": true
+  },
+  "gate": {
+    "consumerStartReady": true,
+    "strictImplementationUse": true,
+    "readyToImplement": true,
+    "implementation_use": true,
+    "gate_accepted": true,
+    "full_leaf_100": false,
+    "full_leaf_100_definition_v2": false,
+    "live_reference": false,
+    "runtime_tests_executed": false,
+    "dim6": "PASS_STATIC_ACCEPTANCE_MAPPING",
+    "fullAppCoverageStatus": "not-full-app"
+  },
+  "independent_review_pending": false,
+  "independent_review_status": "approved",
+  "reconciliation_note": "Current gate is sealed Phase 4 Tier-5 for exactly 95 non-Relay commands. Historical lane flags/statuses are evidence-production checkpoints, superseded only for this command scope; not-full-app and no runtime/live parity claim."
+}

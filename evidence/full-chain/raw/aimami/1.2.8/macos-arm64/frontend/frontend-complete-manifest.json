@@ -1,0 +1,209 @@
+{
+  "schema": "c5cm.aimami.frontend.restoration.manifest.v1",
+  "product": "aimami",
+  "version": "1.2.8",
+  "task_id": "<审计会话>",
+  "session": "<审计会话>",
+  "machine": "<本地机器>",
+  "label": "fe-anchor-merge",
+  "produced_at": "2026-12-15T05:35:42Z",
+  "shared_build_ruling": "前端共用一份（用户拍板 + 1.2.7 先例）；本还原对共用构建只处理一次，实物锚定 macos-arm64 路径，47 assets 与 win 侧逐字节同 sha256",
+  "byte_closure": {
+    "dumped_files": 49,
+    "dumped_bytes": 2307814,
+    "assets": 47,
+    "index_html": 1,
+    "licenses": 1,
+    "dangling_refs": 0,
+    "orphan_assets": 0,
+    "verify_method": "fe-restore 2026-12-15 现场重算 49 文件 sha256 + 全 js 字符串引用扫描 + index.html 直引核对",
+    "cross_platform": {
+      "byte_identical_assets": 47,
+      "diff_files": [
+        "index.html",
+        "licenses/antigravity-google-sans-OFL.txt"
+      ],
+      "diff_nature": "index.html：31 处行尾 CRLF 的 CR + </body> 前 1 处独立双 CR（共 +32B）；licenses/antigravity-google-sans-OFL.txt：行尾 CR（+93B）；删全部 CR 后两端逐字节相等（两处换行差如实保留）"
+    }
+  },
+  "page_closure": {
+    "routes": [
+      "overview",
+      "accounts",
+      "sessions",
+      "mcp",
+      "skills",
+      "relayModel",
+      "maintenance",
+      "settings"
+    ],
+    "routes_n": 8,
+    "inline_pages": 1,
+    "lazy_page_chunks": 7,
+    "lazy_non_page_panels": [
+      "AnalyticsPanel (analytics-panel-DZx0fkth.js, 6 tabs, used_by overview)"
+    ],
+    "sub_views": 21,
+    "dialogs_raw": 53,
+    "dialog_unique_breakdown": {
+      "content_sites_raw": 44,
+      "content_sites_unique": 42,
+      "native_calls": 8,
+      "shell_via_page_props": 1,
+      "dialogs_unique": 51
+    },
+    "embedded_dialog_bodies": 10,
+    "shell_surfaces": 12,
+    "shell_widgets": 3,
+    "count_source": "windows-x64/frontend/ui-pages.json counts (2026-12-10 新扫真源)；dialogs=53 为逐页原始条目求和（ui-pages-scan.mjs:1061），dialogs_unique=51=42+8+1（:1069 去重键）；监督订正 gap-6 不成立：surfaces/widgets/embedded_bodies 明细以嵌套数据真实存在",
+    "per_page_docs": "frontend/pages/ 9 册页文档 + README 索引（fe-anchor-merge 修订：五组 fe-anchor 修订稿拆分并入，逐册卷首注明来源组稿）",
+    "sub_views_scan_base": 21,
+    "sub_views_normalized": 20,
+    "sub_views_note": "旧扫 21 条目原样另列于 page-inventory.jsonl 末行（kind=sub_views_scan_base）；归一化 20：settings 旧扫「system」条目源码无独立卡片（自启在外观卡内）"
+  },
+  "command_closure": {
+    "ipc_contracts": 111,
+    "ccf_rows": 300,
+    "ccf_commands_union": 127,
+    "real_commands": "125（提取候选口径：含 5 个死包装器等未调用条目；= ipc-contracts 111 ∪ CCF 127 − 2 条 localStorage 本地键）",
+    "excluded_false_positives": [
+      "custom_instructions_entry_enabled",
+      "recharge_entry_enabled"
+    ],
+    "unresolved_rows": 0,
+    "extraction_undercount_registered": [
+      "mutate_antigravity_accounts（原件字节内真实调用 Ge(\"mutate_antigravity_accounts\",{action:s})，contracts/CCF 无独立行；本节点 grep 原件核实 + 后端 B3 分册已反编译）"
+    ],
+    "supervision_named_coverage": {
+      "accounts_import_tabs": [
+        "begin/cancel_chatgpt_oauth_login",
+        "preview_account_token_import",
+        "import_account_token",
+        "preview_account_import",
+        "import_accounts_from_file"
+      ],
+      "analytics_time_range": [
+        "load_quota_history (panel chunk)",
+        "load_dashboard_analytics",
+        "set_dashboard_analytics_active",
+        "load_thread_analytics",
+        "load_thread_analytics_detail"
+      ]
+    },
+    "real_commands_note": "125 为提取命令口径；mutate_antigravity_accounts 为原件字节级补登 1 条（extraction_undercount），不计入 125；自定义指令 5 个死包装器零调用点，不计入命令",
+    "dead_wrappers_not_counted": [
+      "load_custom_instruction_state",
+      "preview_custom_instruction_apply",
+      "apply_custom_instruction",
+      "clear_custom_instruction_block",
+      "rollback_custom_instruction"
+    ],
+    "extraction_candidates_incl_uncalled": 125,
+    "reachable_denominator": 120,
+    "reachable_note": "真实可达分母 = 125 − 5 个零调用点死包装器 = 120；另 +1 原件字节补登 mutate_antigravity_accounts、+2 localStorage 本地键，合计 128 对象与 control-flow-conditions.jsonl 128 行一一对应",
+    "supplementary_count": 1,
+    "local_storage_keys": 2,
+    "trigger_proof": "intermediate/.../frontend/trigger-proof.jsonl 128 对象 = 85 已证 + 43 未证（trigger-proof-1.jsonl 缺失，fe-sync-products 合并标记未证）"
+  },
+  "artifacts": {
+    "frontend-byte-ledger.jsonl": {
+      "sha256": "9a07f00f6411fceb29e18da8306501a87d234e2894b24b084b92d6f0bac0d301",
+      "bytes": 55767,
+      "lines": 123
+    },
+    "page-inventory.jsonl": {
+      "sha256": "40487036616f391b92bac99b11fdc087ae5268542ee6a5ee92bb28e7d5d7bec2",
+      "bytes": 30959,
+      "lines": 11,
+      "revision": "fe-sync-products 2026-12-15：4 行订正+1 行扫描基数新增（11 行）"
+    },
+    "pages_dir": [
+      {
+        "path": "raw/aimami/1.2.8/macos-arm64/frontend/pages/README.md",
+        "bytes": 15198,
+        "sha256": "fe44b715a006a3cb3f720abf201978194e87a617a01e94becd71c45f723075e1",
+        "revision": "fe-sync-products 2026-12-15 修订"
+      },
+      {
+        "path": "raw/aimami/1.2.8/macos-arm64/frontend/pages/accounts-frontend.md",
+        "bytes": 26169,
+        "sha256": "bdc3c8104d84f1d9120fe696072b5e33d219e3d1e1df5977cfda6d1886ee3f38"
+      },
+      {
+        "path": "raw/aimami/1.2.8/macos-arm64/frontend/pages/maintenance-frontend.md",
+        "bytes": 12880,
+        "sha256": "19931bba6bae805ea981f50eb4ec1b3a91eeea2399b30d9f648e2b4792f0b1e9"
+      },
+      {
+        "path": "raw/aimami/1.2.8/macos-arm64/frontend/pages/mcp-frontend.md",
+        "bytes": 20932,
+        "sha256": "86fd57de0921f2cbbf6fa8b33b09931f144e322fd19bb23ae4e79fe163bd0cda"
+      },
+      {
+        "path": "raw/aimami/1.2.8/macos-arm64/frontend/pages/overview-frontend.md",
+        "bytes": 37835,
+        "sha256": "574209c73cc708c795b73eb263472f0c71783aa6e6af73e105fa9ef023ba9a1b"
+      },
+      {
+        "path": "raw/aimami/1.2.8/macos-arm64/frontend/pages/relayModel-frontend.md",
+        "bytes": 22163,
+        "sha256": "24719e2b104d1926a5d367f5a6373afd71afb5088eb9ccc7e568a254fe01904b"
+      },
+      {
+        "path": "raw/aimami/1.2.8/macos-arm64/frontend/pages/sessions-frontend.md",
+        "bytes": 26579,
+        "sha256": "29c3f6d3e38ab641ad2c931052f50e77852b881cb8906881240ee2266d0a9918"
+      },
+      {
+        "path": "raw/aimami/1.2.8/macos-arm64/frontend/pages/settings-frontend.md",
+        "bytes": 13892,
+        "sha256": "11ea215852e657e7b788a52b75297746b4ddf31292ad1cad5cb607d8d11fcd36"
+      },
+      {
+        "path": "raw/aimami/1.2.8/macos-arm64/frontend/pages/shared-shell-entry-frontend.md",
+        "bytes": 23949,
+        "sha256": "57e67296db8f8eb1950bb2bbb6841bc2b2d11374173da88d8b11acf422c0312e"
+      },
+      {
+        "path": "raw/aimami/1.2.8/macos-arm64/frontend/pages/skills-frontend.md",
+        "bytes": 19592,
+        "sha256": "dab8efd026319f21975b5e6aace7c9d479a07db5f8fcdfff92f32d6eae6f4129"
+      }
+    ],
+    "prior_inventory": "frontend-inventory-1.2.8.json（fe-inventory 产物，sha256 3fc30eae…2765，本节点只读引用）"
+  },
+  "not_restorable_registered": "构建前源码（TS/JSX 原始工程文件）不可从发布字节还原：本构建无 sourcemap——source-maps.txt 实为 1 B 空行（非 0 字节）、source-map-refs.txt 为 1 B、source-map-recovered.jsonl 为 0 字节/0 行；按任务要求不杜撰，还原本体 = 原始字节（dumped，逐字节）+ 派生 JS（beautified，prettier 解码副本，非原件）+ 逐页可读材料（pages/）",
+  "dim6_live_reference": "留空/未执行（既定口径）",
+  "write_boundary": "仅写 raw/aimami/1.2.8/macos-arm64/frontend/（pages/ 10 文件原子替换 + ledger/manifest/report 三产物订正；page-inventory 核验后原样保留）；未触碰 audits、INDEX、producer-ledger、REVERSE-STATUS、后端合同、历史前端提取物（dumped/、beautified/ 及各分析 jsonl）、frontend-final-verification.json 与 bak-fe-repair-prep 备份",
+  "merge_revision": {
+    "label": "fe-anchor-merge",
+    "date": "2026-12-15T05:35:42Z",
+    "task_id": "<审计会话>",
+    "session": "<审计会话>",
+    "source_groups": [
+      "intermediate/aimami/1.2.8/macos-arm64/frontend/accounts.md (+.jsonl)",
+      "intermediate/aimami/1.2.8/macos-arm64/frontend/overview.md (+.jsonl)",
+      "intermediate/aimami/1.2.8/macos-arm64/frontend/mcp-skills.md (+.jsonl)",
+      "intermediate/aimami/1.2.8/macos-arm64/frontend/sessions-settings.md (+.jsonl)",
+      "intermediate/aimami/1.2.8/macos-arm64/frontend/shell-relay-maintenance.md (+.jsonl)"
+    ],
+    "backup_verified": "bak-fe-repair-prep/md5-manifest.fe-repair-prep.json 14/14 备份与源 MD5 回读一致后才订正",
+    "ledger_fixes": "L51–L91 路径补 frontend/ 前缀、层名 decoded_original→decoded_derived（派生副本非原件）；L114–L123 pages 10 文件字节/sha256 重算；L1 summary note 补记；sessions-settings 组稿头部 dumped/beautified 证据混淆按实物更正（详见 sessions/settings 两册卷首）",
+    "three_states": "发布资源逐字节（dumped 49 件）/ 派生 JS（beautified 41 件，解码副本）/ 交互文档（pages 9 册 + README + 5 组机读档）",
+    "old_verify_precedence": "frontend-final-verification.json（fe-verify）为历史核验冻结不改；与 fe-anchor 修订正文冲突处以修订正文为准",
+    "page_inventory": "page-inventory.jsonl 逐行核对（10 行，路径/行号与 ui-pages SOT 及 C4 复核口径一致）后原样保留，未改动"
+  },
+  "fe_sync_products_revision": {
+    "label": "fe-sync-products",
+    "date": "2026-12-15T07:00:00Z",
+    "task_id": "<审计会话>",
+    "session": "<审计会话>",
+    "backup_verified": "bak-fe-repair-prep/alignment-md5.json 六份 MD5+SHA256 回读全部一致后才订正（page-inventory/ledger/manifest/report/README/overview.jsonl）",
+    "changes": [
+      "artifacts.page-inventory.jsonl 与 pages/README.md 的 sha256/bytes/lines 重算更新",
+      "command_closure：125 改述为提取候选（含未调用）、真实可达分母 120、+1 补登、+2 localStorage 键、128 对象口径与 trigger-proof 85/43",
+      "page_closure：sub_views 扫描基数 21 / 归一化 20 双口径",
+      "cross_platform：换行差措辞精确化（31 CRLF + </body> 前双 CR；licenses 行尾 CR）"
+    ]
+  }
+}

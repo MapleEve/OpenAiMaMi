@@ -1,0 +1,2315 @@
+{
+  "schema": "c5cm.aimami.frontend.ui-pages.v1",
+  "product": "aimami",
+  "version": "1.2.8",
+  "platform": "macos-arm64",
+  "produced_by": "Claude / <本地机器>",
+  "session": "<审计会话>",
+  "task_id": "<审计会话>",
+  "produced_at": "2026-12-04T04:46:52Z",
+  "frontend_root": "raw/aimami/1.2.8/macos-arm64/dumped",
+  "beautified_root": "raw/aimami/1.2.8/macos-arm64/frontend/beautified",
+  "source_binary_sha256": "88e6a2ef236f654751bc3379b0784c436e83c5bd9a33ec28d8980995ab5e598f",
+  "method": "babel AST scan of dumped/assets (route consts, lazy() imports, useState view keys, SegmentedOptions items, DialogContent/SheetContent usages resolved through index-DJKzTPVu.js export aliases n/bR, i18n key usage per top-level function); labels from embedded zh/en i18n resources (29 namespaces, zh 2296 / en 2299 leaf keys); line anchors are beautified-file lines",
+  "navigation": {
+    "model": "state-based view switch (no react-router; router_calls=0)",
+    "route_keys_const": "cE (index-DJKzTPVu.js)",
+    "route_keys": [
+      "overview",
+      "accounts",
+      "sessions",
+      "mcp",
+      "skills",
+      "relayModel",
+      "maintenance",
+      "settings"
+    ],
+    "nav_items_const": "SP",
+    "nav_items": [
+      {
+        "route": "overview",
+        "icon_var": "wE",
+        "label": {
+          "key": "nav.overview",
+          "zh": "仪表盘",
+          "en": "Dashboard"
+        }
+      },
+      {
+        "route": "accounts",
+        "icon_var": "bE",
+        "label": {
+          "key": "nav.accounts",
+          "zh": "账号管理",
+          "en": "Accounts"
+        }
+      },
+      {
+        "route": "sessions",
+        "icon_var": "SE",
+        "label": {
+          "key": "nav.sessions",
+          "zh": "线程管理",
+          "en": "Threads"
+        }
+      },
+      {
+        "route": "mcp",
+        "icon_var": "AE",
+        "label": {
+          "key": "nav.mcp",
+          "zh": "MCP 管理",
+          "en": "MCP Servers"
+        }
+      },
+      {
+        "route": "skills",
+        "icon_var": "TE",
+        "label": {
+          "key": "nav.skills",
+          "zh": "Skills 管理",
+          "en": "Skills"
+        }
+      },
+      {
+        "route": "relayModel",
+        "icon_var": "CE",
+        "label": {
+          "key": "nav.relayModel",
+          "zh": "中转注入",
+          "en": "Relay Injection"
+        }
+      },
+      {
+        "route": "maintenance",
+        "icon_var": "kE",
+        "label": {
+          "key": "nav.maintenance",
+          "zh": "维护工具",
+          "en": "Maintenance"
+        }
+      },
+      {
+        "route": "settings",
+        "icon_var": "EE",
+        "label": {
+          "key": "nav.settings",
+          "zh": "系统设置",
+          "en": "Settings"
+        }
+      }
+    ],
+    "shell": {
+      "component": "C6 (App shell) in index-DJKzTPVu.js",
+      "beautified_line": 43748,
+      "route_state": "useState('overview')",
+      "mounted_page_set": "Set of route keys from cE kept mounted; G5 transition wrapper (active/exiting/idle)",
+      "page_render_map": "me (useMemo) → Q5 page wrapper inside g.Suspense (fallback q5 per section)",
+      "prewarm": "ry(900) idle callback preloads all lazy page chunks",
+      "surfaces": [
+        {
+          "name": "sidebar (collapsible, icon-only 64px / expanded 176*1.05)",
+          "nav_items_const": "SP",
+          "items": [
+            "overview",
+            "accounts",
+            "sessions",
+            "mcp",
+            "skills",
+            "relayModel",
+            "maintenance",
+            "settings",
+            "header button → t('overview')",
+            "theme / language quick toggles"
+          ],
+          "asset": "assets/index-DJKzTPVu.js"
+        },
+        {
+          "name": "sidebar sheet (mobile/narrow)",
+          "role": "SheetContent (cP) at module scope",
+          "asset": "assets/index-DJKzTPVu.js"
+        },
+        {
+          "name": "header widgets: notifications + message board",
+          "local_names": [
+            "bB",
+            "SB",
+            "$B",
+            "SC"
+          ],
+          "i18n_namespaces": [
+            "notifications",
+            "messageBoard"
+          ],
+          "asset": "assets/index-DJKzTPVu.js"
+        },
+        {
+          "name": "feedback dialog",
+          "local_name": "_B",
+          "title": {
+            "key": "feedback.title",
+            "zh": "意见反馈",
+            "en": "Feedback"
+          },
+          "asset": "assets/index-DJKzTPVu.js"
+        },
+        {
+          "name": "mystery code (CDKEY) dialog",
+          "local_name": "zB",
+          "title": {
+            "key": "mysteryCode.title",
+            "zh": "神秘代码",
+            "en": "Mystery code"
+          },
+          "asset": "assets/index-DJKzTPVu.js"
+        },
+        {
+          "name": "update check dialog",
+          "local_name": "vz",
+          "title": {
+            "key": "update.checkTitle",
+            "zh": "检查更新",
+            "en": "Check for Updates"
+          },
+          "asset": "assets/index-DJKzTPVu.js"
+        },
+        {
+          "name": "API proxy configuration dialog",
+          "local_name": "Z8",
+          "title": {
+            "key": "settings.apiProxyDialogTitle",
+            "zh": "代理配置",
+            "en": "Proxy Configuration"
+          },
+          "asset": "assets/index-DJKzTPVu.js"
+        },
+        {
+          "name": "relay config import dialog (deeplink/file)",
+          "local_name": "GH",
+          "title": {
+            "key": "relay.import.title",
+            "zh": "一键导入中转模型",
+            "en": "Import relay provider"
+          },
+          "asset": "assets/index-DJKzTPVu.js"
+        }
+      ]
+    }
+  },
+  "pages": [
+    {
+      "route": "overview",
+      "nav_label": {
+        "key": "nav.overview",
+        "zh": "仪表盘",
+        "en": "Dashboard"
+      },
+      "component": {
+        "export_name": null,
+        "local_name": "o6",
+        "chunk": "assets/index-DJKzTPVu.js",
+        "beautified_definition_line": 42996
+      },
+      "entry_asset": {
+        "dumped": "dumped/assets/index-DJKzTPVu.js",
+        "beautified": "frontend/beautified/index-DJKzTPVu.js",
+        "sha256": "2f41b9dc22b21a763ddfaa50e0321d08dccceb8d00b38ea8d12ee88a1c3b77c5",
+        "bytes": 1044336,
+        "beautified_lines": 44474
+      },
+      "lazy": false,
+      "lazy_const": null,
+      "render": {
+        "map_key": "overview",
+        "render_map": "C6.me (useMemo) index-DJKzTPVu.js beautified L43924",
+        "props": [
+          "active",
+          "onNavigate",
+          "onRefreshUsageStatus",
+          "onProxySavedRefresh",
+          "snapshotEnvelope",
+          "snapshotLoading",
+          "usageStatusReady"
+        ]
+      },
+      "mount_flags": {
+        "park_when_inactive": false,
+        "fill_height": false,
+        "scrollable": true,
+        "suspense_fallback": "q5 section skeleton"
+      },
+      "i18n_namespaces": [
+        "overview",
+        "accounts",
+        "analytics",
+        "settings"
+      ],
+      "sub_views": [
+        {
+          "name": "stat header",
+          "local_names": [
+            "qd",
+            "Y8"
+          ],
+          "i18n": [
+            "overview.statAccounts",
+            "overview.statSessions",
+            "overview.statMcp",
+            "overview.statSkills",
+            "overview.enabledCount"
+          ],
+          "asset": "assets/index-DJKzTPVu.js"
+        },
+        {
+          "name": "active account card",
+          "local_name": "s6",
+          "beautified_line": 43164,
+          "i18n": [
+            "overview.activeAccountLabel",
+            "overview.noActiveAccountHint",
+            "overview.apiUnreachableHintPrefix",
+            "overview.configureProxy",
+            "overview.switchAccount"
+          ],
+          "actions": [
+            "navigate accounts",
+            "open API proxy dialog (Z8)"
+          ],
+          "asset": "assets/index-DJKzTPVu.js"
+        },
+        {
+          "name": "quota trend",
+          "local_name": "C$",
+          "state_keys": [
+            "week"
+          ],
+          "i18n": [
+            "overview.quotaTrend",
+            "overview.rangeWeek",
+            "overview.rangeYear"
+          ],
+          "asset": "assets/index-DJKzTPVu.js"
+        },
+        {
+          "name": "data health card (paths)",
+          "local_name": "l6",
+          "beautified_line": 43386,
+          "i18n": [
+            "overview.healthTitle",
+            "overview.healthCodexHome",
+            "overview.healthAuth",
+            "overview.healthRegistry",
+            "overview.openCodexFolder",
+            "overview.healthDetail"
+          ],
+          "asset": "assets/index-DJKzTPVu.js"
+        }
+      ],
+      "dialogs": [
+        {
+          "name": "health details",
+          "local_name": "l6",
+          "title": {
+            "key": "overview.healthTitle",
+            "zh": "数据健康状态",
+            "en": "Data Health Status"
+          },
+          "asset": "assets/index-DJKzTPVu.js"
+        },
+        {
+          "name": "API proxy configuration",
+          "local_name": "Z8",
+          "title": {
+            "key": "settings.apiProxyDialogTitle",
+            "zh": "代理配置",
+            "en": "Proxy Configuration"
+          },
+          "shared_with": "settings",
+          "asset": "assets/index-DJKzTPVu.js"
+        }
+      ],
+      "lazy_panels": [
+        {
+          "name": "AnalyticsPanel",
+          "export_name": "AnalyticsPanel",
+          "local_name": "n6",
+          "fallback_local_name": "i6",
+          "chunk": "assets/analytics-panel-DZx0fkth.js",
+          "lazy_import_line": 42986,
+          "component_line": 1066,
+          "props": [
+            "activeAccountKey",
+            "dashboard"
+          ],
+          "tabs": [
+            {
+              "key": "activity",
+              "label": {
+                "key": "analytics.tabActivity",
+                "zh": "活跃趋势",
+                "en": "Activity"
+              }
+            },
+            {
+              "key": "sessions",
+              "label": {
+                "key": "analytics.tabSessions",
+                "zh": "会话",
+                "en": "Sessions"
+              }
+            },
+            {
+              "key": "token",
+              "label": {
+                "key": "analytics.tabToken",
+                "zh": "Token",
+                "en": "Token"
+              }
+            },
+            {
+              "key": "tools",
+              "label": {
+                "key": "analytics.tabTools",
+                "zh": "工具",
+                "en": "Tools"
+              }
+            },
+            {
+              "key": "changes",
+              "label": {
+                "key": "analytics.tabChanges",
+                "zh": "改动",
+                "en": "Changes"
+              }
+            },
+            {
+              "key": "quota",
+              "label": {
+                "key": "analytics.tabQuota",
+                "zh": "配额",
+                "en": "Quota"
+              }
+            }
+          ],
+          "range_state": {
+            "key": "year",
+            "options": [
+              "today",
+              "week",
+              "month",
+              "year"
+            ],
+            "i18n": [
+              "analytics.rangeToday",
+              "analytics.rangeWeek",
+              "analytics.rangeMonth",
+              "analytics.rangeYear"
+            ]
+          },
+          "sections": [
+            {
+              "local_name": "$e",
+              "title": {
+                "key": "analytics.activityTitle",
+                "zh": "本机活跃趋势",
+                "en": "Local Activity Trend"
+              }
+            },
+            {
+              "local_name": "Se",
+              "title": {
+                "key": "analytics.sessionTitle",
+                "zh": "会话趋势",
+                "en": "Session Trend"
+              }
+            },
+            {
+              "local_name": "Ce",
+              "title": {
+                "key": "analytics.tokenTitle",
+                "zh": "Token 趋势",
+                "en": "Token Trend"
+              }
+            },
+            {
+              "local_name": "Ae",
+              "title": {
+                "key": "analytics.toolTitle",
+                "zh": "工具调用排行",
+                "en": "Tool Call Ranking"
+              }
+            },
+            {
+              "local_name": "Le",
+              "title": {
+                "key": "analytics.changeTitle",
+                "zh": "已记录的成功改动",
+                "en": "Recorded Successful Changes"
+              }
+            },
+            {
+              "local_name": "Te",
+              "title": {
+                "key": "analytics.quotaTitle",
+                "zh": "配额剩余趋势",
+                "en": "Quota Remaining Trend"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "accounts",
+      "nav_label": {
+        "key": "nav.accounts",
+        "zh": "账号管理",
+        "en": "Accounts"
+      },
+      "component": {
+        "export_name": "AccountsWorkspace (frozen module namespace `n`)",
+        "local_name": "Yo",
+        "chunk": "assets/accounts-workspace-Bt7RzKS4.js",
+        "beautified_definition_line": 8887
+      },
+      "entry_asset": {
+        "dumped": "dumped/assets/accounts-workspace-Bt7RzKS4.js",
+        "beautified": "frontend/beautified/accounts-workspace-Bt7RzKS4.js",
+        "sha256": "0f22ab49d6fab694ec5303ba9e0f2f612f6531df96ee200b6128ab4df5f7ed1b",
+        "bytes": 197513,
+        "beautified_lines": 8958
+      },
+      "lazy": true,
+      "lazy_const": "f6",
+      "render": {
+        "map_key": "accounts",
+        "props": [
+          "active",
+          "snapshotEnvelope",
+          "refreshLive",
+          "usageStatusReady",
+          "onProxySavedRefresh",
+          "onRefreshUsageStatus",
+          "...U (actions host slot)"
+        ]
+      },
+      "mount_flags": {
+        "park_when_inactive": false,
+        "fill_height": true,
+        "scrollable": false
+      },
+      "i18n_namespaces": [
+        "accounts",
+        "addAccount",
+        "tokenImport",
+        "agyUsage",
+        "codexUsage",
+        "officialUsage",
+        "settings",
+        "common"
+      ],
+      "sub_views": [
+        {
+          "name": "workspace segmented tabs",
+          "component_local": "vr (SegmentedOptions)",
+          "items_const": "Ko",
+          "options": [
+            {
+              "value": "codex",
+              "label": "Codex (+app logo)"
+            },
+            {
+              "value": "antigravity",
+              "label": "Antigravity (+gemini icon)"
+            }
+          ],
+          "state_key": "codex",
+          "beautified_line": 8887
+        },
+        {
+          "name": "Codex accounts pane",
+          "local_name": "Wo",
+          "beautified_line": 8020,
+          "state_keys": [
+            "",
+            "all"
+          ],
+          "i18n": [
+            "accounts.title",
+            "accounts.search",
+            "accounts.allPlans",
+            "accounts.viewMode",
+            "accounts.densityComfortable",
+            "accounts.autoSwitchLabel",
+            "accounts.quickSettings",
+            "accounts.resetCards.title"
+          ],
+          "features": [
+            "search + plan filter",
+            "active/all filter",
+            "cards/list view mode",
+            "per-account auto-switch toggle",
+            "quick settings (thresholds dialog + refresh interval scope)",
+            "drag reorder",
+            "quota refresh",
+            "copy email",
+            "remark editor (_n)",
+            "reset-credit cards details (Hn)",
+            "Antigravity local usage panel (mi→Uo/Po/Mo)",
+            "Codex local usage panel (_o→Oo/Fo)",
+            "date picker (Os, role=dialog calendar)"
+          ],
+          "asset": "assets/accounts-workspace-Bt7RzKS4.js"
+        },
+        {
+          "name": "Antigravity accounts pane",
+          "local_name": "Bo (lazy)",
+          "resolved_component": "AntigravityAccounts (`tr`)",
+          "chunk": "assets/antigravity-accounts-BvRa4NP6.js",
+          "suspense_fallback": "pulse div",
+          "state_keys": [
+            "",
+            "all",
+            "profile"
+          ],
+          "i18n": [
+            "antigravity.search",
+            "antigravity.plan",
+            "antigravity.status",
+            "antigravity.filters.all",
+            "antigravity.filters.current",
+            "antigravity.filters.attention",
+            "antigravity.filters.reauth",
+            "antigravity.filters.ready",
+            "antigravity.filters.unknown",
+            "antigravity.clientStatus"
+          ],
+          "features": [
+            "search + plan filter",
+            "status filter",
+            "account cards with quota (is)",
+            "profile view ('profile') → details side sheet (ja)",
+            "desktop enhanced-mode dialog (Ma)",
+            "client status",
+            "remark edit (ka)"
+          ],
+          "asset": "assets/antigravity-accounts-BvRa4NP6.js"
+        }
+      ],
+      "dialogs": [
+        {
+          "name": "add account (tabs: official / auth import / session import)",
+          "local_name": "mo",
+          "tabs": [
+            {
+              "key": "addAccount.tabs.official",
+              "zh": "官方授权",
+              "en": "Official"
+            },
+            {
+              "key": "addAccount.tabs.auth",
+              "zh": "Auth 导入",
+              "en": "Auth Import"
+            },
+            {
+              "key": "addAccount.tabs.session",
+              "zh": "Session 导入",
+              "en": "Session Import"
+            }
+          ],
+          "title": {
+            "key": "accounts.addAccount",
+            "zh": "添加账号",
+            "en": "Add Account"
+          },
+          "asset": "assets/accounts-workspace-Bt7RzKS4.js"
+        },
+        {
+          "name": "token import",
+          "local_name": "uo",
+          "title": {
+            "key": "tokenImport.preview",
+            "zh": "解析预览",
+            "en": "Preview"
+          },
+          "asset": "assets/accounts-workspace-Bt7RzKS4.js"
+        },
+        {
+          "name": "import backup preview",
+          "local_name": "jn",
+          "title": {
+            "key": "accounts.io.previewTitle",
+            "zh": "预览账号备份",
+            "en": "Preview accounts backup"
+          },
+          "asset": "assets/accounts-workspace-Bt7RzKS4.js"
+        },
+        {
+          "name": "select accounts to export",
+          "local_name": "wn",
+          "title": {
+            "key": "accounts.io.selectExportTitle",
+            "zh": "选择要导出的账号",
+            "en": "Select accounts to export"
+          },
+          "asset": "assets/accounts-workspace-Bt7RzKS4.js"
+        },
+        {
+          "name": "export confirm",
+          "local_name": "kn",
+          "title": {
+            "key": "accounts.io.exportConfirmTitle",
+            "zh": "导出账号备份？",
+            "en": "Export accounts backup?"
+          },
+          "asset": "assets/accounts-workspace-Bt7RzKS4.js"
+        },
+        {
+          "name": "native open/save file dialogs",
+          "local_name": "Cn",
+          "plugin": "index-DejsjLD7.js (open/save)",
+          "titles": [
+            {
+              "key": "accounts.io.openDialogTitle",
+              "zh": "选择账号备份文件",
+              "en": "Choose accounts backup file"
+            },
+            {
+              "key": "accounts.io.saveDialogTitle",
+              "zh": "保存账号备份",
+              "en": "Save accounts backup"
+            }
+          ],
+          "asset": "assets/accounts-workspace-Bt7RzKS4.js"
+        },
+        {
+          "name": "switch account confirm",
+          "local_name": "Wo",
+          "title": {
+            "key": "accounts.switchConfirmTitle",
+            "zh": "切换账号？",
+            "en": "Switch account?"
+          },
+          "asset": "assets/accounts-workspace-Bt7RzKS4.js"
+        },
+        {
+          "name": "remove account confirm",
+          "local_name": "Wo",
+          "title": {
+            "key": "accounts.removeConfirmTitle",
+            "zh": "删除账号快照？",
+            "en": "Remove account snapshot?"
+          },
+          "asset": "assets/accounts-workspace-Bt7RzKS4.js"
+        },
+        {
+          "name": "auto-switch thresholds",
+          "local_name": "Wo",
+          "title": {
+            "key": "settings.thresholdDialogTitle",
+            "zh": "自动切换阈值",
+            "en": "Auto-Switch Thresholds"
+          },
+          "asset": "assets/accounts-workspace-Bt7RzKS4.js"
+        },
+        {
+          "name": "Antigravity local usage detail",
+          "local_name": "mi→Uo/Po/Mo",
+          "title": {
+            "key": "agyUsage.title",
+            "zh": "Antigravity 本机用量",
+            "en": "Antigravity local usage"
+          },
+          "asset": "assets/accounts-workspace-Bt7RzKS4.js"
+        },
+        {
+          "name": "Codex local usage detail",
+          "local_name": "_o→Oo/Fo",
+          "title": {
+            "key": "codexUsage.title",
+            "zh": "Codex 本机用量",
+            "en": "Codex Local Usage"
+          },
+          "asset": "assets/accounts-workspace-Bt7RzKS4.js"
+        },
+        {
+          "name": "Antigravity account details side sheet",
+          "local_name": "ja",
+          "role": "SheetContent",
+          "titles": [
+            {
+              "key": "antigravity.details",
+              "zh": "账号详情",
+              "en": "Account details"
+            },
+            {
+              "key": "antigravity.profile",
+              "zh": "账号资料",
+              "en": "Profile"
+            },
+            {
+              "key": "antigravity.quotaDetails",
+              "zh": "额度明细",
+              "en": "Quota details"
+            },
+            {
+              "key": "antigravity.localRecords",
+              "zh": "本地记录",
+              "en": "Local records"
+            }
+          ],
+          "asset": "assets/antigravity-accounts-BvRa4NP6.js"
+        },
+        {
+          "name": "Antigravity remark editor",
+          "local_name": "ka",
+          "title": {
+            "key": "accounts.editRemark",
+            "zh": "修改备注",
+            "en": "Edit remark"
+          },
+          "asset": "assets/antigravity-accounts-BvRa4NP6.js"
+        },
+        {
+          "name": "Antigravity add account (browser OAuth / import current)",
+          "local_name": "Sa",
+          "state_key": "oauth",
+          "tabs": [
+            {
+              "key": "antigravity.oauth.tab",
+              "zh": "浏览器授权",
+              "en": "Browser authorization"
+            },
+            {
+              "key": "antigravity.importCurrent",
+              "zh": "导入当前登录",
+              "en": "Import current login"
+            }
+          ],
+          "title": {
+            "key": "accounts.addAccount",
+            "zh": "添加账号",
+            "en": "Add Account"
+          },
+          "asset": "assets/antigravity-accounts-BvRa4NP6.js"
+        },
+        {
+          "name": "Antigravity enhanced mode (desktop enhancements)",
+          "local_name": "Ma",
+          "titles": [
+            {
+              "key": "antigravity.desktop.mode",
+              "zh": "增强模式",
+              "en": "Enhanced mode"
+            },
+            {
+              "key": "antigravity.desktop.liveTitle",
+              "zh": "已在本窗口实时生效",
+              "en": "Active in this window"
+            },
+            {
+              "key": "antigravity.desktop.allOffTitle",
+              "zh": "未勾选任何增强功能",
+              "en": "No enhancements selected"
+            },
+            {
+              "key": "antigravity.desktop.restartTitle",
+              "zh": "确认平滑重启 Antigravity？",
+              "en": "Smoothly restart Antigravity?"
+            }
+          ],
+          "asset": "assets/antigravity-accounts-BvRa4NP6.js"
+        }
+      ]
+    },
+    {
+      "route": "sessions",
+      "nav_label": {
+        "key": "nav.sessions",
+        "zh": "线程管理",
+        "en": "Threads"
+      },
+      "component": {
+        "export_name": "SessionsPage",
+        "local_name": "kq",
+        "chunk": "assets/sessions-page-By5w-ORw.js",
+        "beautified_definition_line": 27007
+      },
+      "entry_asset": {
+        "dumped": "dumped/assets/sessions-page-By5w-ORw.js",
+        "beautified": "frontend/beautified/sessions-page-By5w-ORw.js",
+        "sha256": "3bfa798ad5d74d8e40f1089a9cb6d8405566435ee11590b4b3896b3a965683d7",
+        "bytes": 460054,
+        "beautified_lines": 27296
+      },
+      "lazy": true,
+      "lazy_const": "m6",
+      "render": {
+        "map_key": "sessions",
+        "props": [
+          "active"
+        ]
+      },
+      "mount_flags": {
+        "park_when_inactive": true,
+        "fill_height": true,
+        "scrollable": false
+      },
+      "i18n_namespaces": [
+        "sessions",
+        "threadWorkspace",
+        "common"
+      ],
+      "sub_views": [
+        {
+          "name": "thread tree (project / main thread / child thread)",
+          "local_names": [
+            "dO",
+            "vO",
+            "yO",
+            "gO"
+          ],
+          "title": {
+            "key": "sessions.treeTitle",
+            "zh": "项目 / 主线程 / 子线程",
+            "en": "Project / Main Thread / Child Thread"
+          },
+          "features": [
+            "search (search_sessions)",
+            "archive filter (set_session_archived)",
+            "rename (pq)",
+            "delete selection (gq)",
+            "batch export markdown (sO)",
+            "session index health (bq)"
+          ],
+          "asset": "assets/sessions-page-By5w-ORw.js"
+        },
+        {
+          "name": "thread workspace side panel",
+          "local_name": "vq",
+          "beautified_line": 25782,
+          "state_keys": [
+            "usage"
+          ],
+          "i18n_namespace": "threadWorkspace (136 keys via helper e(`threadWorkspace.${k}`))",
+          "features": [
+            "thread metadata + usage scope",
+            "message detail list (mq: load older / truncated)",
+            "archive/unarchive/rename/migrate worktree actions"
+          ],
+          "asset": "assets/sessions-page-By5w-ORw.js"
+        }
+      ],
+      "dialogs": [
+        {
+          "name": "rename thread",
+          "local_name": "pq",
+          "title": {
+            "key": "sessions.renameTitle",
+            "zh": "重命名线程",
+            "en": "Rename thread"
+          }
+        },
+        {
+          "name": "delete selection / blocked",
+          "local_name": "gq",
+          "titles": [
+            {
+              "key": "sessions.deleteSelectionTitle",
+              "zh": "删除已选线程（{{count}} 条）",
+              "en": "Delete Selected Threads ({{count}})"
+            },
+            {
+              "key": "sessions.deleteBlockedTitle",
+              "zh": "暂时无法删除",
+              "en": "Deletion blocked"
+            }
+          ]
+        },
+        {
+          "name": "session messages detail",
+          "local_name": "mq",
+          "i18n": [
+            "sessions.detailLoadFailed",
+            "sessions.detailEmpty",
+            "sessions.detailLoadOlder",
+            "sessions.detailTruncated"
+          ]
+        },
+        {
+          "name": "Codex thread index health",
+          "local_name": "bq",
+          "titles": [
+            {
+              "key": "sessions.sessionIndexTitle",
+              "zh": "Codex 线程索引健康",
+              "en": "Codex thread index health"
+            },
+            {
+              "key": "sessions.sessionIndexCleanConfirmTitle",
+              "zh": "确认清理{{item}}？",
+              "en": "Clean {{item}}?"
+            }
+          ]
+        },
+        {
+          "name": "generic confirm (archive/unarchive/migrate)",
+          "local_name": "pO",
+          "i18n": [
+            "common.confirm",
+            "common.cancel"
+          ]
+        },
+        {
+          "name": "export thread markdown (native save)",
+          "local_name": "sO",
+          "plugin": "index-DejsjLD7.js (save)",
+          "title": {
+            "key": "sessions.exportSaveTitle",
+            "zh": "导出线程 Markdown",
+            "en": "Export Thread Markdown"
+          }
+        }
+      ]
+    },
+    {
+      "route": "relayModel",
+      "nav_label": {
+        "key": "nav.relayModel",
+        "zh": "中转注入",
+        "en": "Relay Injection"
+      },
+      "component": {
+        "export_name": "RelayModelPage",
+        "local_name": "lr",
+        "chunk": "assets/relay-page-amw4GNn-.js",
+        "beautified_definition_line": 2707
+      },
+      "entry_asset": {
+        "dumped": "dumped/assets/relay-page-amw4GNn-.js",
+        "beautified": "frontend/beautified/relay-page-amw4GNn-.js",
+        "sha256": "35ab70c8e9e01ddb0f12e7fed5710f288f699b23260ef93a828e2d7826b09ed8",
+        "bytes": 67975,
+        "beautified_lines": 3548
+      },
+      "lazy": true,
+      "lazy_const": "g6",
+      "render": {
+        "map_key": "relayModel",
+        "props": [
+          "active"
+        ]
+      },
+      "mount_flags": {
+        "park_when_inactive": false,
+        "fill_height": false,
+        "scrollable": true
+      },
+      "i18n_namespaces": [
+        "relay",
+        "accounts",
+        "common"
+      ],
+      "sub_views": [
+        {
+          "name": "provider cards (reorder / enable / edit / delete)",
+          "local_names": [
+            "za",
+            "qa"
+          ],
+          "i18n": [
+            "relay.newProvider",
+            "relay.reorderHandle",
+            "relay.delete",
+            "relay.empty"
+          ],
+          "asset": "assets/relay-page-amw4GNn-.js"
+        },
+        {
+          "name": "Mami relay card",
+          "i18n": [
+            "relay.mamiRelay"
+          ],
+          "asset": "assets/relay-page-amw4GNn-.js"
+        },
+        {
+          "name": "Codex router card",
+          "local_name": "Wa",
+          "i18n": [
+            "relay.codexRouter.title",
+            "relay.codexRouter.noAccountModeTitle",
+            "relay.codexRouter.launchWarningTitle",
+            "relay.codexRouter.toggleDegradedTitle"
+          ],
+          "asset": "assets/relay-page-amw4GNn-.js"
+        },
+        {
+          "name": "status card",
+          "local_name": "Ea",
+          "i18n": [
+            "relay.status.failureReasonTitle",
+            "relay.status.misconfigured",
+            "relay.status.unknown"
+          ],
+          "asset": "assets/relay-page-amw4GNn-.js"
+        }
+      ],
+      "dialogs": [
+        {
+          "name": "add / edit provider (add model dialog)",
+          "local_name": "lr",
+          "titles": [
+            {
+              "key": "relay.addModelDialog.title",
+              "zh": "添加中转模型",
+              "en": "Add Relay Model"
+            },
+            {
+              "key": "relay.addModelDialog.customTitle",
+              "zh": "自定义中转模型",
+              "en": "Custom Relay Model"
+            }
+          ]
+        },
+        {
+          "name": "stream test dialog",
+          "local_name": "ct",
+          "title": {
+            "key": "relay.testDialog.title",
+            "zh": "连通性测试",
+            "en": "Connectivity Test"
+          }
+        },
+        {
+          "name": "network mode (system / direct)",
+          "local_name": "Ka",
+          "title": {
+            "key": "relay.network.dialog.title",
+            "zh": "设置网络模式",
+            "en": "Set network mode"
+          },
+          "options": [
+            {
+              "key": "relay.network.option.system.title",
+              "zh": "跟随系统代理",
+              "en": "Follow system proxy"
+            },
+            {
+              "key": "relay.network.option.direct.title",
+              "zh": "强制直连",
+              "en": "Force direct connection"
+            }
+          ]
+        },
+        {
+          "name": "config import/export (native open/save + confirm)",
+          "local_name": "ba",
+          "plugin": "index-DejsjLD7.js",
+          "titles": [
+            {
+              "key": "relay.io.saveDialogTitle",
+              "zh": "保存为…",
+              "en": "Save as…"
+            },
+            {
+              "key": "relay.io.openDialogTitle",
+              "zh": "选择 .aimami-relay.json 文件",
+              "en": "Select a .aimami-relay.json file"
+            },
+            {
+              "key": "relay.io.importNothingTitle",
+              "zh": "未导入任何中转",
+              "en": "Nothing imported"
+            },
+            {
+              "key": "relay.io.confirmExportTitle",
+              "zh": "导出中转配置",
+              "en": "Export relay configs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "mcp",
+      "nav_label": {
+        "key": "nav.mcp",
+        "zh": "MCP 管理",
+        "en": "MCP Servers"
+      },
+      "component": {
+        "export_name": "McpPage",
+        "local_name": "Re",
+        "chunk": "assets/mcp-page-BioiJvcb.js",
+        "beautified_definition_line": 120
+      },
+      "entry_asset": {
+        "dumped": "dumped/assets/mcp-page-BioiJvcb.js",
+        "beautified": "frontend/beautified/mcp-page-BioiJvcb.js",
+        "sha256": "28b6427c93d6731b559372fcca000ca9b5f7969937bf736f9e14b2de317968ea",
+        "bytes": 12051,
+        "beautified_lines": 631
+      },
+      "lazy": true,
+      "lazy_const": "h6",
+      "render": {
+        "map_key": "mcp",
+        "props": []
+      },
+      "mount_flags": {
+        "park_when_inactive": false,
+        "fill_height": false,
+        "scrollable": true
+      },
+      "i18n_namespaces": [
+        "mcp",
+        "common"
+      ],
+      "sub_views": [
+        {
+          "name": "MCP server list",
+          "features": [
+            "enable toggle",
+            "edit / delete dropdown",
+            "copy config path"
+          ],
+          "i18n": [
+            "mcp.title",
+            "mcp.serverCount",
+            "mcp.configFile",
+            "mcp.empty"
+          ],
+          "asset": "assets/mcp-page-BioiJvcb.js"
+        }
+      ],
+      "dialogs": [
+        {
+          "name": "add / edit server (transport stdio default)",
+          "local_name": "_e",
+          "state_key": "stdio",
+          "i18n": [
+            "mcp.addServer",
+            "mcp.transport",
+            "mcp.command",
+            "mcp.args"
+          ]
+        },
+        {
+          "name": "delete server confirm",
+          "i18n": [
+            "mcp.confirmDelete",
+            "mcp.delete"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "skills",
+      "nav_label": {
+        "key": "nav.skills",
+        "zh": "Skills 管理",
+        "en": "Skills"
+      },
+      "component": {
+        "export_name": "SkillsPage",
+        "local_name": "xe",
+        "chunk": "assets/skills-page-CTK5GA7a.js",
+        "beautified_definition_line": 53
+      },
+      "entry_asset": {
+        "dumped": "dumped/assets/skills-page-CTK5GA7a.js",
+        "beautified": "frontend/beautified/skills-page-CTK5GA7a.js",
+        "sha256": "17ca0708017014e3265c67c50141b4858155c5db2a98897408456419deebccf0",
+        "bytes": 9636,
+        "beautified_lines": 484
+      },
+      "lazy": true,
+      "lazy_const": "p6",
+      "render": {
+        "map_key": "skills",
+        "props": []
+      },
+      "mount_flags": {
+        "park_when_inactive": false,
+        "fill_height": false,
+        "scrollable": true
+      },
+      "i18n_namespaces": [
+        "skills",
+        "common"
+      ],
+      "sub_views": [
+        {
+          "name": "installed / backups tabs",
+          "component": "c (SegmentedOptions)",
+          "state_key": "installed",
+          "tabs": [
+            {
+              "key": "skills.installed",
+              "zh": "已安装",
+              "en": "Installed"
+            },
+            {
+              "key": "skills.backups",
+              "zh": "备份",
+              "en": "Backups"
+            }
+          ],
+          "features": [
+            "import skill (native open)",
+            "remove confirm",
+            "restore backup",
+            "delete backup",
+            "sources label skills.sources.${source}"
+          ],
+          "asset": "assets/skills-page-CTK5GA7a.js"
+        }
+      ],
+      "dialogs": [
+        {
+          "name": "remove skill confirm",
+          "i18n": [
+            "skills.confirmRemove"
+          ]
+        },
+        {
+          "name": "delete backup confirm",
+          "i18n": [
+            "skills.confirmDeleteBackup"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "maintenance",
+      "nav_label": {
+        "key": "nav.maintenance",
+        "zh": "维护工具",
+        "en": "Maintenance"
+      },
+      "component": {
+        "export_name": "MaintenancePage",
+        "local_name": "et",
+        "chunk": "assets/maintenance-page-BoyTDgGe.js",
+        "beautified_definition_line": 463
+      },
+      "entry_asset": {
+        "dumped": "dumped/assets/maintenance-page-BoyTDgGe.js",
+        "beautified": "frontend/beautified/maintenance-page-BoyTDgGe.js",
+        "sha256": "790c55edaebb0b5d7d45638e6acb5d8ec5619c8673da41efcb083692d5f55109",
+        "bytes": 17876,
+        "beautified_lines": 885
+      },
+      "lazy": true,
+      "lazy_const": "y6",
+      "render": {
+        "map_key": "maintenance",
+        "props": []
+      },
+      "mount_flags": {
+        "park_when_inactive": false,
+        "fill_height": false,
+        "scrollable": true
+      },
+      "i18n_namespaces": [
+        "maintenance",
+        "relay",
+        "common"
+      ],
+      "sub_views": [
+        {
+          "name": "tool cards (BentoCard)",
+          "keys": [
+            "diagnose",
+            "debugBundle",
+            "debugUpload",
+            "clean",
+            "forceKill",
+            "imageCompat",
+            "claudeWebSearchCompat",
+            "restart"
+          ],
+          "items": [
+            {
+              "key": "maintenance.diagnose",
+              "zh": "系统诊断",
+              "en": "System Diagnostics"
+            },
+            {
+              "key": "maintenance.debugBundle",
+              "zh": "调试日志",
+              "en": "Debug Logs"
+            },
+            {
+              "key": "maintenance.debugUpload",
+              "zh": "发送诊断信息",
+              "en": "Send Diagnostics"
+            },
+            {
+              "key": "maintenance.clean",
+              "zh": "清理数据",
+              "en": "Clean Data"
+            },
+            {
+              "key": "maintenance.forceKill",
+              "zh": "强制关闭 Codex",
+              "en": "Force Kill Codex"
+            },
+            {
+              "key": "maintenance.imageCompat",
+              "zh": "Image 声明过滤",
+              "en": "Image Declaration Filter"
+            },
+            {
+              "key": "maintenance.claudeWebSearchCompat",
+              "zh": "Claude 联网搜索",
+              "en": "Claude Web Search"
+            },
+            {
+              "key": "maintenance.restartCodex",
+              "zh": "重启 Codex",
+              "en": "Restart Codex"
+            }
+          ],
+          "notes": {
+            "claudeWebSearchCompat": "toggle rendered disabled (disabled:!0, checked:!1) in 1.2.8 — no live binding (get/set_claude_web_search_compat removed from real invoke path)"
+          },
+          "asset": "assets/maintenance-page-BoyTDgGe.js"
+        }
+      ],
+      "dialogs": [
+        {
+          "name": "router diagnostics result",
+          "local_name": "Pe",
+          "title": {
+            "key": "relay.diagnostic.title",
+            "zh": "系统诊断",
+            "en": "System Diagnostics"
+          }
+        },
+        {
+          "name": "debug upload (send diagnostics)",
+          "title": {
+            "key": "maintenance.debugUploadDialogTitle",
+            "zh": "发送诊断信息",
+            "en": "Send Diagnostics"
+          }
+        },
+        {
+          "name": "restart Codex confirm",
+          "title": {
+            "key": "maintenance.restartConfirmTitle",
+            "zh": "确定重启 Codex？",
+            "en": "Restart Codex?"
+          }
+        },
+        {
+          "name": "debug bundle save (native save)",
+          "plugin": "index-DejsjLD7.js (save)",
+          "title": {
+            "key": "maintenance.debugBundleSaveTitle",
+            "zh": "保存 AiMaMi 调试诊断包",
+            "en": "Save AiMaMi Debug Bundle"
+          }
+        }
+      ]
+    },
+    {
+      "route": "settings",
+      "nav_label": {
+        "key": "nav.settings",
+        "zh": "系统设置",
+        "en": "Settings"
+      },
+      "component": {
+        "export_name": "SettingsPage",
+        "local_name": "Ye",
+        "chunk": "assets/settings-page-DxpcgZ06.js",
+        "beautified_definition_line": 51
+      },
+      "entry_asset": {
+        "dumped": "dumped/assets/settings-page-DxpcgZ06.js",
+        "beautified": "frontend/beautified/settings-page-DxpcgZ06.js",
+        "sha256": "c274e18c2cb44f7933af9f6ef63b5ff170930073090cceb18558ae8c1ad0410d",
+        "bytes": 10061,
+        "beautified_lines": 538
+      },
+      "lazy": true,
+      "lazy_const": "v6",
+      "render": {
+        "map_key": "settings",
+        "props": [
+          "snapshotEnvelope",
+          "theme",
+          "onThemeChange",
+          "accent",
+          "setAccent",
+          "heatmap",
+          "setHeatmap",
+          "language",
+          "setLanguage",
+          "...U",
+          "onCheckUpdate",
+          "onOpenUpdate",
+          "onRefreshUsageStatus"
+        ]
+      },
+      "mount_flags": {
+        "park_when_inactive": false,
+        "fill_height": false,
+        "scrollable": true
+      },
+      "i18n_namespaces": [
+        "settings",
+        "common"
+      ],
+      "sub_views": [
+        {
+          "name": "appearance",
+          "title": {
+            "key": "settings.appearance",
+            "zh": "外观",
+            "en": "Appearance"
+          },
+          "items": [
+            {
+              "key": "theme",
+              "title": {
+                "key": "settings.theme",
+                "zh": "主题",
+                "en": "Theme"
+              },
+              "options": [
+                {
+                  "key": "settings.light",
+                  "zh": "浅色",
+                  "en": "Light"
+                },
+                {
+                  "key": "settings.dark",
+                  "zh": "深色",
+                  "en": "Dark"
+                },
+                {
+                  "key": "settings.system",
+                  "zh": "跟随系统",
+                  "en": "System"
+                }
+              ]
+            },
+            {
+              "key": "language",
+              "title": {
+                "key": "settings.language",
+                "zh": "语言",
+                "en": "Language"
+              },
+              "options": [
+                "zh",
+                "en"
+              ]
+            },
+            {
+              "key": "accentColor",
+              "title": {
+                "key": "settings.accentColor",
+                "zh": "主题色",
+                "en": "Accent Color"
+              }
+            },
+            {
+              "key": "heatmapColor",
+              "title": {
+                "key": "settings.heatmapColor",
+                "zh": "分析面板主颜色",
+                "en": "Analytics Theme Color"
+              }
+            },
+            {
+              "key": "hotspot",
+              "title": {
+                "key": "settings.hotspot",
+                "zh": "刘海套子",
+                "en": "Notch Overlay"
+              },
+              "binding": [
+                "hotspot_ready",
+                "get_hotspot_source",
+                "set_hotspot_source",
+                "get_hotspot_display"
+              ],
+              "condition": "c.supported; checked = hasNotch && source != null"
+            }
+          ],
+          "asset": "assets/settings-page-DxpcgZ06.js"
+        },
+        {
+          "name": "system",
+          "items": [
+            {
+              "key": "autostart",
+              "title": {
+                "key": "settings.autostart",
+                "zh": "开机自启",
+                "en": "Launch at login"
+              },
+              "binding": [
+                "get_autostart_state",
+                "set_autostart_enabled"
+              ]
+            }
+          ],
+          "asset": "assets/settings-page-DxpcgZ06.js"
+        },
+        {
+          "name": "data",
+          "title": {
+            "key": "settings.modeSwitch",
+            "zh": "数据",
+            "en": "Data"
+          },
+          "items": [
+            {
+              "key": "autoSwitch",
+              "title": {
+                "key": "settings.autoSwitch",
+                "zh": "自动切换",
+                "en": "Auto Switch"
+              },
+              "binding": [
+                "set_auto_switch",
+                "load_pending_auto_switch"
+              ]
+            },
+            {
+              "key": "refreshInterval",
+              "title": {
+                "key": "settings.refreshInterval",
+                "zh": "数据刷新频率",
+                "en": "Refresh Interval"
+              },
+              "component": "Re (usage-refresh-scope-setting)",
+              "binding": [
+                "get_usage_refresh_interval",
+                "set_usage_refresh_interval",
+                "get_usage_refresh_all_accounts",
+                "set_usage_refresh_all_accounts"
+              ]
+            },
+            {
+              "key": "apiProxy",
+              "title": {
+                "key": "settings.apiProxy",
+                "zh": "代理配置",
+                "en": "Proxy"
+              },
+              "action": "edit → Z8 dialog (shared, defined in index chunk)"
+            }
+          ],
+          "asset": "assets/settings-page-DxpcgZ06.js"
+        },
+        {
+          "name": "about",
+          "title": {
+            "key": "settings.about",
+            "zh": "关于",
+            "en": "About"
+          },
+          "items": [
+            {
+              "key": "version",
+              "title": {
+                "key": "settings.version",
+                "zh": "版本",
+                "en": "Version"
+              },
+              "binding": "runtime getVersion() via import('./app-DFSjNrJ2.js') (fallback 'unknown')"
+            },
+            {
+              "key": "checkUpdate",
+              "title": {
+                "key": "settings.checkUpdate",
+                "zh": "检查更新",
+                "en": "Check for Updates"
+              },
+              "action": "onCheckUpdate → vz update dialog (index chunk)"
+            }
+          ],
+          "asset": "assets/settings-page-DxpcgZ06.js"
+        }
+      ],
+      "dialogs": [
+        {
+          "name": "auto-switch thresholds",
+          "local_name": "Ye",
+          "title": {
+            "key": "settings.thresholdDialogTitle",
+            "zh": "自动切换阈值",
+            "en": "Auto-Switch Thresholds"
+          },
+          "fields": [
+            {
+              "key": "settings.threshold5h",
+              "zh": "5 小时阈值",
+              "en": "5-Hour Threshold"
+            },
+            {
+              "key": "settings.thresholdWeekly",
+              "zh": "每周阈值",
+              "en": "Weekly Threshold"
+            }
+          ]
+        },
+        {
+          "name": "API proxy configuration",
+          "local_name": "Z8",
+          "title": {
+            "key": "settings.apiProxyDialogTitle",
+            "zh": "代理配置",
+            "en": "Proxy Configuration"
+          },
+          "shared_with": "overview",
+          "asset": "assets/index-DJKzTPVu.js"
+        },
+        {
+          "name": "update check",
+          "local_name": "vz",
+          "title": {
+            "key": "update.checkTitle",
+            "zh": "检查更新",
+            "en": "Check for Updates"
+          },
+          "asset": "assets/index-DJKzTPVu.js"
+        }
+      ]
+    }
+  ],
+  "lazy_non_page_panels": [
+    {
+      "name": "AnalyticsPanel",
+      "export_name": "AnalyticsPanel",
+      "local_name": "n6",
+      "fallback_local_name": "i6",
+      "chunk": "assets/analytics-panel-DZx0fkth.js",
+      "lazy_import_line": 42986,
+      "component_line": 1066,
+      "props": [
+        "activeAccountKey",
+        "dashboard"
+      ],
+      "tabs": [
+        {
+          "key": "activity",
+          "label": {
+            "key": "analytics.tabActivity",
+            "zh": "活跃趋势",
+            "en": "Activity"
+          }
+        },
+        {
+          "key": "sessions",
+          "label": {
+            "key": "analytics.tabSessions",
+            "zh": "会话",
+            "en": "Sessions"
+          }
+        },
+        {
+          "key": "token",
+          "label": {
+            "key": "analytics.tabToken",
+            "zh": "Token",
+            "en": "Token"
+          }
+        },
+        {
+          "key": "tools",
+          "label": {
+            "key": "analytics.tabTools",
+            "zh": "工具",
+            "en": "Tools"
+          }
+        },
+        {
+          "key": "changes",
+          "label": {
+            "key": "analytics.tabChanges",
+            "zh": "改动",
+            "en": "Changes"
+          }
+        },
+        {
+          "key": "quota",
+          "label": {
+            "key": "analytics.tabQuota",
+            "zh": "配额",
+            "en": "Quota"
+          }
+        }
+      ],
+      "range_state": {
+        "key": "year",
+        "options": [
+          "today",
+          "week",
+          "month",
+          "year"
+        ],
+        "i18n": [
+          "analytics.rangeToday",
+          "analytics.rangeWeek",
+          "analytics.rangeMonth",
+          "analytics.rangeYear"
+        ]
+      },
+      "sections": [
+        {
+          "local_name": "$e",
+          "title": {
+            "key": "analytics.activityTitle",
+            "zh": "本机活跃趋势",
+            "en": "Local Activity Trend"
+          }
+        },
+        {
+          "local_name": "Se",
+          "title": {
+            "key": "analytics.sessionTitle",
+            "zh": "会话趋势",
+            "en": "Session Trend"
+          }
+        },
+        {
+          "local_name": "Ce",
+          "title": {
+            "key": "analytics.tokenTitle",
+            "zh": "Token 趋势",
+            "en": "Token Trend"
+          }
+        },
+        {
+          "local_name": "Ae",
+          "title": {
+            "key": "analytics.toolTitle",
+            "zh": "工具调用排行",
+            "en": "Tool Call Ranking"
+          }
+        },
+        {
+          "local_name": "Le",
+          "title": {
+            "key": "analytics.changeTitle",
+            "zh": "已记录的成功改动",
+            "en": "Recorded Successful Changes"
+          }
+        },
+        {
+          "local_name": "Te",
+          "title": {
+            "key": "analytics.quotaTitle",
+            "zh": "配额剩余趋势",
+            "en": "Quota Remaining Trend"
+          }
+        }
+      ]
+    }
+  ],
+  "shared_component_chunks": [
+    {
+      "chunk": "assets/segmented-options-CePt3hXW.js",
+      "exports": [
+        "S"
+      ],
+      "kind": "SegmentedOptions control (new in 1.2.8)",
+      "entry_asset": {
+        "dumped": "dumped/assets/segmented-options-CePt3hXW.js",
+        "beautified": "frontend/beautified/segmented-options-CePt3hXW.js",
+        "sha256": "0b930e233f5b1969010522809bdf1560ed15ad81b444749ea138530bcadf7534",
+        "bytes": 561,
+        "beautified_lines": 17
+      }
+    },
+    {
+      "chunk": "assets/bento-card-BxuI_sAH.js",
+      "exports": [
+        "B"
+      ],
+      "kind": "BentoCard",
+      "entry_asset": {
+        "dumped": "dumped/assets/bento-card-BxuI_sAH.js",
+        "beautified": "frontend/beautified/bento-card-BxuI_sAH.js",
+        "sha256": "fc3fd0958ddc8fc4fdb4304514e3a4eea21208a71e15c2d03028e7ab3ff780ed",
+        "bytes": 549,
+        "beautified_lines": 23
+      }
+    },
+    {
+      "chunk": "assets/badge-DyncK-UY.js",
+      "exports": [
+        "B"
+      ],
+      "kind": "Badge",
+      "entry_asset": {
+        "dumped": "dumped/assets/badge-DyncK-UY.js",
+        "beautified": "frontend/beautified/badge-DyncK-UY.js",
+        "sha256": "e83f9af11e29a3e8dd47272f91af6a970d1b4db2654f21c07d983b80922e6f7c",
+        "bytes": 722,
+        "beautified_lines": 21
+      }
+    },
+    {
+      "chunk": "assets/chart-tooltip-BnCRegcV.js",
+      "exports": [
+        "C"
+      ],
+      "kind": "ChartTooltip (new in 1.2.8)",
+      "entry_asset": {
+        "dumped": "dumped/assets/chart-tooltip-BnCRegcV.js",
+        "beautified": "frontend/beautified/chart-tooltip-BnCRegcV.js",
+        "sha256": "d2f8d693da25739d2c9f08a5dd510404176160e40973c2fddd30acf065821599",
+        "bytes": 858,
+        "beautified_lines": 38
+      }
+    },
+    {
+      "chunk": "assets/dropdown-menu-Besaw_ij.js",
+      "exports": [
+        "D",
+        "a",
+        "b",
+        "c"
+      ],
+      "kind": "DropdownMenu",
+      "entry_asset": {
+        "dumped": "dumped/assets/dropdown-menu-Besaw_ij.js",
+        "beautified": "frontend/beautified/dropdown-menu-Besaw_ij.js",
+        "sha256": "3fe2444621dd6a238b726122ee131d82df30a4c15998350aa0c171df1aff9456",
+        "bytes": 21245,
+        "beautified_lines": 1027
+      }
+    },
+    {
+      "chunk": "assets/select-PO3zhnt6.js",
+      "exports": [
+        "P",
+        "S",
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "kind": "Select",
+      "entry_asset": {
+        "dumped": "dumped/assets/select-PO3zhnt6.js",
+        "beautified": "frontend/beautified/select-PO3zhnt6.js",
+        "sha256": "a68dc4ce0bd706a3f509f2e7aed23f6d16ff0cdae462de1d3e1359c4b8e1a35c",
+        "bytes": 21690,
+        "beautified_lines": 1058
+      }
+    },
+    {
+      "chunk": "assets/switch-BfcnFe-C.js",
+      "exports": [
+        "S"
+      ],
+      "kind": "Switch",
+      "entry_asset": {
+        "dumped": "dumped/assets/switch-BfcnFe-C.js",
+        "beautified": "frontend/beautified/switch-BfcnFe-C.js",
+        "sha256": "7eef6fcd53fcbeaecc02887fbda59fb95dd731e646402e8da848cddc7760eb71",
+        "bytes": 2454,
+        "beautified_lines": 140
+      }
+    },
+    {
+      "chunk": "assets/usage-refresh-scope-setting-DCf9JnE9.js",
+      "exports": [
+        "U",
+        "i",
+        "s",
+        "u"
+      ],
+      "kind": "UsageRefreshScopeSetting (all-accounts / single-account scope, new in 1.2.7)",
+      "entry_asset": {
+        "dumped": "dumped/assets/usage-refresh-scope-setting-DCf9JnE9.js",
+        "beautified": "frontend/beautified/usage-refresh-scope-setting-DCf9JnE9.js",
+        "sha256": "963d1609a784ad38b05d69bca574bd5a1cd4b3f4b382e5f01e943218b54c4db5",
+        "bytes": 2444,
+        "beautified_lines": 137
+      }
+    },
+    {
+      "chunk": "assets/use-display-clock-C0xzBZVr.js",
+      "exports": [
+        "C",
+        "F",
+        "L",
+        "u"
+      ],
+      "kind": "useDisplayClock hook (new in 1.2.8)",
+      "entry_asset": {
+        "dumped": "dumped/assets/use-display-clock-C0xzBZVr.js",
+        "beautified": "frontend/beautified/use-display-clock-C0xzBZVr.js",
+        "sha256": "cbd220f25339810bc7d1dda817762df52c22c0db90081f0d35cba748bd857891",
+        "bytes": 2057,
+        "beautified_lines": 91
+      }
+    },
+    {
+      "chunk": "assets/use-reduced-motion-CglIykuF.js",
+      "exports": [
+        "u"
+      ],
+      "kind": "useReducedMotion hook (new in 1.2.8)",
+      "entry_asset": {
+        "dumped": "dumped/assets/use-reduced-motion-CglIykuF.js",
+        "beautified": "frontend/beautified/use-reduced-motion-CglIykuF.js",
+        "sha256": "59fc7c89c113ce80c7ee2e58ae08a56193e626eb821ed72d49bc13c92a3b9310",
+        "bytes": 139,
+        "beautified_lines": 7
+      }
+    },
+    {
+      "chunk": "assets/invoke-error-DHN0ClN_.js",
+      "exports": [
+        "f"
+      ],
+      "kind": "invoke error helper",
+      "entry_asset": {
+        "dumped": "dumped/assets/invoke-error-DHN0ClN_.js",
+        "beautified": "frontend/beautified/invoke-error-DHN0ClN_.js",
+        "sha256": "522e689226c5ff2ab78b64804977e6121f64f3cbc922364af589c17c0d6a00b7",
+        "bytes": 385,
+        "beautified_lines": 16
+      }
+    },
+    {
+      "chunk": "assets/index-CE4mWEzz.js",
+      "exports": [
+        "S",
+        "u"
+      ],
+      "kind": "lucide icon ShieldCheck (+1)",
+      "entry_asset": {
+        "dumped": "dumped/assets/index-CE4mWEzz.js",
+        "beautified": "frontend/beautified/index-CE4mWEzz.js",
+        "sha256": "fe76076d858387e1613458d7f3977819b5aa6604f989022acfcb0f32efc66f91",
+        "bytes": 589,
+        "beautified_lines": 22
+      }
+    },
+    {
+      "chunk": "assets/index-BlH7MKmj.js",
+      "exports": [
+        "I",
+        "R",
+        "c"
+      ],
+      "kind": "lazy chart component (recharts wrapper) used by analytics",
+      "entry_asset": {
+        "dumped": "dumped/assets/index-BlH7MKmj.js",
+        "beautified": "frontend/beautified/index-BlH7MKmj.js",
+        "sha256": "3ed135fa72ac7fb90f5977518ade7ae0259c374b3696b97154a23613ac01e188",
+        "bytes": 3489,
+        "beautified_lines": 188
+      }
+    },
+    {
+      "chunk": "assets/archive-B8tgMLdy.js",
+      "exports": [
+        "A<=t"
+      ],
+      "kind": "lucide-react v0.468.0 icon (new in 1.2.8: archive, search, copy, monitor)",
+      "entry_asset": {
+        "dumped": "dumped/assets/archive-B8tgMLdy.js",
+        "beautified": "frontend/beautified/archive-B8tgMLdy.js",
+        "sha256": "6829e78ecdba75ba4ecaaee675a936cd96f0c82d6aced07a6964b479ed59557d",
+        "bytes": 422,
+        "beautified_lines": 12
+      }
+    },
+    {
+      "chunk": "assets/chevron-right-Q2QL2FP6.js",
+      "exports": [
+        "C<=h"
+      ],
+      "kind": "lucide-react icon",
+      "entry_asset": {
+        "dumped": "dumped/assets/chevron-right-Q2QL2FP6.js",
+        "beautified": "frontend/beautified/chevron-right-Q2QL2FP6.js",
+        "sha256": "aca4110275f063de1e7139ab4715c64e5d2424deeb8c3466bca60569f7732978",
+        "bytes": 298,
+        "beautified_lines": 8
+      }
+    },
+    {
+      "chunk": "assets/copy-RxEW33np.js",
+      "exports": [
+        "C<=t"
+      ],
+      "kind": "lucide-react v0.468.0 icon (new in 1.2.8: archive, search, copy, monitor)",
+      "entry_asset": {
+        "dumped": "dumped/assets/copy-RxEW33np.js",
+        "beautified": "frontend/beautified/copy-RxEW33np.js",
+        "sha256": "f7a408b053f3e1df718c530155718d99ea31338c57667932315031fb69567efa",
+        "bytes": 400,
+        "beautified_lines": 11
+      }
+    },
+    {
+      "chunk": "assets/globe-BPJQF1r6.js",
+      "exports": [
+        "G<=o"
+      ],
+      "kind": "lucide-react icon",
+      "entry_asset": {
+        "dumped": "dumped/assets/globe-BPJQF1r6.js",
+        "beautified": "frontend/beautified/globe-BPJQF1r6.js",
+        "sha256": "fd80074d974fa5da65fb33df8e6a21c05e4fb05c60de12de2fac14fa4e4e81b1",
+        "bytes": 411,
+        "beautified_lines": 12
+      }
+    },
+    {
+      "chunk": "assets/monitor-CgHrGFkX.js",
+      "exports": [
+        "M<=o"
+      ],
+      "kind": "lucide-react v0.468.0 icon (new in 1.2.8: archive, search, copy, monitor)",
+      "entry_asset": {
+        "dumped": "dumped/assets/monitor-CgHrGFkX.js",
+        "beautified": "frontend/beautified/monitor-CgHrGFkX.js",
+        "sha256": "0f940fe618e31cffa34ebd3a54ee750deb95b7fc14888384976e63c56bd32b35",
+        "bytes": 428,
+        "beautified_lines": 12
+      }
+    },
+    {
+      "chunk": "assets/pencil-DedFb1jH.js",
+      "exports": [
+        "C<=t",
+        "P<=o"
+      ],
+      "kind": "lucide-react icon",
+      "entry_asset": {
+        "dumped": "dumped/assets/pencil-DedFb1jH.js",
+        "beautified": "frontend/beautified/pencil-DedFb1jH.js",
+        "sha256": "fe196dc73bd22437ba8a75339f12050205285925f15df64e588274b70adb6214",
+        "bytes": 694,
+        "beautified_lines": 23
+      }
+    },
+    {
+      "chunk": "assets/plus-0D3CHM_d.js",
+      "exports": [
+        "P<=a"
+      ],
+      "kind": "lucide-react icon",
+      "entry_asset": {
+        "dumped": "dumped/assets/plus-0D3CHM_d.js",
+        "beautified": "frontend/beautified/plus-0D3CHM_d.js",
+        "sha256": "7f6124f567e0ab9ab3f987a874bd3aa781f50df02ee45514cf7b98b4f5f7982b",
+        "bytes": 322,
+        "beautified_lines": 11
+      }
+    },
+    {
+      "chunk": "assets/refresh-cw-wrY1spPJ.js",
+      "exports": [
+        "R<=t"
+      ],
+      "kind": "lucide-react icon",
+      "entry_asset": {
+        "dumped": "dumped/assets/refresh-cw-wrY1spPJ.js",
+        "beautified": "frontend/beautified/refresh-cw-wrY1spPJ.js",
+        "sha256": "1888b7fb86fc4e14775f5d1604e8e43fa9213209a82711c1b0202c396f36bede",
+        "bytes": 489,
+        "beautified_lines": 13
+      }
+    },
+    {
+      "chunk": "assets/rotate-ccw-BLOPKYLf.js",
+      "exports": [
+        "R<=e"
+      ],
+      "kind": "lucide-react icon",
+      "entry_asset": {
+        "dumped": "dumped/assets/rotate-ccw-BLOPKYLf.js",
+        "beautified": "frontend/beautified/rotate-ccw-BLOPKYLf.js",
+        "sha256": "b8ff1dafc51fb074ceba221cfa09e2ae919d6332662ae97c35a51e5a8a76692b",
+        "bytes": 368,
+        "beautified_lines": 11
+      }
+    },
+    {
+      "chunk": "assets/search-bNCt9_Vo.js",
+      "exports": [
+        "S<=r"
+      ],
+      "kind": "lucide-react v0.468.0 icon (new in 1.2.8: archive, search, copy, monitor)",
+      "entry_asset": {
+        "dumped": "dumped/assets/search-bNCt9_Vo.js",
+        "beautified": "frontend/beautified/search-bNCt9_Vo.js",
+        "sha256": "ed81badd68ad6a79c8a9091e2e6cee6f8033c9b2a4cf661a6f883b9b253fa5a2",
+        "bytes": 336,
+        "beautified_lines": 11
+      }
+    },
+    {
+      "chunk": "assets/server-BkdVh8Xy.js",
+      "exports": [
+        "S<=y"
+      ],
+      "kind": "lucide-react icon",
+      "entry_asset": {
+        "dumped": "dumped/assets/server-BkdVh8Xy.js",
+        "beautified": "frontend/beautified/server-BkdVh8Xy.js",
+        "sha256": "5a5b89e5a8bb06f793d7557d0b6dfb52adf1fe08a8f57d8dc560dc6137888dff",
+        "bytes": 507,
+        "beautified_lines": 13
+      }
+    },
+    {
+      "chunk": "assets/trash-2-BQcRFQzg.js",
+      "exports": [
+        "T<=c"
+      ],
+      "kind": "lucide-react icon",
+      "entry_asset": {
+        "dumped": "dumped/assets/trash-2-BQcRFQzg.js",
+        "beautified": "frontend/beautified/trash-2-BQcRFQzg.js",
+        "sha256": "893aece3a995ee5ad4de5b12902e3dfdc4dcbf842aa5bcb312514b3cd5dd6c04",
+        "bytes": 526,
+        "beautified_lines": 14
+      }
+    },
+    {
+      "chunk": "assets/upload-C6D3w7kl.js",
+      "exports": [
+        "U<=a"
+      ],
+      "kind": "lucide-react icon",
+      "entry_asset": {
+        "dumped": "dumped/assets/upload-C6D3w7kl.js",
+        "beautified": "frontend/beautified/upload-C6D3w7kl.js",
+        "sha256": "d80a68099c0c05aefbac45f2b982cf9aa0e34180bd775b42bc384c510895aa7b",
+        "bytes": 426,
+        "beautified_lines": 12
+      }
+    },
+    {
+      "chunk": "assets/zap-B-wpX0do.js",
+      "exports": [
+        "Z<=e"
+      ],
+      "kind": "lucide-react icon",
+      "entry_asset": {
+        "dumped": "dumped/assets/zap-B-wpX0do.js",
+        "beautified": "frontend/beautified/zap-B-wpX0do.js",
+        "sha256": "39201054324c738f3c95525e75913ef1dd929b6d5a8d2b0efcaa42d7f05c434d",
+        "bytes": 431,
+        "beautified_lines": 16
+      }
+    }
+  ],
+  "plugin_chunks": [
+    {
+      "chunk": "assets/app-DFSjNrJ2.js",
+      "exports": [
+        "getVersion",
+        "getName",
+        "getTauriVersion",
+        "getIdentifier",
+        "getBundleType",
+        "BundleType",
+        "defaultWindowIcon",
+        "show",
+        "hide",
+        "setDockVisibility",
+        "setTheme",
+        "setBatch",
+        "onBackButtonPress",
+        "fetchDataStoreIdentifiers",
+        "removeDataStoreIdentifiers"
+      ],
+      "kind": "@tauri-apps/plugin-app (version/about)",
+      "entry_asset": {
+        "dumped": "dumped/assets/app-DFSjNrJ2.js",
+        "beautified": "frontend/beautified/app-DFSjNrJ2.js",
+        "sha256": "3e939a644139bf5c2ba0424b1f024651806bc43a141a84d4777c53e4cf6eff0b",
+        "bytes": 1225,
+        "beautified_lines": 65
+      }
+    },
+    {
+      "chunk": "assets/index-BFl_oiRB.js",
+      "exports": [
+        "Update",
+        "check"
+      ],
+      "kind": "@tauri-apps/plugin-updater (check)",
+      "entry_asset": {
+        "dumped": "dumped/assets/index-BFl_oiRB.js",
+        "beautified": "frontend/beautified/index-BFl_oiRB.js",
+        "sha256": "cc1151c6a8c0e29dda2a2ffa9b534009b8518314f90e4a80449d710ff55a68ca",
+        "bytes": 1080,
+        "beautified_lines": 43
+      }
+    },
+    {
+      "chunk": "assets/index-DkqVay8H.js",
+      "exports": [
+        "getCurrent",
+        "isRegistered",
+        "onOpenUrl",
+        "register",
+        "unregister"
+      ],
+      "kind": "@tauri-apps/plugin-deep-link (deeplink parse_aimami_deeplink)",
+      "entry_asset": {
+        "dumped": "dumped/assets/index-DkqVay8H.js",
+        "beautified": "frontend/beautified/index-DkqVay8H.js",
+        "sha256": "56dd11e48c4d54fa4bac753f85b85f8643a83ff44212b3c2c422d38ba5ca69a1",
+        "bytes": 1568,
+        "beautified_lines": 54
+      }
+    },
+    {
+      "chunk": "assets/index-DejsjLD7.js",
+      "exports": [
+        "ask",
+        "confirm",
+        "message",
+        "open",
+        "save"
+      ],
+      "kind": "@tauri-apps/plugin-dialog (native open/save/confirm)",
+      "entry_asset": {
+        "dumped": "dumped/assets/index-DejsjLD7.js",
+        "beautified": "frontend/beautified/index-DejsjLD7.js",
+        "sha256": "736dbdde41906ee3343e6b8395c2c6ecd29feda3a1070c80c7f16319c78b41f4",
+        "bytes": 1610,
+        "beautified_lines": 50
+      }
+    }
+  ],
+  "dead_i18n_namespaces_no_code_usage": [
+    "subscription",
+    "customInstructions",
+    "tray",
+    "voice"
+  ],
+  "counts": {
+    "routes": 8,
+    "lazy_page_chunks": 7,
+    "inline_pages": 1,
+    "sub_views": 20,
+    "dialogs": 38,
+    "lazy_non_page_panels": 1,
+    "shared_component_chunks": 27,
+    "plugin_chunks": 4,
+    "shell_surfaces": 8,
+    "total_asset_chunks_js": 41
+  }
+}

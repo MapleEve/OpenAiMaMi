@@ -1,0 +1,706 @@
+{
+  "schema": "c5cm.reverse.gate_report.v1",
+  "bundle": "windows-1.2.8-baseline",
+  "product": "aimami",
+  "version": "1.2.8",
+  "platform": "windows-x64",
+  "generated_at_utc": "2026-12-31T07:29:30.245583+00:00",
+  "task_id": "<审计会话>",
+  "session": "<审计会话>",
+  "binary_sha256": "20b584ad28f5eb2bc5f3a6f8ca9bad0b1e4a297a2437fc90728f30b912652546",
+  "status": "GATE_ACCEPTED_NONRELAY_95_DUAL_PLATFORM_128",
+  "gate": {
+    "consumerStartReady": true,
+    "strictImplementationUse": true,
+    "readyToImplement": true,
+    "implementation_use": true,
+    "gate_accepted": true,
+    "full_leaf_100": false,
+    "full_leaf_100_definition_v2": false,
+    "dim6": "PASS_STATIC_ACCEPTANCE_MAPPING",
+    "live_reference": false,
+    "overall_done": false,
+    "command_scope_95_six_dim_closed": true
+  },
+  "dimensions": {
+    "dim1_frontend_ccf": {
+      "status": "PASS",
+      "bundle": "<内部存储>/intermediate/aimami/1.2.8/windows-x64/nonrelay-95-gate-bundle",
+      "official_verifier_report_sha256": "18007d5bd3a3e36b50cbf4fbab54b54e33228df57eb738afeadc8f6de08336e0",
+      "target_count": 95,
+      "pseudocode_count": 95,
+      "validation": "95 real live-exported .c pseudocode files in intermediate only; 50 command-specific guards + 45 confirmed-no-preflight; 95/95 medium interfaces; independent PE32+ x64 evidence",
+      "boundary": "same-platform command-level static evidence; recorded DTO limitations retained; no full-app or runtime claim"
+    },
+    "dim2_owner_pseudocode": {
+      "status": "PASS",
+      "bundle": "<内部存储>/intermediate/aimami/1.2.8/windows-x64/nonrelay-95-gate-bundle",
+      "official_verifier_report_sha256": "18007d5bd3a3e36b50cbf4fbab54b54e33228df57eb738afeadc8f6de08336e0",
+      "target_count": 95,
+      "pseudocode_count": 95,
+      "validation": "95 real live-exported .c pseudocode files in intermediate only; 50 command-specific guards + 45 confirmed-no-preflight; 95/95 medium interfaces; independent PE32+ x64 evidence",
+      "boundary": "same-platform command-level static evidence; recorded DTO limitations retained; no full-app or runtime claim"
+    },
+    "dim3_call_tree_to_leaf": {
+      "status": "PASS",
+      "bundle": "<内部存储>/intermediate/aimami/1.2.8/windows-x64/nonrelay-95-gate-bundle",
+      "official_verifier_report_sha256": "18007d5bd3a3e36b50cbf4fbab54b54e33228df57eb738afeadc8f6de08336e0",
+      "target_count": 95,
+      "pseudocode_count": 95,
+      "validation": "95 real live-exported .c pseudocode files in intermediate only; 50 command-specific guards + 45 confirmed-no-preflight; 95/95 medium interfaces; independent PE32+ x64 evidence",
+      "boundary": "same-platform command-level static evidence; recorded DTO limitations retained; no full-app or runtime claim"
+    },
+    "dim4_dto_error_side_effect": {
+      "status": "PASS",
+      "bundle": "<内部存储>/intermediate/aimami/1.2.8/windows-x64/nonrelay-95-gate-bundle",
+      "official_verifier_report_sha256": "18007d5bd3a3e36b50cbf4fbab54b54e33228df57eb738afeadc8f6de08336e0",
+      "target_count": 95,
+      "pseudocode_count": 95,
+      "validation": "95 real live-exported .c pseudocode files in intermediate only; 50 command-specific guards + 45 confirmed-no-preflight; 95/95 medium interfaces; independent PE32+ x64 evidence",
+      "boundary": "same-platform command-level static evidence; recorded DTO limitations retained; no full-app or runtime claim"
+    },
+    "dim5_platform_gate": {
+      "status": "PASS",
+      "bundle": "<内部存储>/intermediate/aimami/1.2.8/windows-x64/nonrelay-95-gate-bundle",
+      "official_verifier_report_sha256": "18007d5bd3a3e36b50cbf4fbab54b54e33228df57eb738afeadc8f6de08336e0",
+      "target_count": 95,
+      "pseudocode_count": 95,
+      "validation": "95 real live-exported .c pseudocode files in intermediate only; 50 command-specific guards + 45 confirmed-no-preflight; 95/95 medium interfaces; independent PE32+ x64 evidence",
+      "boundary": "same-platform command-level static evidence; recorded DTO limitations retained; no full-app or runtime claim"
+    },
+    "dim6_test_acceptance": {
+      "status": "PASS_STATIC_ACCEPTANCE_MAPPING",
+      "document": "logic/NONRELAY-95-ACCEPTANCE-AND-GATE-CLOSURE-1.2.8.md",
+      "matrix": "intermediate/aimami/1.2.8/nonrelay-95-dim6-acceptance.json",
+      "matrix_sha256": "366c06494be75395fb15bb473146cb35861d87161c2426ee381524a577d4b390",
+      "runtime_tests_executed": false,
+      "existing_OpenAiMami": 54,
+      "new_OpenAiMami": 41
+    }
+  },
+  "blockers": [
+    "live_reference=false; runtime tests and live application parity not executed",
+    "Relay excluded per intermediate/aimami/1.2.8/scope-amendment-128.json",
+    "custom_instructions×5 true_gap_no_backend_handler; do_not_implement",
+    "Historical non-command/background leaves outside the 95-command denominator; not-full-app"
+  ],
+  "false_wall_or_accepted_unknown": {
+    "false_wall_promoted": 0,
+    "accepted_unknown_promoted": 0,
+    "genuine_ceiling_promoted": 0
+  },
+  "no_gate_promotion": false,
+  "closeout_readiness": {
+    "readiness": true,
+    "delta_applicable": false,
+    "applicability": "not_applicable_non_delta_full_baseline",
+    "artifact": "raw/aimami/1.2.8/windows-x64/backend/reduce/diff-readiness-report.json",
+    "artifact_sha256": "be2daec5d7533085de0db9998c9fac06795ecd68a83d51cd715c78ecb70bb5f3"
+  },
+  "fresh_live_recheck": {
+    "observed_at_utc": "2026-12-14T23:40:32Z",
+    "ida_instance": "win:13337",
+    "server_health": {
+      "status": "ok",
+      "module": "AiMaMi 1.2.8 win64.exe",
+      "idb_path": "<内部存储>/\\\\AiMaMi 1.2.8 win64.exe.i64",
+      "hexrays_ready": true
+    },
+    "input_sha256": "20b584ad28f5eb2bc5f3a6f8ca9bad0b1e4a297a2437fc90728f30b912652546",
+    "input_size_bytes": 39719936,
+    "function_count": 117056,
+    "codexmate_lib_function_count": 1061,
+    "saved_function_universe": 116836,
+    "function_count_delta_live_minus_saved": 220,
+    "prior_package_live_function_count": 117055,
+    "prior_package_unassigned_live_codexmate_count": 169,
+    "unassigned_live_codexmate_recomputed": false,
+    "unassigned_live_codexmate_status": "Unknown_pending_same_snapshot_EA_set_reconciliation",
+    "method": "IDA py_eval Functions() and recursive DIRTREE_FUNCS traversal; read-only"
+  },
+  "closeout_reconciliation": {
+    "report": "raw/aimami/1.2.8/windows-x64/backend/reduce/windows-closeout-report.json",
+    "report_sha256": "c04db7a58ed1098124d623f1f78d8c6220969eeb1fd02200ec103d2d53f4e42c",
+    "idb_save_roots_reconciled": 841,
+    "active_claim_after_status_correction": 0,
+    "root_task_plan_unscoped_positive_gate_neutralized": true
+  },
+  "amendments": [
+    {
+      "date": "2026-12-17",
+      "session": "<审计会话>",
+      "task_id": "<审计会话>",
+      "round": "canonical-corrections-128",
+      "amended_at": "2026-12-17T17:04:45Z",
+      "trigger": "review-rerun-local-128 + review-rerun-adversarial-128 + grounded-rerun-128 confirmed canonical stale pointers and requested same-owner correction",
+      "change": [
+        "前端 trigger-proof 旧 85/43 stale 指针改为 128 全量，明确 114 production_reachable / 12 definition_only / 2 localStorage keys",
+        "补 OAuth dynamic kind=m 可达、manual/feedback 双路径、switch_account definition_only 与 switch_account_and_restart_codex UI 可达",
+        "通知条目行号 329384 订正为 29384",
+        "macOS load_relay_state 现场语义订正为 tag==3 -> CoreError::Display -> 错误信封，tag!=3 -> success",
+        "Windows 补 backend-only/native-without-frontend 六项、outside-legacy/native registration 七项、5 true gaps 与 A/B/C/D verdicts",
+        "Windows 补 0x14005ec80 的 335637B / 54743 instructions / 9106 blocks / 216 jumps blockwise evidence",
+        "Windows 分离历史 4544 aggregate-only 与当前 4694 matching root-terminal pairs",
+        "Windows 并列 117055 manifest / 117056 closeout / 117288 native-angles 三个 function census",
+        "补 gate recheck pseudocode_count=0 与 pseudocode-manifest-missing",
+        "终稿补 5 项历史缺陷覆盖与本轮全部 remaining",
+        "所有修改使用 append-only amendment 叙述，保留旧结论与历史 locator",
+        "不修改 status、任何 gate 布尔值、queue、dim6 或 live_reference，不写 ACK/DONE consumer execution"
+      ],
+      "evidence": [
+        {
+          "id": "frontend-trigger-full",
+          "path": "intermediate/aimami/1.2.8/macos-arm64/frontend/trigger-proof-complete.jsonl",
+          "locator": "lines 1-128; rows=128; reachable=114; definition_only=12; localStorage=2",
+          "sha256": "240a76bfc0b7f58b564dca65c9ae30f710be9afe7df4a894acb0700006dfb5d0"
+        },
+        {
+          "id": "frontend-conflict-table",
+          "path": "intermediate/aimami/1.2.8/macos-arm64/frontend/control-anchors-shell.jsonl + trigger-proof-complete.jsonl + raw/.../accounts-frontend.md",
+          "locator": "shell line 20; trigger lines 120-121,125; accounts lines 64-68,95-102",
+          "sha256": "see source_evidence records"
+        },
+        {
+          "id": "relay-tag-branch",
+          "path": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/relay-wrappers/ida/pseudocode/commands_relay_load_relay_state_hb2b8bcd7a2ff484f__0x1005a7c40.c",
+          "locator": "lines 22-47; v6==3 error and v6!=3 success",
+          "sha256": "4553266572a55d7c8dd38f26c1c2e3e578f5f1b41e592bf0be32a0b1c4ae1985"
+        },
+        {
+          "id": "notification-anchor",
+          "path": "intermediate/aimami/1.2.8/macos-arm64/frontend/control-anchors-shell.jsonl",
+          "locator": "line 20; actual_anchor.start=29384; original_anchor.line=329384",
+          "sha256": "729b4eabdf66606986b9eb9d1e6aa0cf1a45d23469ed9c5b1106b48129e8bd87"
+        },
+        {
+          "id": "windows-native-angles",
+          "path": "intermediate/aimami/1.2.8/windows-x64/native-angles.json",
+          "locator": "angle B/C/D and function census 117288",
+          "sha256": "7f3071b294158e5c65c1c37fdb0c747fe012dad2e1427e2c20a7a6ccff2d90f5"
+        },
+        {
+          "id": "windows-oversized",
+          "path": "raw/aimami/1.2.8/windows-x64/backend/deep/supplementary/summary.json + raw/.../platform-behavior.json",
+          "locator": "0x14005ec80, 335637B, 54743 instructions, 9106 blocks, 216 jumps",
+          "sha256": "91457234760937f130b556056f816606422871593efed69aa3e667b6ad311433"
+        },
+        {
+          "id": "windows-provenance",
+          "path": "intermediate/aimami/1.2.8/windows-x64/account-record-provenance-check.json + raw/.../angle-calltree-grounded.json",
+          "locator": "historical aggregate 4544; current replay pairs 4694",
+          "sha256": "1df85c69d5fd3fc7e5d848093c3fa390f1c4a07b9370d6a1c50ad53fc5cecca3"
+        },
+        {
+          "id": "windows-gate-recheck",
+          "path": "intermediate/aimami/1.2.8/windows-reconciliation.json",
+          "locator": "gate_rechecked.pseudocode_count=0; warning=pseudocode-manifest-missing",
+          "sha256": "8e5ac1ef73d9416c60a9f13c920862fddb3dbcd107605404423f53d4f952cec6"
+        },
+        {
+          "id": "historical-defects",
+          "path": "internal-reverse/audits/COVERAGE-FINAL-1.2.8.md",
+          "locator": "five historical defect rows and this amendment",
+          "sha256": null
+        }
+      ],
+      "gate_effect": {
+        "consumerStartReady": false,
+        "strictImplementationUse": false,
+        "readyToImplement": false,
+        "implementation_use": false,
+        "gate_accepted": false,
+        "full_leaf_100": false,
+        "dim6": null,
+        "live_reference": null,
+        "changed_by_this_amendment": false
+      },
+      "owner_matrix": {
+        "label": "canonical-corrections-128",
+        "target_paths": [
+          "<内部存储>/internal-reverse/audits/macos-1.2.8-baseline/README.md",
+          "<内部存储>/internal-reverse/audits/macos-1.2.8-baseline/AI.md",
+          "<内部存储>/internal-reverse/audits/macos-1.2.8-baseline/SYSTEM-DIFF.md",
+          "<内部存储>/internal-reverse/audits/macos-1.2.8-baseline/manifest.json",
+          "<内部存储>/internal-reverse/audits/macos-1.2.8-baseline/gate-report.json",
+          "<内部存储>/internal-reverse/audits/macos-1.2.8-baseline/data/task-plan.json",
+          "<内部存储>/internal-reverse/audits/macos-1.2.8-baseline/data/producer-ledger.json",
+          "<内部存储>/internal-reverse/audits/windows-1.2.8-baseline/README.md",
+          "<内部存储>/internal-reverse/audits/windows-1.2.8-baseline/AI.md",
+          "<内部存储>/internal-reverse/audits/windows-1.2.8-baseline/SYSTEM-DIFF.md",
+          "<内部存储>/internal-reverse/audits/windows-1.2.8-baseline/manifest.json",
+          "<内部存储>/internal-reverse/audits/windows-1.2.8-baseline/gate-report.json",
+          "<内部存储>/internal-reverse/audits/windows-1.2.8-baseline/data/task-plan.json",
+          "<内部存储>/internal-reverse/audits/windows-1.2.8-baseline/data/producer-ledger.json",
+          "<内部存储>/internal-reverse/audits/BASELINE-FINAL-1.2.8.md",
+          "<内部存储>/internal-reverse/audits/COVERAGE-FINAL-1.2.8.md"
+        ],
+        "canonical_scope": "same-owner additive amendment of macOS/Windows 1.2.8 consumer bundles and two final audits",
+        "current_producer": "Claude",
+        "machine": "<本地机器>",
+        "session": "<审计会话>",
+        "task_id": "<审计会话>",
+        "source_index_lines": {
+          "root_INDEX": "2180-2252",
+          "internal_reverse_INDEX": "541-560"
+        },
+        "source_task_plan": "<内部存储>/internal-reverse/task-plan.json:12635",
+        "source_status": "<内部存储>/internal-reverse/REVERSE-STATUS.md:9194",
+        "active_claim_readback": {
+          "status": "in-progress",
+          "overall_done": false,
+          "workflow_run_id": "<审计会话>",
+          "label": "coord-128",
+          "producer": "Claude",
+          "machine": "<本地机器>",
+          "session": "<审计会话>"
+        },
+        "allowed_write_mode": "same-owner canonical additive amendment, append-only narrative, no takeover",
+        "collision_status": "NONE",
+        "takeover_token": "N/A",
+        "rules_and_dual_entries_verified": true,
+        "prewrite": {
+          "hostname": "<本地机器>",
+          "mount": "smbfs <内部存储>",
+          "shared_root": "<内部存储>",
+          "root_entry_exists": true,
+          "platform_entries_exist": {
+            "macos-arm64": true,
+            "windows-x64": true
+          },
+          "collision_files": {
+            "<内部存储>/INDEX.jsonl": {
+              "nul_bytes": 0,
+              "label_hits": 0,
+              "session_hits": 135
+            },
+            "<内部存储>/internal-reverse/INDEX.jsonl": {
+              "nul_bytes": 0,
+              "label_hits": 0,
+              "session_hits": 164
+            },
+            "<内部存储>/internal-reverse/task-plan.json": {
+              "nul_bytes": 0,
+              "label_hits": 0,
+              "session_hits": 30
+            },
+            "<内部存储>/internal-reverse/REVERSE-STATUS.md": {
+              "nul_bytes": 0,
+              "label_hits": 0,
+              "session_hits": 22
+            },
+            "<内部存储>/internal-reverse/AI-EXECUTION-QUEUE.md": {
+              "nul_bytes": 0,
+              "label_hits": 0,
+              "session_hits": 2
+            }
+          },
+          "target_paths_preexisted": true,
+          "correction_log_preexisted": false
+        }
+      },
+      "platform": "windows-x64",
+      "amended_files": {
+        "internal-reverse/audits/macos-1.2.8-baseline/README.md": {
+          "before_sha256": "32ebf4b1e9665952d8d570a53b5a4cb1889823813e286c0140e182185e7bcc51",
+          "before_bytes": 13742,
+          "after_sha256": "486af41961785e717890601d0ac30119ce90b716947bca7c1cdbce51047ee221",
+          "after_bytes": 17064
+        },
+        "internal-reverse/audits/macos-1.2.8-baseline/AI.md": {
+          "before_sha256": "7ac6f427e31f744c9098c60d8e3e2fc9f8dd1d2a27db0d4af44c84855476a423",
+          "before_bytes": 24775,
+          "after_sha256": "764dd49d8207b4d78e52738b2da1f192d5df4763ad634250b5ddcd897309b8bd",
+          "after_bytes": 28097
+        },
+        "internal-reverse/audits/macos-1.2.8-baseline/SYSTEM-DIFF.md": {
+          "before_sha256": "83be60c8081ccbebc117c573bfd4c90c7d3a883ac8be5dc94b0c82baf29bd6a2",
+          "before_bytes": 18631,
+          "after_sha256": "ac312ad3481eaa08a5cf4abd444f057cd8a313f6a3e6f61b497edac48a831b02",
+          "after_bytes": 21953
+        },
+        "internal-reverse/audits/macos-1.2.8-baseline/data/task-plan.json": {
+          "before_sha256": "bec1e7aa27b0b659f3b2a34437514bcca4ea639ad380f35afde793c2290868ad",
+          "before_bytes": 19585,
+          "after_sha256": "266665aaccd3603740d9b7ece86260435fedf96b8170ed879c106c7efb6f077e",
+          "after_bytes": 29530
+        },
+        "internal-reverse/audits/macos-1.2.8-baseline/data/producer-ledger.json": {
+          "before_sha256": "06d34c6ea752f2f0abb4516473350c6d604d02cbb0a223448226434f758abe9a",
+          "before_bytes": 38285,
+          "after_sha256": "0e5e7c5c69c2c0441d7335a577d3dd4745ce7c2377e1c59d4a31823b160c2db9",
+          "after_bytes": 45808
+        },
+        "internal-reverse/audits/windows-1.2.8-baseline/README.md": {
+          "before_sha256": "9f14a76f47e99a5ce11a4d501f2f186ca5c0710b916a32369db174b57e7690cb",
+          "before_bytes": 1828,
+          "after_sha256": "aa3174c2f2478f16ad6e959e76c1ce33ceada09d5706d3bd96a27f5d5bf652dc",
+          "after_bytes": 5847
+        },
+        "internal-reverse/audits/windows-1.2.8-baseline/AI.md": {
+          "before_sha256": "8e245e50e92b55735be20d749170b3fced1f616a030a5573be08e6761e0e617d",
+          "before_bytes": 2432,
+          "after_sha256": "78ebf7eb30ed161cb88505185f3dd2e359061768c7d847ba84edb0ae3cc19f57",
+          "after_bytes": 6451
+        },
+        "internal-reverse/audits/windows-1.2.8-baseline/SYSTEM-DIFF.md": {
+          "before_sha256": "e2b00379bc0d7688841c2bc8730046c8918f3b430ed98f101eba619e4f44174b",
+          "before_bytes": 8482,
+          "after_sha256": "60a3ee9e4bc71a346d34c6d5a478f432580758f1339999af8fa81d17b1543fb1",
+          "after_bytes": 12501
+        },
+        "internal-reverse/audits/windows-1.2.8-baseline/data/task-plan.json": {
+          "before_sha256": "193deadcb93c756f3898dcb30ad88426af4cd48db51492cc706c10ff24e564db",
+          "before_bytes": 3925,
+          "after_sha256": "ae6ed0ef3438d83d632ceb5d1397da5c331ebeda54e1bf80162624dee2eff855",
+          "after_bytes": 12315
+        },
+        "internal-reverse/audits/windows-1.2.8-baseline/data/producer-ledger.json": {
+          "before_sha256": "c39f0366b278c72ef31253e04513fd7b7fa5254e897e4a7f16da2d9fd9d1e43b",
+          "before_bytes": 1572,
+          "after_sha256": "d59a20233af64d6e355a56fc47abf9fac3bfeee0b0be38912034ae3fd5cef89a",
+          "after_bytes": 7078
+        },
+        "internal-reverse/audits/BASELINE-FINAL-1.2.8.md": {
+          "before_sha256": "4c8c9404a1b18b0a06da23b8cefe70deb3f04ca0538f6abd32511bcbb1a6c10b",
+          "before_bytes": 24933,
+          "after_sha256": "a5917391e6fe6f95396ee6d5ce1e26c02eb2ed9d16b4d031da5b024b0130c543",
+          "after_bytes": 27667
+        },
+        "internal-reverse/audits/COVERAGE-FINAL-1.2.8.md": {
+          "before_sha256": "35e59157f1f233662522613693ff4a3fef2ed19eba614999f13c02823f9991ed",
+          "before_bytes": 27118,
+          "after_sha256": "c5fe1c16101905b34dc0ce36e4cbab6b3b417e66cf850c9a45a949db90c8b572",
+          "after_bytes": 29097
+        },
+        "internal-reverse/audits/windows-1.2.8-baseline/manifest.json": {
+          "before_sha256": "4e13c2aca8275865d44ea8c4d53586c8a510ea9cf6016ed78b7f680b27c55204",
+          "before_bytes": 11806,
+          "after_sha256": null,
+          "after_bytes": null,
+          "after_sha256_recorded_externally": "<内部存储>/intermediate/aimami/1.2.8/canonical-corrections-128.json"
+        },
+        "internal-reverse/audits/windows-1.2.8-baseline/gate-report.json": {
+          "before_sha256": "fec2cf0824287d247fc5ed250f2a1bda1e98aae72ad24c0b8bf16c334557c8b7",
+          "before_bytes": 4445,
+          "after_sha256": null,
+          "after_bytes": null,
+          "after_sha256_recorded_externally": "<内部存储>/intermediate/aimami/1.2.8/canonical-corrections-128.json"
+        }
+      },
+      "self_hash_note": "本文件自身 after_sha256 不能嵌入自身内容，最终值见 canonical-corrections-128.json final_files。"
+    },
+    {
+      "phase": "Phase 4-B Tier-5",
+      "at_utc": "2026-12-31T11:12:07.832084+00:00",
+      "user_directive": "补齐至少要到第 5 档。",
+      "session": "<审计会话>",
+      "run_id": "<审计会话>",
+      "task_id": "<审计会话>",
+      "machine": "<本地机器>",
+      "takeover_token": "<审计会话>",
+      "dim6_matrix_sha256": "366c06494be75395fb15bb473146cb35861d87161c2426ee381524a577d4b390",
+      "consumer_gate_eval_sha256": "370f0b7de150b427c7d1747eb68960600f07229bc46e8df3616a8c8d4fe9a6a1",
+      "ida_calls": 0,
+      "idb_mutations": 0,
+      "idb_save": 0,
+      "independent_review_status": "awaiting_p4c",
+      "runtime_tests_executed": false,
+      "allowedImplementationMode": "reverse_guided_six_dim_static_accepted_no_live_parity_claim",
+      "consumerStartReady": true,
+      "strictImplementationUse": true,
+      "readyToImplement": true,
+      "implementation_use": true,
+      "gate_accepted": true,
+      "full_leaf_100": false,
+      "full_leaf_100_definition_v2": false,
+      "live_reference": false,
+      "overall_done": false,
+      "dim6": "PASS_STATIC_ACCEPTANCE_MAPPING",
+      "command_scope_95_six_dim_closed": true,
+      "official_verifier_pass_report": {
+        "path": "<内部存储>/intermediate/aimami/1.2.8/gate-verify-win-nonrelay95-pass.json",
+        "bytes": 3964,
+        "sha256": "18007d5bd3a3e36b50cbf4fbab54b54e33228df57eb738afeadc8f6de08336e0"
+      },
+      "historical_phase3_full_app_consumer_layout_verifier": {
+        "command": "python3 <本地路径>/.gemini/config/skills/rust-reverse-pipeline/scripts/verify_reverse_gate.py --evidence <内部存储>/internal-reverse/audits/windows-1.2.8-baseline --scope full-app --implementation-targets <内部存储>/intermediate/aimami/1.2.8/nonrelay-95-targets.txt --out <内部存储>/intermediate/aimami/1.2.8/gate-verify-win-raw.json",
+        "exit_code": 1,
+        "raw_report": {
+          "path": "intermediate/aimami/1.2.8/gate-verify-win-raw.json",
+          "bytes": 50559,
+          "sha256": "c70420e0d3a381771bd48ed2528fe59422b2c0acddadb966393b7d4d4e89bc1a",
+          "lines": 376
+        },
+        "input_manifest": {
+          "path": "internal-reverse/audits/windows-1.2.8-baseline/manifest.json",
+          "bytes": 44349,
+          "sha256": "23e51649f1eda71678c12f790302d357953969e6179e2b1a1f4ed80b55283717",
+          "lines": 931
+        },
+        "verdict": "fail",
+        "failure_count": 231,
+        "warning_count": 1,
+        "failure_categories": {
+          "required-file-missing-or-empty": 12,
+          "required-file-missing": 6,
+          "version-baseline-binary-sha-missing": 1,
+          "manifest-json-missing-keys": 1,
+          "manifest-json-scope-mismatch": 1,
+          "manifest-json-binary-format-invalid": 1,
+          "manifest-json-implementation-targets-empty": 1,
+          "required-stage-missing-ok": 12,
+          "evidence-md-too-small": 1,
+          "evidence-section-missing": 3,
+          "ipc-contracts-empty": 1,
+          "frontend-control-flow-missing": 95,
+          "call-tree-missing": 95,
+          "interfaces-empty": 1
+        },
+        "note": "Official unmodified verifier run after M1/M2/L1/L2 corrections and preliminary bundle manifest refresh; input_manifest records the exact run-input snapshot, before final result/pointer SHA sealing. No gate promotion."
+      }
+    },
+    {
+      "phase": "Phase 4-D final seal",
+      "at_utc": "2026-12-31T11:38:40.568220+00:00",
+      "session": "<审计会话>",
+      "run_id": "<审计会话>",
+      "task_id": "<审计会话>",
+      "machine": "<本地机器>",
+      "takeover_token": "<审计会话>",
+      "independent_review_task": "<审计会话>",
+      "verdict": "APPROVE",
+      "findings": {
+        "high": 0,
+        "medium": 0,
+        "informational_low_retained": 2
+      },
+      "review_files": [
+        {
+          "path": "internal-reverse/audits/macos-1.2.8-baseline/reviews/AGENT.md",
+          "bytes": 60380,
+          "sha256": "c9f34811eee1ed2549428c0533c4ff6d0ec9975b326ea1928dfed2eba7bcbbf0"
+        },
+        {
+          "path": "internal-reverse/audits/macos-1.2.8-baseline/reviews/CROSS-REVIEW.md",
+          "bytes": 38711,
+          "sha256": "ba2ba706e333638274fe0cb44b911bef5b2ad6c83112e2b97c7cbebcbc8a3af6"
+        },
+        {
+          "path": "internal-reverse/audits/windows-1.2.8-baseline/reviews/AGENT.md",
+          "bytes": 37471,
+          "sha256": "19483a167639e1337496991c8d1011b30829a8bbbb2029b67be30259288edddd"
+        },
+        {
+          "path": "internal-reverse/audits/windows-1.2.8-baseline/reviews/CROSS-REVIEW.md",
+          "bytes": 39179,
+          "sha256": "46b477f164a61ca5315e0cccd44356baea104e8f1717dfe04707bcddf2d5013f"
+        }
+      ],
+      "note": "Independent APPROVE recorded; all gate booleans and retained scope boundaries unchanged."
+    }
+  ],
+  "evidence_pointers": [
+    {
+      "label": "canonical-corrections-128",
+      "items": [
+        {
+          "id": "frontend-trigger-full",
+          "path": "intermediate/aimami/1.2.8/macos-arm64/frontend/trigger-proof-complete.jsonl",
+          "locator": "lines 1-128; rows=128; reachable=114; definition_only=12; localStorage=2",
+          "sha256": "240a76bfc0b7f58b564dca65c9ae30f710be9afe7df4a894acb0700006dfb5d0"
+        },
+        {
+          "id": "frontend-conflict-table",
+          "path": "intermediate/aimami/1.2.8/macos-arm64/frontend/control-anchors-shell.jsonl + trigger-proof-complete.jsonl + raw/.../accounts-frontend.md",
+          "locator": "shell line 20; trigger lines 120-121,125; accounts lines 64-68,95-102",
+          "sha256": "see source_evidence records"
+        },
+        {
+          "id": "relay-tag-branch",
+          "path": "raw/aimami/1.2.8/macos-arm64/backend/supplementary/relay-wrappers/ida/pseudocode/commands_relay_load_relay_state_hb2b8bcd7a2ff484f__0x1005a7c40.c",
+          "locator": "lines 22-47; v6==3 error and v6!=3 success",
+          "sha256": "4553266572a55d7c8dd38f26c1c2e3e578f5f1b41e592bf0be32a0b1c4ae1985"
+        },
+        {
+          "id": "notification-anchor",
+          "path": "intermediate/aimami/1.2.8/macos-arm64/frontend/control-anchors-shell.jsonl",
+          "locator": "line 20; actual_anchor.start=29384; original_anchor.line=329384",
+          "sha256": "729b4eabdf66606986b9eb9d1e6aa0cf1a45d23469ed9c5b1106b48129e8bd87"
+        },
+        {
+          "id": "windows-native-angles",
+          "path": "intermediate/aimami/1.2.8/windows-x64/native-angles.json",
+          "locator": "angle B/C/D and function census 117288",
+          "sha256": "7f3071b294158e5c65c1c37fdb0c747fe012dad2e1427e2c20a7a6ccff2d90f5"
+        },
+        {
+          "id": "windows-oversized",
+          "path": "raw/aimami/1.2.8/windows-x64/backend/deep/supplementary/summary.json + raw/.../platform-behavior.json",
+          "locator": "0x14005ec80, 335637B, 54743 instructions, 9106 blocks, 216 jumps",
+          "sha256": "91457234760937f130b556056f816606422871593efed69aa3e667b6ad311433"
+        },
+        {
+          "id": "windows-provenance",
+          "path": "intermediate/aimami/1.2.8/windows-x64/account-record-provenance-check.json + raw/.../angle-calltree-grounded.json",
+          "locator": "historical aggregate 4544; current replay pairs 4694",
+          "sha256": "1df85c69d5fd3fc7e5d848093c3fa390f1c4a07b9370d6a1c50ad53fc5cecca3"
+        },
+        {
+          "id": "windows-gate-recheck",
+          "path": "intermediate/aimami/1.2.8/windows-reconciliation.json",
+          "locator": "gate_rechecked.pseudocode_count=0; warning=pseudocode-manifest-missing",
+          "sha256": "8e5ac1ef73d9416c60a9f13c920862fddb3dbcd107605404423f53d4f952cec6"
+        },
+        {
+          "id": "historical-defects",
+          "path": "internal-reverse/audits/COVERAGE-FINAL-1.2.8.md",
+          "locator": "five historical defect rows and this amendment",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "label": "post-update-verification-and-corrected-contracts",
+      "items": [
+        {
+          "path": "intermediate/aimami/1.2.8/gate-verify-mac-raw.json",
+          "bytes": 50557,
+          "sha256": "4eb30e8822c663cc79f16d303aeeef5bda91db88d9733dd558998d23f4421984",
+          "lines": 376,
+          "exit_code": 1,
+          "failure_count": 231,
+          "warning_count": 1
+        },
+        {
+          "path": "intermediate/aimami/1.2.8/gate-verify-win-raw.json",
+          "bytes": 50559,
+          "sha256": "c70420e0d3a381771bd48ed2528fe59422b2c0acddadb966393b7d4d4e89bc1a",
+          "lines": 376,
+          "exit_code": 1,
+          "failure_count": 231,
+          "warning_count": 1
+        },
+        {
+          "path": "intermediate/aimami/1.2.8/macos-arm64/nonrelay-95-reconciled.json",
+          "bytes": 1519217,
+          "sha256": "b6fb2ddbf1ab66be3ef278016f21b220e46c09410505f72da79d010f78f9beea",
+          "lines": 24503
+        }
+      ]
+    }
+  ],
+  "worker_session": "<审计会话>",
+  "run_id": "<审计会话>",
+  "machine": "<本地机器>",
+  "producer": "<审计会话>",
+  "takeover_token": "<审计会话>",
+  "produced_at": "2026-12-31T07:29:30.245583+00:00",
+  "dim6": "PASS_STATIC_ACCEPTANCE_MAPPING",
+  "live_reference": false,
+  "unknowns": [
+    "live_reference=false; runtime tests and live application parity not executed",
+    "Relay excluded per intermediate/aimami/1.2.8/scope-amendment-128.json",
+    "custom_instructions×5 true_gap_no_backend_handler; do_not_implement",
+    "Historical non-command/background leaves outside the 95-command denominator; not-full-app"
+  ],
+  "coverage": {
+    "production_commands": 95,
+    "closed_static": 95,
+    "macos_closed_static": 95,
+    "windows_closed_static": 95,
+    "shared_frontend_assets": 49,
+    "defined_only": 12,
+    "local_storage_keys": 2,
+    "relay_excluded": true,
+    "noncommand_background_leaves": "outside 95-command denominator",
+    "fullAppCoverageStatus": "not-full-app"
+  },
+  "current_closeout": {
+    "status": "GATE_ACCEPTED_NONRELAY_95_DUAL_PLATFORM_128",
+    "scope": "95 production nonrelay commands only",
+    "completed_nonrelay_utc": "2026-12-31T07:29:30.245583+00:00",
+    "overall_done": false,
+    "gate": {
+      "consumerStartReady": true,
+      "strictImplementationUse": true,
+      "readyToImplement": true,
+      "implementation_use": true,
+      "gate_accepted": true,
+      "full_leaf_100": false,
+      "full_leaf_100_definition_v2": false,
+      "dim6": "PASS_STATIC_ACCEPTANCE_MAPPING",
+      "live_reference": false,
+      "overall_done": false,
+      "command_scope_95_six_dim_closed": true
+    },
+    "windows_idb": {
+      "target_eas": 186,
+      "written_eas": 186,
+      "skipped_non_func_eas": 0,
+      "failed_eas": 0,
+      "moved_to_codexmate_lib": 79,
+      "already_in_codexmate_lib": 107,
+      "readback_mismatch_count": 0,
+      "max_line_utf8_bytes": 880,
+      "vibe_count": 0,
+      "total_funcs": 117343,
+      "dirtree_dirs_count": 146,
+      "codexmate_lib_funcs_after": 1162,
+      "root_funcs": 116181
+    },
+    "idb_saved_bytes": 999622967,
+    "review": "awaiting Phase 4-C independent adversarial review",
+    "independent_review_status": "awaiting_p4c"
+  },
+  "resolved_blockers": [
+    {
+      "id": "①",
+      "resolution": "Windows zero-evidence blocker superseded by Phase 1 95/95 CLOSED_STATIC plus Phase 2 186/186 EA writeback/save receipt",
+      "source": "intermediate/aimami/1.2.8/windows-x64/idb-nonrelay-writeback-receipt.json"
+    },
+    {
+      "id": "⑤",
+      "resolution": "Relay 877/1039 historical structural evidence excluded from current denominator, not repaired; protected Relay artifacts unchanged",
+      "source": "intermediate/aimami/1.2.8/scope-amendment-128.json"
+    },
+    {
+      "id": "windows-static-contracts",
+      "resolution": "95-command DTO/error/autostart/path expansion/marker/env static closure; historical background leaves outside denominator, no highest gate promotion"
+    }
+  ],
+  "fullAppCoverageStatus": "not-full-app",
+  "gate_script_result": {
+    "command": "python3 <本地路径>/.gemini/config/skills/rust-reverse-pipeline/scripts/verify_reverse_gate.py --evidence <内部存储>/intermediate/aimami/1.2.8/windows-x64/nonrelay-95-gate-bundle --scope feature --implementation-targets <内部存储>/intermediate/aimami/1.2.8/nonrelay-95-targets.txt --require-pseudocode --min-pseudocode-count 95",
+    "exit_code": 0,
+    "status": "pass",
+    "failure_count": 0,
+    "warning_count": 0,
+    "pseudocode_count": 95,
+    "stdout_sha256": "18007d5bd3a3e36b50cbf4fbab54b54e33228df57eb738afeadc8f6de08336e0",
+    "verdict": "pass",
+    "raw_report": {
+      "path": "intermediate/aimami/1.2.8/gate-verify-win-nonrelay95-pass.json",
+      "bytes": 3964,
+      "sha256": "18007d5bd3a3e36b50cbf4fbab54b54e33228df57eb738afeadc8f6de08336e0"
+    },
+    "note": "Unmodified official verifier, feature scope, require-pseudocode, minimum 95. Phase 3 full-app consumer-layout run retained in the Phase 4 amendment as historical context."
+  },
+  "independent_review_pending": false,
+  "consumerStartReady": true,
+  "strictImplementationUse": true,
+  "readyToImplement": true,
+  "implementation_use": true,
+  "gate_accepted": true,
+  "full_leaf_100": false,
+  "full_leaf_100_definition_v2": false,
+  "current_metadata_note": "Current 2026-12-31 nonrelay closure overrides historical pre-12/18 blockers and prior broad universes; old amendments/fresh_live_recheck/root counts are historical, not a new live observation.",
+  "overall_done": false,
+  "command_scope_95_six_dim_closed": true,
+  "independent_review_status": "approved",
+  "allowedImplementationMode": "reverse_guided_six_dim_static_accepted_no_live_parity_claim",
+  "gate_scope": "95 non-Relay production commands (independent same-platform static + official verify_reverse_gate.py PASS + dim6 static OpenAiMami acceptance mapping)",
+  "status_note": "Phase 4 Tier-5: 95 commands; PASS_STATIC_ACCEPTANCE_MAPPING; independent_review_status=awaiting_p4c; runtime_tests_executed=false.",
+  "consumer_action": "95 non-Relay commands readyToImplement; reverse_guided_six_dim_static_accepted_no_live_parity_claim; custom_instructions x5 do_not_implement.",
+  "gate_basis": "Same-platform static command-level dim1-5 official verifier PASS plus explicitly accepted dim6 static acceptance mapping; not a full-app or live parity claim.",
+  "dimensions_basis_note": "Current Phase 4 values supersede prior Phase 3 dim6 BLANK and consumer-layout verifier failure; historical evidence and amendments retained."
+}

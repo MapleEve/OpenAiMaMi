@@ -1,0 +1,83 @@
+{
+  "schema": "c5cm.aimami.frontend.restoration.report.v1",
+  "label": "fe-anchor-merge",
+  "task_id": "<审计会话>",
+  "session": "<审计会话>",
+  "machine": "<本地机器>",
+  "produced_at": "2026-12-15T05:35:42Z",
+  "scope_executed": "1.2.8 共用前端逐字节、逐页正向还原（单份处理共用构建）；原件保原始目录与可加载引用关系；三种状态区分——发布资源逐字节（dumped 原件）/ 派生 JS（beautified prettier 解码副本，非原件）/ 交互文档（pages/ 逐页材料 + 组机读控制流档）",
+  "steps": [
+    {
+      "step": "smb_preflight",
+      "result": "PASS",
+      "detail": "mount -t smbfs 实认 //…@<本地机器>/internal-history 挂于 <内部存储>/ AGENTS.md+CLAUDE.md）在场"
+    },
+    {
+      "step": "soT_and_claim_check",
+      "result": "PASS",
+      "detail": "REVERSE-STATUS L9194 CLAIM（2026-12-15 共用前端 haiku + 双端后端 opus 并行，status in-progress）；task-plan 顶层键在案；PREWRITE owner=本 session，四产物与 pages/ exclusive-create（写前实测不存在，collision=NONE）"
+    },
+    {
+      "step": "byte_integrity",
+      "result": "PASS",
+      "detail": "49 实物文件重算 sha256（2,307,814 B）；与 win dumped 逐文件比对 47 同哈希；index.html 直引 entry+css；47 assets 全被 js 字符串引用；dangling=0 / orphan=0；8 页面 chunk 重算哈希与 ui-pages 登记值一致"
+    },
+    {
+      "step": "enumeration_sot",
+      "result": "PASS",
+      "detail": "以 win ui-pages.json（新扫）为共用枚举真源；监督订正采纳：counts.dialogs=53 为原始求和、dialogs_unique=51（42+8+1）；surfaces 12 / widgets 3 / embedded_bodies 10 嵌套明细真实存在，gap-6 顶层缺失判断不采"
+    },
+    {
+      "step": "per_page_docs",
+      "result": "PASS",
+      "detail": "pages/ 10 文件（README 索引 + 壳层 + 8 页），含每页组件/挂载/子视图/对话框/状态键/i18n/命令映射与 beautified 行号锚点；监督点名两处真实调用已核证并写入 accounts §4 与 overview §4-5"
+    },
+    {
+      "step": "products",
+      "result": "PASS",
+      "detail": "frontend-byte-ledger.jsonl / page-inventory.jsonl / frontend-complete-manifest.json / frontend-restoration-report.json exclusive-create 落盘"
+    },
+    {
+      "step": "fe_anchor_merge",
+      "result": "PASS",
+      "detail": "五组 fe-anchor 修订稿（accounts/overview/mcp-skills/sessions-settings/shell-relay-maintenance，各配机读 jsonl）核验后拆分并入 pages/：锚点抽查 12/12 命中实际 beautified 内容、5 组 jsonl 解析 0 错、引用路径全存在；14 份 prep 备份 MD5 回读一致后原子订正；ledger L51–L91 路径补 frontend/ + 层名改 decoded_derived；L114–L123 与 manifest artifacts 哈希重算回读；page-inventory 核对后原样保留"
+    }
+  ],
+  "full_restoration": {
+    "verdict": "full_restoration",
+    "criteria": [
+      "C1 资产闭合：49 实物文件全量在盘，内嵌引用互指闭合（dangling=0，orphan=0）",
+      "C2 共用构建闭合：47 assets 双端逐字节同哈希，2 个 CR 差异文件逐一定位且删 CR 后相等",
+      "C3 页面闭合：8 路由 + 1 lazy 面板（6 页签 + 时间范围链）+ 21 子视图 + 53 对话框条目（51 去重）+ 12 surfaces + 3 widgets + 10 内嵌主体，全部有真实文件定位与行号锚点",
+      "C4 命令闭环：127 CCF 命令 / 111 合同 / 125 提取候选（含 5 个零调用点死包装器，真实可达分母 120）逐页映射落档；另 +1 补登（mutate_antigravity_accounts）+2 localStorage 本地键 = 128 对象与 control-flow-conditions.jsonl 一一对应；85 对象已有逐行触发证明（trigger-proof.jsonl），43 对象因 trigger-proof-1.jsonl 缺失标记未证",
+      "OpenAiMami 逐页可读材料：pages/ 10 册落盘，1.2.3 结构对齐，页级引用丢失问题（gap-8）由本材料集补足本体"
+    ],
+    "not_restorable": "构建前源码（无 sourcemap：source-maps.txt 实为 1 B 空行、source-map-recovered.jsonl 0 字节）不可还原，不杜撰；已登记为事实而非缺口",
+    "supervised_corrections_applied": [
+      "gap-6 不采信（嵌套明细存在）",
+      "dialogs 53/51 双口径并注",
+      "accounts 导入页签 + 分析时间范围真实调用逐一核证"
+    ]
+  },
+  "remaining_for_coordinator": [
+    "audits 指针订正：FULL-CHAIN-1.2.8-relay.md:510 悬空引用改指 raw/aimami/1.2.8/macos-arm64/frontend/pages/（本节点写域不含 audits）",
+    "audits 订正：BASELINE-FINAL-1.2.8.md §2 / COVERAGE-FINAL-1.2.8.md §2 旧计数 20/38 → 新扫 21 子视图 / 53 条目（51 去重）",
+    "INDEX.jsonl 追加、producer-ledger、REVERSE-STATUS 回填：归协调节点（本节点未触碰）"
+  ],
+  "honest_unverified": [
+    "已解决（fe-sync-products 2026-12-15）：旧条目「mac ui-pages.json 中 token import 条目在 win 清单无逐字同名对应」实测关闭——token import 真实结构为 add-account 对话框（mo@3887）内嵌 body（official/auth/session 三页签 L3909-3911，token 导入 wrapper _a@L3642-3646 带 TOKEN_IMPORT_DESKTOP_ONLY 桌面 guard），win 新扫结构与源码一致；mac 旧扫「独立对话框 token import」为扫描代次差异，非功能差异，不构成账号备份/导入功能矛盾",
+    "win dumped 47 同哈希基于本任务对 win 侧现场重算比对，未重跑 tauri-dumper（如实保留）"
+  ],
+  "merge_revision": {
+    "date": "2026-12-15T05:35:42Z",
+    "note": "本轮只补原有证据错误与缺项：10 册页文档为五组修订稿的拆分/1:1 并入；机读明细 5 份 jsonl 留在 intermediate 工作区，各册头部注明路径；历史提取物与 frontend-final-verification.json 未触碰"
+  },
+  "fe_sync_products_revision": {
+    "label": "fe-sync-products",
+    "date": "2026-12-15T07:00:00Z",
+    "task_id": "<审计会话>",
+    "session": "<审计会话>",
+    "summary": "六份成品在 alignment-md5 六份回读一致后订正：overview.jsonl 26 行行号/反馈、page-inventory 4 行+扫描基数行、README/manifest/ledger 计数口径统一（125 提取候选含未调用 / 可达 120 / +1 补登 / +2 本地键 / 22=21 分析副本+1 薄切片）、token import honest_unverified 实测关闭",
+    "not_touched": "control-flow-conditions.jsonl 及 summary（后端输入）、verification.json、frontend-final-verification.json、frontend-inventory-1.2.8.json、dumped/beautified 原件、audits/INDEX/producer-ledger/REVERSE-STATUS"
+  }
+}

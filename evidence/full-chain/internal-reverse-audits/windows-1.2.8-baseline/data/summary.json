@@ -1,0 +1,80 @@
+{
+  "schema": "OpenAiMami.internal-reverse.windows_baseline_summary.v1",
+  "status": "DONE_STATIC_NONRELAY_DUAL_PLATFORM_128",
+  "platform": "windows-x64",
+  "binary_sha256": "20b584ad28f5eb2bc5f3a6f8ca9bad0b1e4a297a2437fc90728f30b912652546",
+  "coverage": {
+    "production_commands": 95,
+    "closed_static": 95,
+    "macos_closed_static": 95,
+    "windows_closed_static": 95,
+    "shared_frontend_assets": 49,
+    "defined_only": 12,
+    "local_storage_keys": 2,
+    "relay_excluded": true,
+    "noncommand_background_leaves": "outside 95-command denominator",
+    "fullAppCoverageStatus": "not-full-app"
+  },
+  "command_modes": {
+    "tokio_wrapper": 54,
+    "dispatcher_direct": 41
+  },
+  "phase0_reconciled_closed_static": 0,
+  "phase1_closed_static": 95,
+  "phase2_idb": {
+    "target_eas": 186,
+    "written_eas": 186,
+    "skipped_non_func_eas": 0,
+    "failed_eas": 0,
+    "moved_to_codexmate_lib": 79,
+    "already_in_codexmate_lib": 107,
+    "readback_mismatch_count": 0,
+    "max_line_utf8_bytes": 880,
+    "vibe_count": 0,
+    "total_funcs": 117343,
+    "dirtree_dirs_count": 146,
+    "codexmate_lib_funcs_after": 1162,
+    "root_funcs": 116181
+  },
+  "snapshot": {
+    "sha256": "20b584ad28f5eb2bc5f3a6f8ca9bad0b1e4a297a2437fc90728f30b912652546",
+    "input_bytes": 39719936,
+    "snapshot_path": "<内部存储> 1.2.8 win64.exe.pre-nonrelay-p2.i64",
+    "snapshot_bytes": 976783671,
+    "source_md5": "d38eb96de5f65dfd7977bfab8b5cd27d",
+    "snapshot_md5": "d38eb96de5f65dfd7977bfab8b5cd27d",
+    "md5_match": true,
+    "free_bytes_before": 21369065472,
+    "source_idb_path": "<内部存储> 1.2.8 win64.exe.i64",
+    "source_idb_bytes": 976783671
+  },
+  "post_save_idb": {
+    "post_save_idb_path": "<内部存储> 1.2.8 win64.exe.i64",
+    "post_save_idb_bytes": 999622967,
+    "post_save_idb_mtime": "2026-12-31T07:18:53.710681+00:00",
+    "post_save_idb_mtime_ns": 1798701533710681500
+  },
+  "gate": {
+    "consumerStartReady": true,
+    "strictImplementationUse": true,
+    "readyToImplement": true,
+    "implementation_use": true,
+    "gate_accepted": true,
+    "full_leaf_100": false,
+    "full_leaf_100_definition_v2": false,
+    "live_reference": false,
+    "runtime_tests_executed": false,
+    "dim6": "PASS_STATIC_ACCEPTANCE_MAPPING",
+    "fullAppCoverageStatus": "not-full-app"
+  },
+  "boundaries": [
+    "dim6=BLANK/null; acceptance mapping not performed",
+    "live_reference=false; product not run",
+    "custom_instructions×5 true_gap outside 95 production-command closure",
+    "Phase 3-B independent review pending",
+    "Historical non-command/background leaves outside the 95-command denominator; no full-app/source-level claim"
+  ],
+  "independent_review_pending": false,
+  "independent_review_status": "approved",
+  "reconciliation_note": "Current gate is sealed Phase 4 Tier-5 for exactly 95 non-Relay commands. Historical lane flags/statuses are evidence-production checkpoints, superseded only for this command scope; not-full-app and no runtime/live parity claim."
+}
