@@ -394,7 +394,7 @@
       "session": "<审计会话>",
       "round": "R1 双审返工",
       "amended_at": "2026-12-07T11:05:12Z",
-      "trigger": "R0 双审两路 overall=rework（workflow aimami-128-mac-baseline-dual-review，run wf_aeb39195-91c；本地路 7 findings：High 1 / Medium 2 / Low 4；对抗路 10 findings：high 2 / medium 4 / low 4，全部 CONFIRMED）",
+      "trigger": "R0 双审两路 overall=rework（workflow aimami-128-mac-baseline-dual-review，run <审计会话>；本地路 7 findings：High 1 / Medium 2 / Low 4；对抗路 10 findings：high 2 / medium 4 / low 4，全部 CONFIRMED）",
       "change": [
         "dim2.evidence 如实表述：2301 份 Hex-Rays + 1 份（run::inner::{{closure}}@0x1003433c0）HexRays None 以块级枚举 + 32 批反汇编替代；ACL 364 条 Permission 完整枚举列 Unknown",
         "dim3 增 scope_caveat：PASS 为 app-universe 口径；async 包装体 70 站点中 56 个未反编译；8 命令 consumerStartBlocked（task-plan 分级为准）",
@@ -564,7 +564,7 @@
       "session": "<审计会话>",
       "round": "mac 末行收敛轮（最终收敛轮终验 A 项唯一未标注命中订正；本轮后 manifest 冻结）",
       "amended_at": "2026-12-10T03:40:07Z",
-      "trigger": "最终收敛轮终验（只读）overall=FAIL，唯一原因 A 项：六类字面模式（四模式 + deferred_until_mac_closure + PENDING_RESTART / 写回未完成类变体）〔历史记录，已闭合：下列引号内为 reduce 时点原文〕二进制安全扫描 bundle 22 文件 + 两份终稿共 24 文件，E1–E6 外未标注命中 1 处——data/relay-summary.json L906 blockers[3]「IDB writeback PENDING_RESTART 0/1039 (red-line 24/39); script+1039 comments ready; blocks strictImplementationUse only」行内无标注、同下标伴随 blockers_updated[3]=null，而最终收敛轮写入的闭合标注落在 blockers_updated[4]（下标错位一格，贴在仍开放的 blockers[4]「Windows-x64 zero evidence (red-line 28)」上）；此前两次末行收敛进程对共享盘零写入（据 workflow 运行记录 wf_17d42ee2-c10：2026-12-09 一次被 429 中断，2026-12-10 一次写前 smbfs 核对未过），本轮写前盘上核对与最终收敛轮登记值一致、无半成品；编排层恢复挂载后重派末行收敛轮，对重新冻结的 manifest 再解冻一次后重新冻结（最终收敛轮登记文本中的「本轮后 manifest 重新冻结」为该轮时点记录〔历史记录，已闭合〕，自本条起以本条为准）",
+      "trigger": "最终收敛轮终验（只读）overall=FAIL，唯一原因 A 项：六类字面模式（四模式 + deferred_until_mac_closure + PENDING_RESTART / 写回未完成类变体）〔历史记录，已闭合：下列引号内为 reduce 时点原文〕二进制安全扫描 bundle 22 文件 + 两份终稿共 24 文件，E1–E6 外未标注命中 1 处——data/relay-summary.json L906 blockers[3]「IDB writeback PENDING_RESTART 0/1039 (red-line 24/39); script+1039 comments ready; blocks strictImplementationUse only」行内无标注、同下标伴随 blockers_updated[3]=null，而最终收敛轮写入的闭合标注落在 blockers_updated[4]（下标错位一格，贴在仍开放的 blockers[4]「Windows-x64 zero evidence (red-line 28)」上）；此前两次末行收敛进程对共享盘零写入（据 workflow 运行记录 <审计会话>：2026-12-09 一次被 429 中断，2026-12-10 一次写前 smbfs 核对未过），本轮写前盘上核对与最终收敛轮登记值一致、无半成品；编排层恢复挂载后重派末行收敛轮，对重新冻结的 manifest 再解冻一次后重新冻结（最终收敛轮登记文本中的「本轮后 manifest 重新冻结」为该轮时点记录〔历史记录，已闭合〕，自本条起以本条为准）",
       "change": [
         "本轮 gate-report.json 仅追加本条 amendments 记录并同步 amended_at / amended_round / status_note；status、门控六旗（全 false）、dimensions、platform_scope_declared、blockers / resolved_blockers、command_ledger、coverage_counts、gate_script_result 未改",
         "bundle 内逐文件订正与 before/after SHA 见 manifest.json#amendments 末行收敛轮条（data/relay-summary.json / data/producer-ledger.json / gate-report.json）",
@@ -700,7 +700,7 @@
         "active_claim_readback": {
           "status": "in-progress",
           "overall_done": false,
-          "workflow_run_id": "wf_833f59ef-24d",
+          "workflow_run_id": "<审计会话>",
           "label": "coord-128",
           "producer": "Claude",
           "machine": "<本地机器>",
