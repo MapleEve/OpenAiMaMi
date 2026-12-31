@@ -50,9 +50,23 @@
       "dim6 PASS_STATIC_ACCEPTANCE_MAPPING; no runtime tests or live parity claim"
     ],
     "idb_archive": {
-      "file": "AiMaMi-1.2.8-i64-databases.zip",
-      "size": 218929541,
-      "sha256": "2f74a17b356ad882b636725be061248bd19f54b8b15e844e62d83bfc8fdf02d7",
+      "split_per_platform": true,
+      "files": [
+        {
+          "file": "AiMaMi-1.2.8-macos.zip",
+          "path": "1.2.8/AiMaMi-1.2.8-macos.zip",
+          "platform": "macos-arm64",
+          "size": 93706516,
+          "sha256": "d781d17fc30af500f3bfd07986dd02033ffbf78411c35269cda7f933d960cb79"
+        },
+        {
+          "file": "AiMaMi-1.2.8-windows.zip",
+          "path": "1.2.8/AiMaMi-1.2.8-windows.zip",
+          "platform": "windows-x64",
+          "size": 125223047,
+          "sha256": "792e8b8e57c343d7e303ae36f313b35dd78802ec0b126e81b0dce546d4152028"
+        }
+      ],
       "repo": "https://github.com/MapleEve/OpenAiMami-IDB/tree/main/1.2.8"
     },
     "gates": {
