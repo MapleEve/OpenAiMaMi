@@ -7,15 +7,15 @@
   "policy": {
     "content_imported": true,
     "publication_shape": "Only the standalone Git LFS archive in OpenAiMami IDB contains the .i64 reference databases.",
-    "notes": "Sanitized metadata only. Dual-platform static closure for exactly 95 non-Relay production commands. No full-app or live-reference claim."
+    "notes": "Sanitized metadata only. Dual-platform static closure for exactly 95 non-Relay production commands. No full-app or live-reference claim. Both .i64 entries are compressed single-file IDB_COMPRESSED databases; no .id0/.id1/.id2/.nam/.til sidecars."
   },
   "binaries": [
     {
       "platform": "macos-arm64",
       "variant": "release",
       "source_file": "AiMaMi 1.2.8.app/Contents/MacOS/AiMaMi.i64",
-      "size": 669666434,
-      "sha256": "0d243b2c587dafd6972afcdb4dbe9cffd91ac16806db8ee9cd0d2f8ed01f5d74",
+      "size": 94073821,
+      "sha256": "8b84bacb560379b56f4294ad027e9839b173425a2448c36ac412ff2e3bb3c38c",
       "input_binary_size": 76645312,
       "input_binary_sha256": "88e6a2ef236f654751bc3379b0784c436e83c5bd9a33ec28d8980995ab5e598f"
     },
@@ -23,8 +23,8 @@
       "platform": "windows-x64",
       "variant": "release",
       "source_file": "AiMaMi 1.2.8 win64.exe.i64",
-      "size": 1000900919,
-      "sha256": "a6c6b7e7c380356fb43d09bc8a2ccd6e79c6d5710e2eb384e7efe54a0f79192a",
+      "size": 127054812,
+      "sha256": "5c8f53a6b6c94ce51c1c96526d854537191238d4474bc6ee5123b33381ae7dac",
       "input_binary_size": 39719936,
       "input_binary_sha256": "20b584ad28f5eb2bc5f3a6f8ca9bad0b1e4a297a2437fc90728f30b912652546"
     }
@@ -51,8 +51,8 @@
     ],
     "idb_archive": {
       "file": "AiMaMi-1.2.8-i64-databases.zip",
-      "size": 443148238,
-      "sha256": "7cce10231e3aca60a104faf9e43f6aede4a4ca3c01b81b41506324211b8bfa89",
+      "size": 218929541,
+      "sha256": "2f74a17b356ad882b636725be061248bd19f54b8b15e844e62d83bfc8fdf02d7",
       "repo": "https://github.com/MapleEve/OpenAiMami-IDB/tree/main/1.2.8"
     },
     "gates": {
